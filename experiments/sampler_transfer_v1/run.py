@@ -26,7 +26,7 @@ from .search import BUDGET, CHAINS, METHODS, RESERVE, endpoints
 RUN = Path(
     os.getenv("QIHC_SAMPLER_RUN", external.BASE / "results/E005-1.23_sampler_transfer")
 )
-ARMS = ("base", "anchor", "champion", "mixed", "joint")
+ARMS = ("base", "anchor", "champion", "mixed", "joint", "fresh")
 POLICIES = ("raw", "repaired")
 PLAN = dict(
     arms=ARMS,
@@ -75,6 +75,7 @@ def prepare():
             base=load(base)["model"],
             anchor=load(transfer.path("inputs", c, "anchor"))["model"],
             champion=load(witness.path("incumbent", c)),
+            fresh=load(witness.path("candidate", c))["model"],
         )
         for arm in ("mixed", "joint"):
             models[arm] = load(transfer.path("predictions", c, arm))["model"]
@@ -224,6 +225,7 @@ def report(m):
                 ("mixed", "anchor"),
                 ("joint", "mixed"),
                 ("joint", "base"),
+                ("fresh", "champion"),
                 ("champion", "base"),
             ):
                 pairs.extend((a + "/" + p, b + "/" + p) for p in POLICIES)
