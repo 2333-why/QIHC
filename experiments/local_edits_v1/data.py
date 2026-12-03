@@ -34,13 +34,21 @@ def sources():
 
 def prep_row(item):
     ds, r, i = item
-    c, m, g = r["case"], r["candidate"], r["gold"]
+
+    def ordered(model):
+        # The production parser orders additive quadratic terms by variable pair.
+        if model is None:
+            return None
+        obj = model["objective"]
+        return dict(model, objective=dict(obj, quadratic=sorted(obj["quadratic"])))
+
+    c, m, g = r["case"], ordered(r["candidate"]), ordered(r["gold"])
     compatible = m is not None and m["variables"] == g["variables"]
     pairs = probe(m, c["id"]) if compatible else []
     xs = [x for pair in pairs for x in pair]
     cards = cards_from_states(m, g, xs) if xs else []
     cards = list({str(card): card for card in [*r["cards"], *cards]}.values())
-    model = dict(r, cards=cards)
+    model = dict(r, candidate=m, gold=g, cards=cards)
     kind = None
     if m is None or i % 6 == 0:
         kind = "compile"
