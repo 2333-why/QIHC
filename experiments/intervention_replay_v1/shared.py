@@ -7,7 +7,10 @@ import subprocess
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = Path(os.environ["QIHC_BASE"]) / "results"
+RESULTS = (
+    Path(os.environ.get("QIHC_BASE", "/inspire/hdd/global_user/czxs25210022/why"))
+    / "results"
+)
 DEST = RESULTS / "E005-1.31-32_replay"
 
 
