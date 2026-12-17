@@ -93,3 +93,5 @@
 2026-11-29 [E005-1.21 题面见证判别与 p-bit 副本交换](E005_posttraining/E005-1.21_record.md) 完成本地验证。复用 NLCO 780、DCP 留出 210（含 159 主测），四卡正式评分待返回。
 
 2026-12-18 [E005-1.31 反馈复核](E005_posttraining/E005-1.31_record.md) 与 [E005-1.32 搜索控制](E005_posttraining/E005-1.32_record.md) 完成既有 990 题的探索性回放。[联合分析](E005_posttraining/E005-1.32_analysis_20261218.md)
+
+2026-12-18 [E005-1.33](E005_posttraining/E005-1.33_record.md)、[E005-1.34](E005_posttraining/E005-1.34_record.md)、[E005-1.35](E005_posttraining/E005-1.35_record.md) 的反馈、搜索与联合消融已通过创智 CPU 验证，在公共科研项目合并提交，正式结果待返回。
