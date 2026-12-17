@@ -7,6 +7,13 @@ from .shared import contrast
 
 
 class ReplayTest(unittest.TestCase):
+    def test_exact_and_tied_ranks(self):
+        from .audit import exact, ranking
+
+        self.assertEqual(exact(4, 0), 0.125)
+        self.assertEqual(exact(0, 0), 1)
+        self.assertEqual(ranking([1.0, 0.5], [0.5])["auc"], 0.75)
+
     def test_fit_and_calibration(self):
         def prompt(n):
             return "Prefix state:\n" + json.dumps(
