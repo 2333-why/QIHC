@@ -95,3 +95,5 @@
 2026-12-18 [E005-1.31 反馈复核](E005_posttraining/E005-1.31_record.md) 与 [E005-1.32 搜索控制](E005_posttraining/E005-1.32_record.md) 完成既有 990 题的探索性回放。[联合分析](E005_posttraining/E005-1.32_analysis_20261218.md)
 
 2026-12-18 [E005-1.33](E005_posttraining/E005-1.33_record.md)、[E005-1.34](E005_posttraining/E005-1.34_record.md)、[E005-1.35](E005_posttraining/E005-1.35_record.md) 的反馈、搜索与联合消融已通过创智 CPU 验证，在公共科研项目合并提交，正式结果待返回。
+
+2026-12-18 21:34:18（北京时间）　[E005-1.33](E005_posttraining/E005-1.33_record.md)、[E005-1.34](E005_posttraining/E005-1.34_record.md)、[E005-1.35](E005_posttraining/E005-1.35_record.md) 已成功完成 990 题并核对报告。真实反馈与两对照持平，大模型选对未稳定超过固定修复。[联合分析和逐题核查](E005_posttraining/E005-1.35_analysis_20261218.md)
