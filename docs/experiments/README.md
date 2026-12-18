@@ -97,3 +97,5 @@
 2026-12-18 [E005-1.33](E005_posttraining/E005-1.33_record.md)、[E005-1.34](E005_posttraining/E005-1.34_record.md)、[E005-1.35](E005_posttraining/E005-1.35_record.md) 的反馈、搜索与联合消融已通过创智 CPU 验证，在公共科研项目合并提交，正式结果待返回。
 
 2026-12-18 21:34:18（北京时间）　[E005-1.33](E005_posttraining/E005-1.33_record.md)、[E005-1.34](E005_posttraining/E005-1.34_record.md)、[E005-1.35](E005_posttraining/E005-1.35_record.md) 已成功完成 990 题并核对报告。真实反馈与两对照持平，大模型选对未稳定超过固定修复。[联合分析和逐题核查](E005_posttraining/E005-1.35_analysis_20261218.md)
+
+[E005-1.36](E005_posttraining/E005-1.36_record.md)、[E005-1.37](E005_posttraining/E005-1.37_record.md) 在公共科研项目合并提交 `why-witness-lns-136-137-1219`。1×H100，请求 4，平台分配 NORMAL（20）。2026-12-19 00:14（北京时间）　调度器起初报告资源不足，00:14:16 分配节点 qb-prod-gpu024，00:14:34 启动 PyTorch 容器，00:14:57 回查 RUNNING。正式指标待返回。
