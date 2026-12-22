@@ -101,3 +101,5 @@
 [E005-1.36](E005_posttraining/E005-1.36_record.md)、[E005-1.37](E005_posttraining/E005-1.37_record.md) 在公共科研项目合并提交 `why-witness-lns-136-137-1219`。1×H100，请求 4，平台分配 NORMAL（20）。2026-12-19 00:14（北京时间）　调度器起初报告资源不足，00:14:16 分配节点 qb-prod-gpu024，00:14:34 启动 PyTorch 容器，00:14:57 回查 RUNNING。正式指标待返回。
 
 2026-12-22　[E005-1.36](E005_posttraining/E005-1.36_record.md)、[E005-1.37](E005_posttraining/E005-1.37_record.md) 已成功完成并核验 990/990 题。真实分歧反馈未稳定优于题面比较。NLCO 大模型选块显著低于固定局部修复，同池选块未显示独立增益。[联合分析](E005_posttraining/E005-1.37_analysis_20261222.md)
+
+[E005-1.38](E005_posttraining/E005-1.38_record.md) 和 [E005-1.39](E005_posttraining/E005-1.39_record.md) 在公共科研项目合并提交 `why-feedback-route-138-139-1222`。1×H100，申请 4，平台分配 NORMAL（20）。2026-12-22 18:43（北京时间）　18:43:12 获分配节点 qb-prod-gpu433，18:43:22 启动 PyTorch 容器，回查 RUNNING。开发集策略筛选通过，正式结果待返回。
