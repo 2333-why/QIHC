@@ -105,3 +105,7 @@
 [E005-1.38](E005_posttraining/E005-1.38_record.md) 和 [E005-1.39](E005_posttraining/E005-1.39_record.md) 在公共科研项目合并提交 `why-feedback-route-138-139-1222`。1×H100，申请 4，平台分配 NORMAL（20）。2026-12-22 18:43（北京时间）　18:43:12 获分配节点 qb-prod-gpu433，18:43:22 启动 PyTorch 容器，回查 RUNNING。开发集策略筛选通过，正式结果待返回。
 
 2026-12-22　[E005-1.40](E005_posttraining/E005-1.40_record.md)、[E005-1.41](E005_posttraining/E005-1.41_record.md) 分别在公共科研项目提交，各 1×H100。两项均申请 4、实际 NORMAL（20）。2026-12-22 19:04（北京时间）E005-1.40 回查 QUEUING，调度事件提示暂无满足资源要求的节点，保留原排队位置。正式指标待返回。 2026-12-22 19:04（北京时间）E005-1.41 回查 QUEUING，调度事件提示暂无满足资源要求的节点，保留原排队位置。正式指标待返回。
+
+2026-12-23　E005-1.38 至 E005-1.41 均完成 990/990 题并核验。反馈未稳定胜过错配，五选一控制损失明显，试跑统计有弱信号，轮换仍更高。[分析](E005_posttraining/E005-1.41_analysis_20261223.md)
+
+2026-12-23　[E005-1.30 后训练](E005_posttraining/E005-1.30_record.md) 补录完成。[E005-1.42](E005_posttraining/E005-1.42_record.md)、[E005-1.43](E005_posttraining/E005-1.43_record.md)、[E005-1.44](E005_posttraining/E005-1.44_record.md)、[E005-1.45](E005_posttraining/E005-1.45_record.md) 均于 10:13 前成功结束，分别核验 990/990 题。145 的同日程对照只落后模型 3 次，尚未确认反馈或控制独立有效。[联合分析](E005_posttraining/E005-1.45_analysis_20261223.md) · [正式验证方案草案](E005_posttraining/E005_formal_plan_20261223.md)
