@@ -109,3 +109,5 @@
 2026-12-23　E005-1.38 至 E005-1.41 均完成 990/990 题并核验。反馈未稳定胜过错配，五选一控制损失明显，试跑统计有弱信号，轮换仍更高。[分析](E005_posttraining/E005-1.41_analysis_20261223.md)
 
 2026-12-23　[E005-1.30 后训练](E005_posttraining/E005-1.30_record.md) 补录完成。[E005-1.42](E005_posttraining/E005-1.42_record.md)、[E005-1.43](E005_posttraining/E005-1.43_record.md)、[E005-1.44](E005_posttraining/E005-1.44_record.md)、[E005-1.45](E005_posttraining/E005-1.45_record.md) 均于 10:13 前成功结束，分别核验 990/990 题。145 的同日程对照只落后模型 3 次，尚未确认反馈或控制独立有效。[联合分析](E005_posttraining/E005-1.45_analysis_20261223.md) · [正式验证方案草案](E005_posttraining/E005_formal_plan_20261223.md)
+
+2026-12-23　[E005-1.46 后训练主比较](E005_posttraining/E005-1.46_record.md)、[E005-1.47 推理反馈消融](E005_posttraining/E005-1.47_record.md)、[E005-1.48 搜索控制消融](E005_posttraining/E005-1.48_record.md)、[E005-1.49 跨模板、跨规模模型与系统迁移](E005_posttraining/E005-1.49_record.md) 确认及迁移实验。前三项共用六类 1200 道新生成题，另用 180 道改写模板新题、139 张 MUTAG 图和 4B 对照。CPU 已核验 1519 道参考，146–148 已提交公共科研项目，149 在准备第二模型，分数待返回。
