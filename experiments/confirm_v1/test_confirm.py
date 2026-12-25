@@ -6,6 +6,33 @@ from qihc.generic.bounded import objective, violations
 
 
 class Confirm(unittest.TestCase):
+    def test_report_groups(self):
+        from .score import TESTS, group_scores
+
+        for n in (46, 47, 48, 49):
+            ds = "shift" if n == 49 else "confirm"
+            case = dict(id="toy", family="KP", stage="main", dataset=ds)
+            arms = [
+                *TESTS[n],
+                "joint",
+                "base_pt",
+                "small_pt",
+                "fresh_pt",
+                "witness_pt",
+                "compile_pt",
+            ]
+            scores = {k: [[0, 1, 0]] * 3 for k in arms}
+            scores["real"] = [[1, 1, 0]] * 3
+            row = dict(scores=scores, valid={}, extra=dict(initial_valid=True))
+            summary = group_scores(n, [case], [row])[ds]
+            self.assertEqual(summary["counts"]["real"], [3, 3, 0])
+            for arm in TESTS[n]:
+                z = summary["contrasts"][arm]
+                self.assertEqual(z["wins"], 3)
+                self.assertEqual("holm" in z, n in (46, 48))
+            if n == 49:
+                self.assertIn("joint-real", summary["extra_contrasts"])
+
     def test_pool(self):
         self.assertEqual(len(prior().k), 150)
         rows = list(itertools.islice(generate(), 1380))

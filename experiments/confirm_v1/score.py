@@ -96,6 +96,8 @@ def one(item):
         if n == 47:
             scores["real"] = scores.pop("witness")
     if n in (48, 49):
+        if n == 49:
+            scores["feedback_swapped"] = scores.pop("swapped")
         for k in ["real", *CONTROL, "random"]:
             scores[k] = trajectory("route", k)
         if n == 49:
@@ -146,6 +148,10 @@ def report(n, k):
             records.append(r)
             if j % 50 == 0:
                 print("SCORE", j)
+    write_report(n, m, cases, records)
+
+
+def group_scores(n, cases, records):
     groups = defaultdict(list)
     for c, r in zip(cases, records, strict=True):
         ds = c["dataset"]
@@ -159,7 +165,7 @@ def report(n, k):
     summaries = {}
     for label, pairs in groups.items():
         cc, rr = zip(*pairs)
-        g = summarize(cc, [r["scores"] for r in rr])
+        g = summarize(n, cc, [r["scores"] for r in rr])
         if label == "confirm" and n in (46, 48):
             holm([g["contrasts"][x] for x in TESTS[n]])
         if n == 49:
@@ -186,16 +192,23 @@ def report(n, k):
                 g["extra_contrasts"][left + "-" + right] = paired(cc, diff.mean(1))
         g["valid"] = dict(Counter(k for r in rr for k, v in r["valid"].items() if v))
         summaries[label] = g
+    return summaries
+
+
+def write_report(n, m, cases, records, **metadata):
+    d = run(n)
+    summaries = group_scores(n, cases, records)
     save(
         d / "report.json",
         dict(
             experiment=f"E005-1.{n}",
             code=m["revision"],
-            manifest=b,
-            files=digest(freeze),
+            manifest=digest(MAN),
+            files=digest(d / "frozen.json"),
             cases=len(cases),
             groups=summaries,
             metrics=["hit", "feasible", "unknown"],
+            **metadata,
         ),
     )
     print("COMPLETE", n, digest(d / "report.json"))
