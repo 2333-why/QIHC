@@ -1,0 +1,160 @@
+{
+  "cases": 120,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "counts": {
+    "sweep": 344,
+    "shared": 346,
+    "independent": 341,
+    "adaptive": 344,
+    "soft": 344,
+    "cold": 350,
+    "exchange": 338,
+    "ladder": 335,
+    "pt": 345,
+    "sa": 343,
+    "pilot_rule": 342,
+    "pilot_union": 358
+  },
+  "record_sha256": "413f8c9410f3944ac0b689307e6c1bacbdd4a95237dbfe0b705c8fc04d80c613",
+  "scope": "CPU software calibration only, exact input models, no LLM",
+  "families": {
+    "KP": {
+      "sweep": 51,
+      "shared": 49,
+      "independent": 47,
+      "adaptive": 49,
+      "soft": 49,
+      "cold": 52,
+      "exchange": 49,
+      "ladder": 46,
+      "pt": 53,
+      "sa": 51,
+      "pilot_rule": 43,
+      "pilot_union": 58
+    },
+    "MAXCUT": {
+      "sweep": 54,
+      "shared": 58,
+      "independent": 57,
+      "adaptive": 58,
+      "soft": 58,
+      "cold": 59,
+      "exchange": 55,
+      "ladder": 54,
+      "pt": 56,
+      "sa": 55,
+      "pilot_rule": 60,
+      "pilot_union": 60
+    },
+    "MCP": {
+      "sweep": 60,
+      "shared": 60,
+      "independent": 59,
+      "adaptive": 60,
+      "soft": 60,
+      "cold": 60,
+      "exchange": 58,
+      "ladder": 59,
+      "pt": 60,
+      "sa": 60,
+      "pilot_rule": 60,
+      "pilot_union": 60
+    },
+    "MDS": {
+      "sweep": 59,
+      "shared": 60,
+      "independent": 59,
+      "adaptive": 59,
+      "soft": 58,
+      "cold": 59,
+      "exchange": 58,
+      "ladder": 57,
+      "pt": 58,
+      "sa": 60,
+      "pilot_rule": 60,
+      "pilot_union": 60
+    },
+    "MIS": {
+      "sweep": 60,
+      "shared": 59,
+      "independent": 59,
+      "adaptive": 58,
+      "soft": 60,
+      "cold": 60,
+      "exchange": 58,
+      "ladder": 59,
+      "pt": 58,
+      "sa": 58,
+      "pilot_rule": 59,
+      "pilot_union": 60
+    },
+    "MVC": {
+      "sweep": 60,
+      "shared": 60,
+      "independent": 60,
+      "adaptive": 60,
+      "soft": 59,
+      "cold": 60,
+      "exchange": 60,
+      "ladder": 60,
+      "pt": 60,
+      "sa": 59,
+      "pilot_rule": 60,
+      "pilot_union": 60
+    }
+  },
+  "gain_loss": {
+    "sweep": [
+      9,
+      11
+    ],
+    "shared": [
+      0,
+      0
+    ],
+    "independent": [
+      7,
+      12
+    ],
+    "adaptive": [
+      4,
+      6
+    ],
+    "soft": [
+      3,
+      5
+    ],
+    "cold": [
+      9,
+      5
+    ],
+    "exchange": [
+      11,
+      19
+    ],
+    "ladder": [
+      8,
+      19
+    ],
+    "pt": [
+      9,
+      10
+    ],
+    "sa": [
+      8,
+      11
+    ],
+    "pilot_rule": [
+      8,
+      12
+    ],
+    "pilot_union": [
+      12,
+      0
+    ]
+  }
+}
