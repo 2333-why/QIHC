@@ -157,3 +157,5 @@
 2026-12-29　[E005-1.69](E005_posttraining/E005-1.69_record.md) 完成。[热浴与最小度候选重组](E005_posttraining/E005-1.69_analysis_20261229.md)。
 
 2026-12-29 07:43　[E005-1.70](E005_posttraining/E005-1.70_record.md) 准备计时，另测额外 9 步的采样对照。
+
+2026-12-29 07:39 复核　[E005-1.50](E005_posttraining/E005-1.50_record.md) 至 [E005-1.54](E005_posttraining/E005-1.54_record.md) 原运行窗口已结束，未提交，无正式分数。保留预检结果。
