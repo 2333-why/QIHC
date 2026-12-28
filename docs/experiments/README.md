@@ -141,3 +141,5 @@
 2026-12-29　[E005-1.65](E005_posttraining/E005-1.65_record.md) 已完成，2299/2299。[固定读出的四种转移对照](E005_posttraining/E005-1.65_analysis_20261229.md)。
 
 2026-12-29　[E005-1.66](E005_posttraining/E005-1.66_record.md) 同宽同步更新的位置干预准备中。
+
+2026-12-29　[E005-1.66](E005_posttraining/E005-1.66_record.md) 已完成。[同宽位置置换](E005_posttraining/E005-1.66_analysis_20261229.md)。
