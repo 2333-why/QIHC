@@ -121,3 +121,5 @@
 2026-12-28　[E005-1.55 推理结构反馈](E005_posttraining/E005-1.55_record.md) 与 [E005-1.56 去重与搜索控制](E005_posttraining/E005-1.56_record.md) 开始准备。复用原始预测，结果待返回。
 
 2026-12-28　[E005-1.55](E005_posttraining/E005-1.55_record.md) 和 [E005-1.56](E005_posttraining/E005-1.56_record.md) 回放完成。912 题两项主比较分别提高 8.41 和 2.12 个百分点。[配对分析](E005_posttraining/E005-1.56_analysis_20261228.md)。[E005-1.57](E005_posttraining/E005-1.57_record.md) 交叉消融与 [E005-1.58](E005_posttraining/E005-1.58_record.md) 条件更新准备中。
+
+2026-12-28　[E005-1.57](E005_posttraining/E005-1.57_record.md) 与 [E005-1.58](E005_posttraining/E005-1.58_record.md) 完成，主比较分别 +4.68 与 +6.32 个百分点。[分析](E005_posttraining/E005-1.58_analysis_20261228.md)。[E005-1.59](E005_posttraining/E005-1.59_record.md) 全因子对照开始准备。
