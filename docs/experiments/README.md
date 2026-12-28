@@ -131,3 +131,5 @@
 2026-12-28　[E005-1.61](E005_posttraining/E005-1.61_record.md)、[E005-1.62](E005_posttraining/E005-1.62_record.md) 完成，[分析](E005_posttraining/E005-1.62_analysis_20261228.md)。[E005-1.63](E005_posttraining/E005-1.63_record.md) 完整策略准备中。
 
 2026-12-28　[E005-1.63](E005_posttraining/E005-1.63_record.md) 完整策略与同温消融开始准备。
+
+2026-12-28　[E005-1.63](E005_posttraining/E005-1.63_record.md) 完成，[三因素结果](E005_posttraining/E005-1.63_analysis_20261228.md)。[E005-1.64](E005_posttraining/E005-1.64_record.md) 条件读出准备中。
