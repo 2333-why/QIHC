@@ -151,3 +151,5 @@
 2026-12-29　[E005-1.68](E005_posttraining/E005-1.68_record.md) 新的 MSRC_21 图集求解器验证准备中。
 
 2026-12-29　[E005-1.68](E005_posttraining/E005-1.68_record.md) 完成。[新图前缀对照及全部 563 个最优性证明情况](E005_posttraining/E005-1.68_analysis_20261229.md)。
+
+2026-12-29　[E005-1.69](E005_posttraining/E005-1.69_record.md) 准备从强启发式和热浴解重组点覆盖。
