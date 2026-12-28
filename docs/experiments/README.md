@@ -125,3 +125,5 @@
 2026-12-28　[E005-1.57](E005_posttraining/E005-1.57_record.md) 与 [E005-1.58](E005_posttraining/E005-1.58_record.md) 完成，主比较分别 +4.68 与 +6.32 个百分点。[分析](E005_posttraining/E005-1.58_analysis_20261228.md)。[E005-1.59](E005_posttraining/E005-1.59_record.md) 全因子对照开始准备。
 
 2026-12-28　[E005-1.59](E005_posttraining/E005-1.59_record.md) 1519 题完成。[三因素分析](E005_posttraining/E005-1.59_analysis_20261228.md)。[E005-1.60](E005_posttraining/E005-1.60_record.md) 准备公开题回放。
+
+2026-12-28　[E005-1.60](E005_posttraining/E005-1.60_record.md) 公开 NLCO 回放 780 题完成，[三项消融](E005_posttraining/E005-1.60_analysis_20261228.md)。[E005-1.61](E005_posttraining/E005-1.61_record.md) 关系极性和 [E005-1.62](E005_posttraining/E005-1.62_record.md) 块热浴准备中。
