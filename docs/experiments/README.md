@@ -127,3 +127,7 @@
 2026-12-28　[E005-1.59](E005_posttraining/E005-1.59_record.md) 1519 题完成。[三因素分析](E005_posttraining/E005-1.59_analysis_20261228.md)。[E005-1.60](E005_posttraining/E005-1.60_record.md) 准备公开题回放。
 
 2026-12-28　[E005-1.60](E005_posttraining/E005-1.60_record.md) 公开 NLCO 回放 780 题完成，[三项消融](E005_posttraining/E005-1.60_analysis_20261228.md)。[E005-1.61](E005_posttraining/E005-1.61_record.md) 关系极性和 [E005-1.62](E005_posttraining/E005-1.62_record.md) 块热浴准备中。
+
+2026-12-28　[E005-1.61](E005_posttraining/E005-1.61_record.md)、[E005-1.62](E005_posttraining/E005-1.62_record.md) 完成，[分析](E005_posttraining/E005-1.62_analysis_20261228.md)。[E005-1.63](E005_posttraining/E005-1.63_record.md) 完整策略准备中。
+
+2026-12-28　[E005-1.63](E005_posttraining/E005-1.63_record.md) 完整策略与同温消融开始准备。
