@@ -155,3 +155,5 @@
 2026-12-29　[E005-1.69](E005_posttraining/E005-1.69_record.md) 准备从强启发式和热浴解重组点覆盖。
 
 2026-12-29　[E005-1.69](E005_posttraining/E005-1.69_record.md) 完成。[热浴与最小度候选重组](E005_posttraining/E005-1.69_analysis_20261229.md)。
+
+2026-12-29 07:43　[E005-1.70](E005_posttraining/E005-1.70_record.md) 准备计时，另测额外 9 步的采样对照。
