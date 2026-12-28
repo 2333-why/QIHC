@@ -147,3 +147,5 @@
 2026-12-29　[E005-1.67](E005_posttraining/E005-1.67_record.md) 分阶段交叉对照和多边界修复准备中。
 
 2026-12-29　[E005-1.67](E005_posttraining/E005-1.67_record.md) 完成。[采样和修复交叉分析](E005_posttraining/E005-1.67_analysis_20261229.md)。
+
+2026-12-29　[E005-1.68](E005_posttraining/E005-1.68_record.md) 新的 MSRC_21 图集求解器验证准备中。
