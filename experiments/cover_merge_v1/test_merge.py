@@ -26,3 +26,26 @@ def test_reproduce_archive():
     x = draw(a, "demo", s, blocks(a, "demo", s), "gibbs")[0]
     res, _ = policy(a, "demo", s, x)
     assert sum(res["merged"]) <= sum(res["select"])
+
+
+def test_certificate_identity_and_ordinal_check(monkeypatch):
+    import pytest
+    from . import score
+    from experiments.msrc_cover_v1.data import SHA
+    from experiments.msrc_cover_v1.score import valid
+
+    c = dict(id="one_edge", n=2, edges=[(0, 1)])
+    ref = dict(id=c["id"], source=SHA, status=0, objective=1, bound=1.0)
+    for x in [[0, 1], [1, 0]]:
+        valid(c, dict(ref, x=x))
+    with pytest.raises(ValueError):
+        valid(c, dict(ref, x=[0, 0]))
+    with pytest.raises(ValueError):
+        valid(c, dict(ref, x=[1, 0], bound=0.5))
+    rows = [("one_edge", 1), ("two_components", 2)]
+    monkeypatch.setattr(score, "OBJECTIVES", score.value_digest(rows))
+    score.check_objectives(rows)
+    with pytest.raises(ValueError):
+        score.check_objectives(rows[::-1])
+    with pytest.raises(ValueError):
+        score.check_objectives([rows[0], ("two_components", 1)])
