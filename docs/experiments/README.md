@@ -137,3 +137,5 @@
 2026-12-28　[E005-1.64](E005_posttraining/E005-1.64_record.md) 完成，2299/2299。[条件读出与三因素消融](E005_posttraining/E005-1.64_analysis_20261228.md)。
 
 2026-12-28　[E005-1.65](E005_posttraining/E005-1.65_record.md) 准备中，固定条件读出后改变链的状态转移。
+
+2026-12-29　[E005-1.65](E005_posttraining/E005-1.65_record.md) 已完成，2299/2299。[固定读出的四种转移对照](E005_posttraining/E005-1.65_analysis_20261229.md)。
