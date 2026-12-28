@@ -117,3 +117,5 @@
 2026-12-25　E005-1.46 至 E005-1.49 已恢复全部评分报告。原 GPU 作业在汇总阶段 FAILED，CPU 核验后完成前三项各 1200/1200 题、迁移 319/319 题。当前建模器超过 SFT，未超过等权组的显著性门槛。真实试跑信息优于隐藏和错配，未胜过同日程规则。[四项报告与分析](E005_posttraining/E005-1.49_analysis_20261225.md)
 
 2026-12-26　[E005-1.50 p-bit 更新顺序](E005_posttraining/E005-1.50_record.md)、[E005-1.51 可行性反馈与温度](E005_posttraining/E005-1.51_record.md)、[E005-1.52 热浴副本交换](E005_posttraining/E005-1.52_record.md)、[E005-1.53 零样本控制 p-bit 仿真](E005_posttraining/E005-1.53_record.md)、[E005-1.54 训练模型选择采样策略](E005_posttraining/E005-1.54_record.md) 准备完成。创智登录待授权，平台任务和成绩待返回。
+
+2026-12-28　[E005-1.55 推理结构反馈](E005_posttraining/E005-1.55_record.md) 与 [E005-1.56 去重与搜索控制](E005_posttraining/E005-1.56_record.md) 开始准备。复用原始预测，结果待返回。
