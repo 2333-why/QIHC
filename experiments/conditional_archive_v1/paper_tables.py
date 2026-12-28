@@ -11,7 +11,7 @@ DOCS = Path(__file__).resolve().parents[2] / "docs/experiments/E005_posttraining
 SNAPSHOTS = {
     20261225: (46, 47, 48),
     20261228: (56, 62, 64, 65),
-    20261229: (66, 67, 68, 69),
+    20261229: (66, 67, 68, 69, 70),
 }
 PRIMARY = {
     46: "real",
@@ -22,11 +22,14 @@ PRIMARY = {
     66: "aligned",
     68: "gibbs",
     69: "merged",
+    70: "conditional",
 }
 FAMILIES = ("KP", "MIS", "MVC", "MAXCUT", "MCP", "MDS")
 
 
 def included(exp, group):
+    if exp == 70:
+        return True
     if exp < 50:
         return group in {"confirm", "confirm_nonKP"}
     if exp == 56:
@@ -50,7 +53,14 @@ def collect():
             path = DOCS / f"{eid}_report_{day}_001.json"
             data = json.loads(path.read_bytes())
             seeds = data.get("seeds", [17, 29, 43])
-            for group, g in data.get("groups", {"MSRC_21": data}).items():
+            groups = data.get("groups", {"MSRC_21": data})
+            if exp == 70:
+                groups = {
+                    f"{k}_active_{stage}": dict(n=g["n"], **g[stage])
+                    for k, g in groups.items()
+                    for stage in ("pre", "final")
+                }
+            for group, g in groups.items():
                 if not included(exp, group):
                     continue
                 n = g.get("n", g.get("cases"))
@@ -75,13 +85,15 @@ def collect():
                         h, f = arm[:2]
                     if not 0 <= h <= f <= runs:
                         raise ValueError((eid, group, name, h, f))
-                    seed_hits = arm["by_seed"] if exp >= 68 else by_seed.get(name, [])
+                    seed_hits = (
+                        arm["by_seed"] if exp in (68, 69) else by_seed.get(name, [])
+                    )
                     if seed_hits and (
                         sum(seed_hits) != h or len(seed_hits) != len(seeds)
                     ):
                         raise ValueError((eid, group, name, seed_hits))
                     hits[name] = h
-                    quality = arm["quality"] if exp >= 68 else None
+                    quality = arm["quality"] if exp in (68, 69) else None
                     score[name] = quality if exp == 68 else h / runs
                     deterministic = (exp, name) in {
                         (64, "exact"),
@@ -93,6 +105,11 @@ def collect():
                     ):
                         raise ValueError((eid, group, name, "deterministic repeat"))
                     factor = len(seeds) if deterministic else 1
+                    ms = (
+                        g.get("timing", {})
+                        .get(name, {})
+                        .get("quartiles_ms", ["", "", ""])
+                    )
                     results.append(
                         dict(
                             **common,
@@ -109,6 +126,9 @@ def collect():
                             distinct_trials=runs // factor,
                             distinct_hits=h // factor,
                             seed_hits=" ".join(map(str, seed_hits)),
+                            time_ms_q25=ms[0],
+                            time_ms_median=ms[1],
+                            time_ms_q75=ms[2],
                         )
                     )
                 for key, cmp in sorted(g.get("contrasts", {}).items()):
