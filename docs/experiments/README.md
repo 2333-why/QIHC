@@ -145,3 +145,5 @@
 2026-12-29　[E005-1.66](E005_posttraining/E005-1.66_record.md) 已完成。[同宽位置置换](E005_posttraining/E005-1.66_analysis_20261229.md)。
 
 2026-12-29　[E005-1.67](E005_posttraining/E005-1.67_record.md) 分阶段交叉对照和多边界修复准备中。
+
+2026-12-29　[E005-1.67](E005_posttraining/E005-1.67_record.md) 完成。[采样和修复交叉分析](E005_posttraining/E005-1.67_analysis_20261229.md)。
