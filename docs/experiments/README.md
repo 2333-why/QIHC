@@ -291,3 +291,7 @@
 - [E005-1.121](E005_posttraining/E005-1.121_record.md) 未适配 Qwen3-32B 在预定分层题组上复验紧凑二元表示，已登记。
 
 - [E005-1.95](E005_posttraining/E005-1.95_record.md) 与 [E005-1.120](E005_posttraining/E005-1.120_record.md) 已完成两种未适配小模型各 504 题的格式与长度配对。New 总量分别下降 69.97%、65.77%，引导命中增加 7.79、11.50 点。Llama 仍在执行。[E005-1.121](E005_posttraining/E005-1.121_record.md) 已启动 32B 分层复验。
+
+- [E005-1.86](E005_posttraining/E005-1.86_analysis.md)、[E005-1.87](E005_posttraining/E005-1.87_analysis.md)、[E005-1.88](E005_posttraining/E005-1.88_analysis.md) 全 4×300 份完成。32B 的反馈与引导提升分别为 26.22、4.56 点。两个适配检查点距离规则优于关系投票。[最终快照](E005_posttraining/E005-1.86_summary_20261229_003.json)
+
+- [E005-1.117](E005_posttraining/E005-1.117_record.md)　单轮修订 432 题已完成。22/432，输出 732,322。程序加引导和 HiGHS 命中分别增加 34.34 与 46.30 点。输出节省 45.11%，总量节省区间含零。[分析](E005_posttraining/E005-1.117_analysis.md)
