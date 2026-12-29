@@ -161,3 +161,5 @@
 2026-12-29 07:39 复核　[E005-1.50](E005_posttraining/E005-1.50_record.md) 至 [E005-1.54](E005_posttraining/E005-1.54_record.md) 原运行窗口已结束，未提交，无正式分数。保留预检结果。
 
 2026-12-29 07:55　[E005-1.70](E005_posttraining/E005-1.70_record.md) 已完成 1,350 道可联合更新题的四分支计时和 1,692 道主评测的公式核查。[条件读出、延长采样及原题迁移](E005_posttraining/E005-1.70_analysis_20261229.md)
+
+2026-12-29 11:27　[E005-1.71 Qwen3-32B 主实验](E005_posttraining/E005-1.71_record.md)、[E005-1.72 Llama-3.1-8B-Instruct](E005_posttraining/E005-1.72_record.md)、[E005-1.73 Qwen2.5-7B-Instruct](E005_posttraining/E005-1.73_record.md)、[E005-1.74 Gemma-3-27B-it](E005_posttraining/E005-1.74_record.md)、[E005-1.75 GLM-4-32B-0414](E005_posttraining/E005-1.75_record.md)、[E005-1.76 Qwen3-4B](E005_posttraining/E005-1.76_record.md) 准备中，432 道新题及 COIL-DEL 72 道拓扑迁移。
