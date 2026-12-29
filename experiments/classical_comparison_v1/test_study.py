@@ -3,7 +3,7 @@ from importlib.util import find_spec
 from qihc.generic.bounded import validate, objective, violations
 from experiments.blind_transfer_v1.replay import choose
 from .algorithms import HEURISTICS, EXACT, run
-from .study import trials
+from .study import trials, BackendPools
 
 
 def sample(dense=False):
@@ -53,10 +53,14 @@ class Test(unittest.TestCase):
         "run in shared environment",
     )
     def test_exact(self):
+        with BackendPools(EXACT, 3) as pools:
+            self.exact_checks(pools)
+
+    def exact_checks(self, pools):
         for dense in (False, True):
             for k in EXACT:
                 m = sample(dense)
-                z = run(m, "smoke", 17, k)
+                z = pools.submit(k, run, m, "smoke", 17, k).result(timeout=120)
                 self.assertTrue(z["proof"])
                 self.assertEqual(violations(m, z["x"]).sum(), 0)
                 self.assertEqual(objective(m, z["x"]), 4 if dense else 7)

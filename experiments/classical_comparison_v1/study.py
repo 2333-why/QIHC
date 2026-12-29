@@ -1,7 +1,7 @@
 """Two crossed inputs. Store only the program for solving. Score only after sealing."""
 
 from collections import Counter
-from concurrent.futures import ProcessPoolExecutor
+from qihc.generic.solver_baselines.isolation import BackendPools, ensure_backend
 from pathlib import Path
 from importlib import metadata
 import sys
@@ -115,43 +115,53 @@ def path(cid):
     return OUT / "runs" / (cid + ".json")
 
 
-def preload():
-    import highspy, pyscipopt
-    from ortools.sat.python import cp_model
-
-
-def solve(item):
-    c, lock = item
+def group(c, backend):
+    ensure_backend(backend)
+    if backend == "cp_sat":
+        from ortools.sat.python import cp_model
+    elif backend == "scip":
+        import pyscipopt
+    elif backend == "highs":
+        import highspy
     i = c["id"]
-    p = path(i)
-    if p.exists():
-        z = load(p)
-        require(z["manifest"] == lock and z["id"] == i, "resume key")
-        return digest(p)
-    # Rotate execution order without using question type or reference outcomes.
     rng = np.random.default_rng(int(value_digest(i)[:8], 16))
-    methods = list(METHODS)
+    methods = list(HEURISTICS) if backend == "sampling" else [backend]
     order = list(SOURCES)
     rng.shuffle(methods)
     rng.shuffle(order)
-    data = {k: {} for k in SOURCES}
+    data = {s: {} for s in SOURCES}
     for s in order:
-        m = c["programs"][s]
         for k in methods:
-            data[s][k] = [run(m, i, r, k) for r in trials(k)]
-    return sealed(p, dict(id=i, manifest=lock, outputs=data))
+            data[s][k] = [run(c["programs"][s], i, r, k) for r in trials(k)]
+    return data
 
 
 def replay():
     cases, lock = verify()
-    with ProcessPoolExecutor(6, initializer=preload) as pool:
-        files = {}
-        for c, h in zip(
-            cases, pool.map(solve, [(c, lock) for c in cases]), strict=True
-        ):
-            files[c["id"]] = h
+    backends = ("sampling", "highs", "scip", "cp_sat")
+    files = {}
+    tasks = {}
+    with BackendPools(backends, 6) as pools:
+        for c in cases:
+            i = c["id"]
+            p = path(i)
+            if p.exists():
+                z = load(p)
+                require(z["manifest"] == lock and z["id"] == i, "resume key")
+                files[i] = digest(p)
+                continue
+            tasks[i] = [pools.submit(k, group, c, k) for k in backends]
+        for i, futures in tasks.items():
+            data = {s: {} for s in SOURCES}
+            for f in futures:
+                part = f.result()
+                for s in SOURCES:
+                    data[s].update(part[s])
+            require(all(set(val) == set(METHODS) for val in data.values()), "methods")
+            files[i] = sealed(path(i), dict(id=i, manifest=lock, outputs=data))
             if len(files) % 24 == 0:
                 print("DONE", len(files), flush=True)
+    files = {c["id"]: files[c["id"]] for c in cases}
     print("FROZEN", sealed(OUT / "frozen.json", dict(lock=lock, hashes=files)))
 
 
