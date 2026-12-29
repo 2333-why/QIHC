@@ -78,3 +78,12 @@ class Test(unittest.TestCase):
             self.assertLessEqual(key(q["proposals"]), key(q["one"]))
             for tag in ["one", "proposals", "visited", "uniform"]:
                 self.assertLessEqual(key(q[tag]), key(q["baseline"]))
+
+    def test_original_scores(self):
+        from .run import original_score
+
+        r = dict(gold=as_model(toy(10)), optimum=0)
+        self.assertEqual(original_score(r, None), (0, 0, 0))
+        self.assertEqual(original_score(r, [0] * 10), (1, 1, 1))
+        r["optimum"] = 1
+        self.assertEqual(original_score(r, [0] * 10), (0, 0, 1))

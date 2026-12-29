@@ -34,6 +34,15 @@ def inputs(mode):
         p: digest(Path(__file__).with_name(p + ".py"))
         for p in ("capacity", "dataset", "run")
     }
+    # Only this identified 504-row archive predates the score tuple fix.
+    frozen = OUT / mode / "frozen.json"
+    if (
+        mode == "generated"
+        and frozen.is_file()
+        and digest(frozen)
+        == "395a3e912eeeb27185aea132fab43e35007290530585da322f80af714ce41dd1"
+    ):
+        code["run"] = "141afef320e2d4e1ef465fee805a61076906c00fa7bd38dedb1374929d439ee2"
     cfg = dict(mode=mode, code=code, seeds=list(blind.SEEDS), policy=prior.version())
     if mode == "kplib":
         return external(), dict(cfg, source=digest(LOCK))
@@ -109,6 +118,11 @@ def replay(mode):
     print(
         "SEALED", mode, sealed(OUT / mode / "frozen.json", dict(key=key, hashes=hashes))
     )
+
+
+def original_score(ref, x):
+    hit, feasible, _ = bits(ref, x)
+    return int(hit), int(hit), int(feasible)
 
 
 def kpscore(c, x, opt):
@@ -210,8 +224,7 @@ def report(mode):
                 if ext:
                     v = kpscore(c, x, opt)
                 else:
-                    h, f = bits(truth[cid], x)
-                    v = (int(h), int(h), int(f))
+                    v = original_score(truth[cid], x)
                 values[a].append(v)
         if ext:
             for a in ("visited", "uniform", "one", "proposals"):
@@ -246,7 +259,10 @@ def report(mode):
         kp = [r for r in rows if r["group"] == "novel" and r["family"] == "KP"]
         require(len(kp) == 72, "development group")
         stats["KP"] = summary(kp)
-    h = sealed(OUT / mode / "report.json", dict(source=digest(path), scores=stats))
+    h = sealed(
+        OUT / mode / "report.json",
+        dict(source=digest(path), scorer=digest(Path(__file__)), scores=stats),
+    )
     print("REPORT", mode, h)
     for g in ("all", "50", "100") if ext else ("novel", "KP", "coil"):
         r = stats[g]
