@@ -259,3 +259,5 @@
 2026-12-29 19:57　[E005-1.112](E005_posttraining/E005-1.112_record.md) 在各检查点内部比较直接作答与写程序，区分可行和最优，固定外部求解器后逐题分析。
 
 2026-12-29 20:04　[E005-1.104](E005_posttraining/E005-1.104_record.md) 完成三个模型的共享容量分支回放。[E005-1.105](E005_posttraining/E005-1.105_record.md) 已提交 32B。[E005-1.106](E005_posttraining/E005-1.106_analysis_20261229.md) 两轮推导全组完成。[E005-1.111](E005_posttraining/E005-1.111_record.md) 已核对 Qwen3 两个规模。[E005-1.112](E005_posttraining/E005-1.112_record.md) 已核对六个单轮检查点及一个两轮对照。
+
+2026-12-29 20:15　[E005-1.113](E005_posttraining/E005-1.113_record.md) 与 [E005-1.114](E005_posttraining/E005-1.114_record.md) 通过独立全空间枚举核对最优集，统计集合相等和均匀选择命中率。
