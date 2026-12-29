@@ -285,3 +285,5 @@
 - [E005-1.101](E005_posttraining/E005-1.101_record.md)　Llama-3.1-8B 三个训练检查点 3×504 题全部完成。New 上 SFT 740、等权 718、继续训练 691/1296。去反馈和局部两项校正显著。[分析](E005_posttraining/E005-1.101_analysis.md)
 
 - [E005-1.120](E005_posttraining/E005-1.120_record.md)　输入与输出权重、二轮读入折扣、每次命中成本和紧凑接口用量。已登记。
+
+- [E005-1.120](E005_posttraining/E005-1.120_record.md) 已完成未适配 32B 三种回答方式的权重敏感性，单轮修订和紧凑格式待封存。另 [E005-1.96](E005_posttraining/E005-1.96_record.md) 本晚仅数据预检，未提交 GPU。
