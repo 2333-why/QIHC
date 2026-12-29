@@ -289,3 +289,5 @@
 - [E005-1.120](E005_posttraining/E005-1.120_record.md) 已完成未适配 32B 三种回答方式的权重敏感性，单轮修订和紧凑格式待封存。另 [E005-1.96](E005_posttraining/E005-1.96_record.md) 本晚仅数据预检，未提交 GPU。
 
 - [E005-1.121](E005_posttraining/E005-1.121_record.md) 未适配 Qwen3-32B 在预定分层题组上复验紧凑二元表示，已登记。
+
+- [E005-1.95](E005_posttraining/E005-1.95_record.md) 与 [E005-1.120](E005_posttraining/E005-1.120_record.md) 已完成两种未适配小模型各 504 题的格式与长度配对。New 总量分别下降 69.97%、65.77%，引导命中增加 7.79、11.50 点。Llama 仍在执行。[E005-1.121](E005_posttraining/E005-1.121_record.md) 已启动 32B 分层复验。
