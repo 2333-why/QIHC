@@ -1,0 +1,4664 @@
+{
+  "source": "95b8fbd0288379be1e7ce7d8b12fcb53a7985ad575cccc8fd3f7d130d73d7e7a",
+  "code": {
+    "report.py": "36fec0a85098778692cdb2117eba029b6bce70bf5a7246b991085afe9a065630"
+  },
+  "overview": {
+    "novel": {
+      "valid": 412,
+      "raw_match": 179,
+      "post_match": 254,
+      "block": 326,
+      "raw_block": 326,
+      "prompt": 431724,
+      "tokens": 366277,
+      "n": 432,
+      "new_match": 75,
+      "lost_match": 0,
+      "kind": {
+        "sym": 41,
+        "none": 333,
+        "star": 29,
+        "pair": 29
+      },
+      "seconds": 3616.6711849542594,
+      "device": {
+        "NVIDIA H200": 432
+      },
+      "status": {
+        "highs": {
+          "optimal": 387,
+          "infeasible": 25,
+          "no_parse": 20
+        },
+        "highs_raw": {
+          "optimal": 386,
+          "infeasible": 26,
+          "no_parse": 20
+        }
+      },
+      "hits": {
+        "full": [
+          224,
+          236,
+          231
+        ],
+        "local": [
+          162,
+          170,
+          166
+        ],
+        "sampled": [
+          210,
+          221,
+          227
+        ],
+        "raw": [
+          173,
+          181,
+          175
+        ],
+        "raw_local": [
+          126,
+          130,
+          132
+        ],
+        "displaced": [
+          155,
+          164,
+          160
+        ],
+        "metropolis": [
+          232,
+          239,
+          230
+        ],
+        "highs": [
+          274
+        ],
+        "highs_raw": [
+          215
+        ]
+      },
+      "feasible": {
+        "full": [
+          345,
+          347,
+          345
+        ],
+        "local": [
+          346,
+          345,
+          348
+        ],
+        "sampled": [
+          347,
+          347,
+          345
+        ],
+        "raw": [
+          318,
+          321,
+          315
+        ],
+        "raw_local": [
+          320,
+          316,
+          319
+        ],
+        "displaced": [
+          300,
+          302,
+          300
+        ],
+        "metropolis": [
+          345,
+          346,
+          347
+        ],
+        "highs": [
+          339
+        ],
+        "highs_raw": [
+          311
+        ]
+      }
+    },
+    "novel.family.KP": {
+      "valid": 71,
+      "raw_match": 68,
+      "post_match": 68,
+      "block": 0,
+      "raw_block": 0,
+      "prompt": 74844,
+      "tokens": 27652,
+      "n": 72,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 72
+      },
+      "seconds": 486.0483740871615,
+      "device": {
+        "NVIDIA H200": 72
+      },
+      "status": {
+        "highs": {
+          "optimal": 71,
+          "no_parse": 1
+        },
+        "highs_raw": {
+          "optimal": 71,
+          "no_parse": 1
+        }
+      },
+      "hits": {
+        "full": [
+          23,
+          25,
+          27
+        ],
+        "local": [
+          16,
+          14,
+          21
+        ],
+        "sampled": [
+          23,
+          25,
+          27
+        ],
+        "raw": [
+          23,
+          25,
+          27
+        ],
+        "raw_local": [
+          16,
+          14,
+          21
+        ],
+        "displaced": [
+          23,
+          25,
+          27
+        ],
+        "metropolis": [
+          27,
+          29,
+          26
+        ],
+        "highs": [
+          68
+        ],
+        "highs_raw": [
+          68
+        ]
+      },
+      "feasible": {
+        "full": [
+          71,
+          71,
+          71
+        ],
+        "local": [
+          71,
+          71,
+          71
+        ],
+        "sampled": [
+          71,
+          71,
+          71
+        ],
+        "raw": [
+          71,
+          71,
+          71
+        ],
+        "raw_local": [
+          71,
+          71,
+          71
+        ],
+        "displaced": [
+          71,
+          71,
+          71
+        ],
+        "metropolis": [
+          71,
+          71,
+          71
+        ],
+        "highs": [
+          71
+        ],
+        "highs_raw": [
+          71
+        ]
+      }
+    },
+    "novel.family.MAXCUT": {
+      "valid": 71,
+      "raw_match": 0,
+      "post_match": 32,
+      "block": 71,
+      "raw_block": 71,
+      "prompt": 71048,
+      "tokens": 45036,
+      "n": 72,
+      "new_match": 32,
+      "lost_match": 0,
+      "kind": {
+        "sym": 41,
+        "none": 31
+      },
+      "seconds": 614.5938935125596,
+      "device": {
+        "NVIDIA H200": 72
+      },
+      "status": {
+        "highs": {
+          "optimal": 67,
+          "infeasible": 4,
+          "no_parse": 1
+        },
+        "highs_raw": {
+          "optimal": 67,
+          "infeasible": 4,
+          "no_parse": 1
+        }
+      },
+      "hits": {
+        "full": [
+          36,
+          44,
+          40
+        ],
+        "local": [
+          24,
+          27,
+          23
+        ],
+        "sampled": [
+          37,
+          34,
+          40
+        ],
+        "raw": [
+          11,
+          14,
+          11
+        ],
+        "raw_local": [
+          9,
+          10,
+          11
+        ],
+        "displaced": [
+          7,
+          12,
+          8
+        ],
+        "metropolis": [
+          39,
+          43,
+          38
+        ],
+        "highs": [
+          36
+        ],
+        "highs_raw": [
+          5
+        ]
+      },
+      "feasible": {
+        "full": [
+          71,
+          71,
+          71
+        ],
+        "local": [
+          71,
+          71,
+          71
+        ],
+        "sampled": [
+          71,
+          71,
+          71
+        ],
+        "raw": [
+          71,
+          71,
+          71
+        ],
+        "raw_local": [
+          71,
+          71,
+          71
+        ],
+        "displaced": [
+          71,
+          71,
+          71
+        ],
+        "metropolis": [
+          71,
+          71,
+          71
+        ],
+        "highs": [
+          67
+        ],
+        "highs_raw": [
+          67
+        ]
+      }
+    },
+    "novel.family.MCP": {
+      "valid": 64,
+      "raw_match": 31,
+      "post_match": 35,
+      "block": 57,
+      "raw_block": 57,
+      "prompt": 71192,
+      "tokens": 76807,
+      "n": 72,
+      "new_match": 4,
+      "lost_match": 0,
+      "kind": {
+        "none": 66,
+        "pair": 6
+      },
+      "seconds": 657.6366544250825,
+      "device": {
+        "NVIDIA H200": 72
+      },
+      "status": {
+        "highs": {
+          "optimal": 60,
+          "infeasible": 4,
+          "no_parse": 8
+        },
+        "highs_raw": {
+          "optimal": 60,
+          "infeasible": 4,
+          "no_parse": 8
+        }
+      },
+      "hits": {
+        "full": [
+          40,
+          41,
+          40
+        ],
+        "local": [
+          28,
+          30,
+          26
+        ],
+        "sampled": [
+          39,
+          39,
+          39
+        ],
+        "raw": [
+          38,
+          40,
+          38
+        ],
+        "raw_local": [
+          28,
+          29,
+          23
+        ],
+        "displaced": [
+          36,
+          37,
+          36
+        ],
+        "metropolis": [
+          40,
+          41,
+          41
+        ],
+        "highs": [
+          41
+        ],
+        "highs_raw": [
+          40
+        ]
+      },
+      "feasible": {
+        "full": [
+          50,
+          50,
+          49
+        ],
+        "local": [
+          50,
+          49,
+          50
+        ],
+        "sampled": [
+          50,
+          50,
+          50
+        ],
+        "raw": [
+          48,
+          49,
+          47
+        ],
+        "raw_local": [
+          49,
+          47,
+          47
+        ],
+        "displaced": [
+          46,
+          46,
+          45
+        ],
+        "metropolis": [
+          49,
+          50,
+          50
+        ],
+        "highs": [
+          47
+        ],
+        "highs_raw": [
+          46
+        ]
+      }
+    },
+    "novel.family.MDS": {
+      "valid": 72,
+      "raw_match": 0,
+      "post_match": 26,
+      "block": 69,
+      "raw_block": 69,
+      "prompt": 72372,
+      "tokens": 66876,
+      "n": 72,
+      "new_match": 26,
+      "lost_match": 0,
+      "kind": {
+        "star": 28,
+        "none": 38,
+        "pair": 6
+      },
+      "seconds": 646.7408408338672,
+      "device": {
+        "NVIDIA H200": 72
+      },
+      "status": {
+        "highs": {
+          "optimal": 66,
+          "infeasible": 6
+        },
+        "highs_raw": {
+          "optimal": 66,
+          "infeasible": 6
+        }
+      },
+      "hits": {
+        "full": [
+          24,
+          24,
+          23
+        ],
+        "local": [
+          21,
+          20,
+          18
+        ],
+        "sampled": [
+          19,
+          23,
+          22
+        ],
+        "raw": [
+          6,
+          6,
+          5
+        ],
+        "raw_local": [
+          6,
+          4,
+          5
+        ],
+        "displaced": [
+          1,
+          1,
+          1
+        ],
+        "metropolis": [
+          24,
+          25,
+          24
+        ],
+        "highs": [
+          27
+        ],
+        "highs_raw": [
+          5
+        ]
+      },
+      "feasible": {
+        "full": [
+          40,
+          40,
+          40
+        ],
+        "local": [
+          40,
+          40,
+          40
+        ],
+        "sampled": [
+          40,
+          40,
+          40
+        ],
+        "raw": [
+          20,
+          21,
+          19
+        ],
+        "raw_local": [
+          21,
+          18,
+          20
+        ],
+        "displaced": [
+          13,
+          13,
+          13
+        ],
+        "metropolis": [
+          40,
+          40,
+          40
+        ],
+        "highs": [
+          40
+        ],
+        "highs_raw": [
+          19
+        ]
+      }
+    },
+    "novel.family.MIS": {
+      "valid": 66,
+      "raw_match": 36,
+      "post_match": 46,
+      "block": 62,
+      "raw_block": 62,
+      "prompt": 71228,
+      "tokens": 85040,
+      "n": 72,
+      "new_match": 10,
+      "lost_match": 0,
+      "kind": {
+        "pair": 11,
+        "none": 61
+      },
+      "seconds": 613.4997136611105,
+      "device": {
+        "NVIDIA H200": 72
+      },
+      "status": {
+        "highs": {
+          "optimal": 65,
+          "no_parse": 6,
+          "infeasible": 1
+        },
+        "highs_raw": {
+          "optimal": 65,
+          "no_parse": 6,
+          "infeasible": 1
+        }
+      },
+      "hits": {
+        "full": [
+          54,
+          55,
+          54
+        ],
+        "local": [
+          38,
+          44,
+          46
+        ],
+        "sampled": [
+          47,
+          54,
+          53
+        ],
+        "raw": [
+          49,
+          50,
+          49
+        ],
+        "raw_local": [
+          33,
+          39,
+          40
+        ],
+        "displaced": [
+          44,
+          45,
+          44
+        ],
+        "metropolis": [
+          55,
+          54,
+          54
+        ],
+        "highs": [
+          55
+        ],
+        "highs_raw": [
+          50
+        ]
+      },
+      "feasible": {
+        "full": [
+          59,
+          60,
+          59
+        ],
+        "local": [
+          59,
+          60,
+          61
+        ],
+        "sampled": [
+          60,
+          60,
+          59
+        ],
+        "raw": [
+          55,
+          55,
+          54
+        ],
+        "raw_local": [
+          54,
+          56,
+          55
+        ],
+        "displaced": [
+          49,
+          50,
+          49
+        ],
+        "metropolis": [
+          59,
+          59,
+          60
+        ],
+        "highs": [
+          59
+        ],
+        "highs_raw": [
+          54
+        ]
+      }
+    },
+    "novel.family.MVC": {
+      "valid": 68,
+      "raw_match": 44,
+      "post_match": 47,
+      "block": 67,
+      "raw_block": 67,
+      "prompt": 71040,
+      "tokens": 64866,
+      "n": 72,
+      "new_match": 3,
+      "lost_match": 0,
+      "kind": {
+        "none": 65,
+        "pair": 6,
+        "star": 1
+      },
+      "seconds": 598.1517084344715,
+      "device": {
+        "NVIDIA H200": 72
+      },
+      "status": {
+        "highs": {
+          "optimal": 58,
+          "infeasible": 10,
+          "no_parse": 4
+        },
+        "highs_raw": {
+          "optimal": 57,
+          "infeasible": 11,
+          "no_parse": 4
+        }
+      },
+      "hits": {
+        "full": [
+          47,
+          47,
+          47
+        ],
+        "local": [
+          35,
+          35,
+          32
+        ],
+        "sampled": [
+          45,
+          46,
+          46
+        ],
+        "raw": [
+          46,
+          46,
+          45
+        ],
+        "raw_local": [
+          34,
+          34,
+          32
+        ],
+        "displaced": [
+          44,
+          44,
+          44
+        ],
+        "metropolis": [
+          47,
+          47,
+          47
+        ],
+        "highs": [
+          47
+        ],
+        "highs_raw": [
+          47
+        ]
+      },
+      "feasible": {
+        "full": [
+          54,
+          55,
+          55
+        ],
+        "local": [
+          55,
+          54,
+          55
+        ],
+        "sampled": [
+          55,
+          55,
+          54
+        ],
+        "raw": [
+          53,
+          54,
+          53
+        ],
+        "raw_local": [
+          54,
+          53,
+          55
+        ],
+        "displaced": [
+          50,
+          51,
+          51
+        ],
+        "metropolis": [
+          55,
+          55,
+          55
+        ],
+        "highs": [
+          55
+        ],
+        "highs_raw": [
+          54
+        ]
+      }
+    },
+    "novel.n.15": {
+      "valid": 142,
+      "raw_match": 75,
+      "post_match": 99,
+      "block": 115,
+      "raw_block": 115,
+      "prompt": 136256,
+      "tokens": 89845,
+      "n": 144,
+      "new_match": 24,
+      "lost_match": 0,
+      "kind": {
+        "none": 110,
+        "sym": 13,
+        "pair": 11,
+        "star": 10
+      },
+      "seconds": 1129.1147759003225,
+      "device": {
+        "NVIDIA H200": 144
+      },
+      "status": {
+        "highs": {
+          "optimal": 136,
+          "infeasible": 6,
+          "no_parse": 2
+        },
+        "highs_raw": {
+          "optimal": 136,
+          "infeasible": 6,
+          "no_parse": 2
+        }
+      },
+      "hits": {
+        "full": [
+          93,
+          96,
+          97
+        ],
+        "local": [
+          88,
+          87,
+          89
+        ],
+        "sampled": [
+          93,
+          93,
+          96
+        ],
+        "raw": [
+          76,
+          79,
+          78
+        ],
+        "raw_local": [
+          71,
+          71,
+          75
+        ],
+        "displaced": [
+          69,
+          72,
+          73
+        ],
+        "metropolis": [
+          96,
+          95,
+          95
+        ],
+        "highs": [
+          102
+        ],
+        "highs_raw": [
+          87
+        ]
+      },
+      "feasible": {
+        "full": [
+          127,
+          127,
+          127
+        ],
+        "local": [
+          127,
+          127,
+          127
+        ],
+        "sampled": [
+          127,
+          127,
+          127
+        ],
+        "raw": [
+          118,
+          119,
+          117
+        ],
+        "raw_local": [
+          118,
+          117,
+          119
+        ],
+        "displaced": [
+          111,
+          111,
+          111
+        ],
+        "metropolis": [
+          127,
+          127,
+          127
+        ],
+        "highs": [
+          126
+        ],
+        "highs_raw": [
+          118
+        ]
+      }
+    },
+    "novel.n.21": {
+      "valid": 133,
+      "raw_match": 68,
+      "post_match": 90,
+      "block": 105,
+      "raw_block": 105,
+      "prompt": 143560,
+      "tokens": 134831,
+      "n": 144,
+      "new_match": 22,
+      "lost_match": 0,
+      "kind": {
+        "sym": 9,
+        "none": 117,
+        "pair": 7,
+        "star": 11
+      },
+      "seconds": 1434.2860293655528,
+      "device": {
+        "NVIDIA H200": 144
+      },
+      "status": {
+        "highs": {
+          "optimal": 129,
+          "infeasible": 4,
+          "no_parse": 11
+        },
+        "highs_raw": {
+          "optimal": 128,
+          "infeasible": 5,
+          "no_parse": 11
+        }
+      },
+      "hits": {
+        "full": [
+          79,
+          83,
+          80
+        ],
+        "local": [
+          56,
+          58,
+          50
+        ],
+        "sampled": [
+          71,
+          78,
+          78
+        ],
+        "raw": [
+          62,
+          65,
+          63
+        ],
+        "raw_local": [
+          41,
+          44,
+          37
+        ],
+        "displaced": [
+          58,
+          62,
+          59
+        ],
+        "metropolis": [
+          80,
+          85,
+          82
+        ],
+        "highs": [
+          94
+        ],
+        "highs_raw": [
+          74
+        ]
+      },
+      "feasible": {
+        "full": [
+          117,
+          117,
+          117
+        ],
+        "local": [
+          117,
+          117,
+          117
+        ],
+        "sampled": [
+          117,
+          117,
+          117
+        ],
+        "raw": [
+          106,
+          106,
+          106
+        ],
+        "raw_local": [
+          106,
+          106,
+          105
+        ],
+        "displaced": [
+          102,
+          102,
+          102
+        ],
+        "metropolis": [
+          117,
+          117,
+          117
+        ],
+        "highs": [
+          115
+        ],
+        "highs_raw": [
+          103
+        ]
+      }
+    },
+    "novel.n.27": {
+      "valid": 137,
+      "raw_match": 36,
+      "post_match": 65,
+      "block": 106,
+      "raw_block": 106,
+      "prompt": 151908,
+      "tokens": 141601,
+      "n": 144,
+      "new_match": 29,
+      "lost_match": 0,
+      "kind": {
+        "none": 106,
+        "star": 8,
+        "sym": 19,
+        "pair": 11
+      },
+      "seconds": 1053.2703796883766,
+      "device": {
+        "NVIDIA H200": 144
+      },
+      "status": {
+        "highs": {
+          "optimal": 122,
+          "infeasible": 15,
+          "no_parse": 7
+        },
+        "highs_raw": {
+          "optimal": 122,
+          "infeasible": 15,
+          "no_parse": 7
+        }
+      },
+      "hits": {
+        "full": [
+          52,
+          57,
+          54
+        ],
+        "local": [
+          18,
+          25,
+          27
+        ],
+        "sampled": [
+          46,
+          50,
+          53
+        ],
+        "raw": [
+          35,
+          37,
+          34
+        ],
+        "raw_local": [
+          14,
+          15,
+          20
+        ],
+        "displaced": [
+          28,
+          30,
+          28
+        ],
+        "metropolis": [
+          56,
+          59,
+          53
+        ],
+        "highs": [
+          78
+        ],
+        "highs_raw": [
+          54
+        ]
+      },
+      "feasible": {
+        "full": [
+          101,
+          103,
+          101
+        ],
+        "local": [
+          102,
+          101,
+          104
+        ],
+        "sampled": [
+          103,
+          103,
+          101
+        ],
+        "raw": [
+          94,
+          96,
+          92
+        ],
+        "raw_local": [
+          96,
+          93,
+          95
+        ],
+        "displaced": [
+          87,
+          89,
+          87
+        ],
+        "metropolis": [
+          101,
+          102,
+          103
+        ],
+        "highs": [
+          98
+        ],
+        "highs_raw": [
+          90
+        ]
+      }
+    },
+    "novel.variant.0": {
+      "valid": 209,
+      "raw_match": 101,
+      "post_match": 122,
+      "block": 172,
+      "raw_block": 172,
+      "prompt": 215656,
+      "tokens": 181267,
+      "n": 216,
+      "new_match": 21,
+      "lost_match": 0,
+      "kind": {
+        "none": 183,
+        "pair": 24,
+        "sym": 9
+      },
+      "seconds": 1784.379001423967,
+      "device": {
+        "NVIDIA H200": 216
+      },
+      "status": {
+        "highs": {
+          "optimal": 189,
+          "infeasible": 20,
+          "no_parse": 7
+        },
+        "highs_raw": {
+          "optimal": 188,
+          "infeasible": 21,
+          "no_parse": 7
+        }
+      },
+      "hits": {
+        "full": [
+          105,
+          110,
+          108
+        ],
+        "local": [
+          70,
+          76,
+          72
+        ],
+        "sampled": [
+          94,
+          104,
+          106
+        ],
+        "raw": [
+          92,
+          97,
+          93
+        ],
+        "raw_local": [
+          61,
+          67,
+          65
+        ],
+        "displaced": [
+          84,
+          88,
+          86
+        ],
+        "metropolis": [
+          108,
+          115,
+          107
+        ],
+        "highs": [
+          126
+        ],
+        "highs_raw": [
+          112
+        ]
+      },
+      "feasible": {
+        "full": [
+          163,
+          164,
+          163
+        ],
+        "local": [
+          163,
+          163,
+          164
+        ],
+        "sampled": [
+          163,
+          164,
+          163
+        ],
+        "raw": [
+          158,
+          159,
+          156
+        ],
+        "raw_local": [
+          158,
+          157,
+          157
+        ],
+        "displaced": [
+          149,
+          150,
+          149
+        ],
+        "metropolis": [
+          163,
+          164,
+          163
+        ],
+        "highs": [
+          159
+        ],
+        "highs_raw": [
+          153
+        ]
+      }
+    },
+    "novel.variant.1": {
+      "valid": 203,
+      "raw_match": 78,
+      "post_match": 132,
+      "block": 154,
+      "raw_block": 154,
+      "prompt": 216068,
+      "tokens": 185010,
+      "n": 216,
+      "new_match": 54,
+      "lost_match": 0,
+      "kind": {
+        "sym": 32,
+        "star": 29,
+        "none": 150,
+        "pair": 5
+      },
+      "seconds": 1832.292183530282,
+      "device": {
+        "NVIDIA H200": 216
+      },
+      "status": {
+        "highs": {
+          "optimal": 198,
+          "infeasible": 5,
+          "no_parse": 13
+        },
+        "highs_raw": {
+          "optimal": 198,
+          "infeasible": 5,
+          "no_parse": 13
+        }
+      },
+      "hits": {
+        "full": [
+          119,
+          126,
+          123
+        ],
+        "local": [
+          92,
+          94,
+          94
+        ],
+        "sampled": [
+          116,
+          117,
+          121
+        ],
+        "raw": [
+          81,
+          84,
+          82
+        ],
+        "raw_local": [
+          65,
+          63,
+          67
+        ],
+        "displaced": [
+          71,
+          76,
+          74
+        ],
+        "metropolis": [
+          124,
+          124,
+          123
+        ],
+        "highs": [
+          148
+        ],
+        "highs_raw": [
+          103
+        ]
+      },
+      "feasible": {
+        "full": [
+          182,
+          183,
+          182
+        ],
+        "local": [
+          183,
+          182,
+          184
+        ],
+        "sampled": [
+          184,
+          183,
+          182
+        ],
+        "raw": [
+          160,
+          162,
+          159
+        ],
+        "raw_local": [
+          162,
+          159,
+          162
+        ],
+        "displaced": [
+          151,
+          152,
+          151
+        ],
+        "metropolis": [
+          182,
+          182,
+          184
+        ],
+        "highs": [
+          180
+        ],
+        "highs_raw": [
+          158
+        ]
+      }
+    },
+    "novel.kind.none": {
+      "valid": 313,
+      "raw_match": 179,
+      "post_match": 179,
+      "block": 227,
+      "raw_block": 227,
+      "prompt": 333164,
+      "tokens": 293689,
+      "n": 333,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 333
+      },
+      "seconds": 2791.820211537766,
+      "device": {
+        "NVIDIA H200": 333
+      },
+      "status": {
+        "highs": {
+          "optimal": 291,
+          "infeasible": 22,
+          "no_parse": 20
+        },
+        "highs_raw": {
+          "optimal": 291,
+          "infeasible": 22,
+          "no_parse": 20
+        }
+      },
+      "hits": {
+        "full": [
+          153,
+          161,
+          158
+        ],
+        "local": [
+          113,
+          116,
+          114
+        ],
+        "sampled": [
+          143,
+          156,
+          155
+        ],
+        "raw": [
+          153,
+          161,
+          158
+        ],
+        "raw_local": [
+          113,
+          116,
+          114
+        ],
+        "displaced": [
+          153,
+          161,
+          158
+        ],
+        "metropolis": [
+          157,
+          164,
+          157
+        ],
+        "highs": [
+          195
+        ],
+        "highs_raw": [
+          195
+        ]
+      },
+      "feasible": {
+        "full": [
+          257,
+          259,
+          257
+        ],
+        "local": [
+          258,
+          257,
+          260
+        ],
+        "sampled": [
+          259,
+          259,
+          257
+        ],
+        "raw": [
+          257,
+          259,
+          257
+        ],
+        "raw_local": [
+          258,
+          257,
+          260
+        ],
+        "displaced": [
+          257,
+          259,
+          257
+        ],
+        "metropolis": [
+          257,
+          258,
+          259
+        ],
+        "highs": [
+          251
+        ],
+        "highs_raw": [
+          251
+        ]
+      }
+    },
+    "novel.kind.pair": {
+      "valid": 29,
+      "raw_match": 0,
+      "post_match": 17,
+      "block": 29,
+      "raw_block": 29,
+      "prompt": 28722,
+      "tokens": 27027,
+      "n": 29,
+      "new_match": 17,
+      "lost_match": 0,
+      "kind": {
+        "pair": 29
+      },
+      "seconds": 230.58143852620077,
+      "device": {
+        "NVIDIA H200": 29
+      },
+      "status": {
+        "highs": {
+          "optimal": 26,
+          "infeasible": 3
+        },
+        "highs_raw": {
+          "optimal": 25,
+          "infeasible": 4
+        }
+      },
+      "hits": {
+        "full": [
+          17,
+          17,
+          17
+        ],
+        "local": [
+          12,
+          13,
+          16
+        ],
+        "sampled": [
+          16,
+          15,
+          17
+        ],
+        "raw": [
+          9,
+          10,
+          8
+        ],
+        "raw_local": [
+          6,
+          6,
+          7
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          17,
+          17,
+          17
+        ],
+        "highs": [
+          17
+        ],
+        "highs_raw": [
+          11
+        ]
+      },
+      "feasible": {
+        "full": [
+          19,
+          19,
+          19
+        ],
+        "local": [
+          19,
+          19,
+          19
+        ],
+        "sampled": [
+          19,
+          19,
+          19
+        ],
+        "raw": [
+          13,
+          13,
+          11
+        ],
+        "raw_local": [
+          13,
+          13,
+          11
+        ],
+        "displaced": [
+          1,
+          1,
+          1
+        ],
+        "metropolis": [
+          19,
+          19,
+          19
+        ],
+        "highs": [
+          19
+        ],
+        "highs_raw": [
+          13
+        ]
+      }
+    },
+    "novel.kind.star": {
+      "valid": 29,
+      "raw_match": 0,
+      "post_match": 26,
+      "block": 29,
+      "raw_block": 29,
+      "prompt": 28808,
+      "tokens": 26389,
+      "n": 29,
+      "new_match": 26,
+      "lost_match": 0,
+      "kind": {
+        "star": 29
+      },
+      "seconds": 254.9822569484047,
+      "device": {
+        "NVIDIA H200": 29
+      },
+      "status": {
+        "highs": {
+          "optimal": 29
+        },
+        "highs_raw": {
+          "optimal": 29
+        }
+      },
+      "hits": {
+        "full": [
+          23,
+          23,
+          22
+        ],
+        "local": [
+          20,
+          19,
+          17
+        ],
+        "sampled": [
+          18,
+          22,
+          21
+        ],
+        "raw": [
+          5,
+          5,
+          4
+        ],
+        "raw_local": [
+          5,
+          3,
+          4
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          23,
+          24,
+          23
+        ],
+        "highs": [
+          26
+        ],
+        "highs_raw": [
+          4
+        ]
+      },
+      "feasible": {
+        "full": [
+          28,
+          28,
+          28
+        ],
+        "local": [
+          28,
+          28,
+          28
+        ],
+        "sampled": [
+          28,
+          28,
+          28
+        ],
+        "raw": [
+          7,
+          8,
+          6
+        ],
+        "raw_local": [
+          8,
+          5,
+          7
+        ],
+        "displaced": [
+          1,
+          1,
+          1
+        ],
+        "metropolis": [
+          28,
+          28,
+          28
+        ],
+        "highs": [
+          28
+        ],
+        "highs_raw": [
+          6
+        ]
+      }
+    },
+    "novel.kind.sym": {
+      "valid": 41,
+      "raw_match": 0,
+      "post_match": 32,
+      "block": 41,
+      "raw_block": 41,
+      "prompt": 41030,
+      "tokens": 19172,
+      "n": 41,
+      "new_match": 32,
+      "lost_match": 0,
+      "kind": {
+        "sym": 41
+      },
+      "seconds": 339.287277941883,
+      "device": {
+        "NVIDIA H200": 41
+      },
+      "status": {
+        "highs": {
+          "optimal": 41
+        },
+        "highs_raw": {
+          "optimal": 41
+        }
+      },
+      "hits": {
+        "full": [
+          31,
+          35,
+          34
+        ],
+        "local": [
+          17,
+          22,
+          19
+        ],
+        "sampled": [
+          33,
+          28,
+          34
+        ],
+        "raw": [
+          6,
+          5,
+          5
+        ],
+        "raw_local": [
+          2,
+          5,
+          7
+        ],
+        "displaced": [
+          2,
+          3,
+          2
+        ],
+        "metropolis": [
+          35,
+          34,
+          33
+        ],
+        "highs": [
+          36
+        ],
+        "highs_raw": [
+          5
+        ]
+      },
+      "feasible": {
+        "full": [
+          41,
+          41,
+          41
+        ],
+        "local": [
+          41,
+          41,
+          41
+        ],
+        "sampled": [
+          41,
+          41,
+          41
+        ],
+        "raw": [
+          41,
+          41,
+          41
+        ],
+        "raw_local": [
+          41,
+          41,
+          41
+        ],
+        "displaced": [
+          41,
+          41,
+          41
+        ],
+        "metropolis": [
+          41,
+          41,
+          41
+        ],
+        "highs": [
+          41
+        ],
+        "highs_raw": [
+          41
+        ]
+      }
+    },
+    "coil": {
+      "valid": 70,
+      "raw_match": 0,
+      "post_match": 6,
+      "block": 65,
+      "raw_block": 65,
+      "prompt": 75146,
+      "tokens": 81032,
+      "n": 72,
+      "new_match": 6,
+      "lost_match": 0,
+      "kind": {
+        "none": 57,
+        "sym": 6,
+        "pair": 8,
+        "star": 1
+      },
+      "seconds": 733.1185664962783,
+      "device": {
+        "NVIDIA H200": 72
+      },
+      "status": {
+        "highs": {
+          "optimal": 57,
+          "infeasible": 13,
+          "no_parse": 2
+        },
+        "highs_raw": {
+          "optimal": 57,
+          "infeasible": 13,
+          "no_parse": 2
+        }
+      },
+      "hits": {
+        "full": [
+          12,
+          12,
+          12
+        ],
+        "local": [
+          10,
+          12,
+          11
+        ],
+        "sampled": [
+          12,
+          12,
+          12
+        ],
+        "raw": [
+          7,
+          8,
+          7
+        ],
+        "raw_local": [
+          7,
+          7,
+          8
+        ],
+        "displaced": [
+          5,
+          5,
+          6
+        ],
+        "metropolis": [
+          12,
+          12,
+          12
+        ],
+        "highs": [
+          8
+        ],
+        "highs_raw": [
+          3
+        ]
+      },
+      "feasible": {
+        "full": [
+          53,
+          53,
+          53
+        ],
+        "local": [
+          53,
+          53,
+          53
+        ],
+        "sampled": [
+          53,
+          53,
+          53
+        ],
+        "raw": [
+          51,
+          51,
+          51
+        ],
+        "raw_local": [
+          51,
+          51,
+          52
+        ],
+        "displaced": [
+          50,
+          50,
+          50
+        ],
+        "metropolis": [
+          53,
+          53,
+          53
+        ],
+        "highs": [
+          45
+        ],
+        "highs_raw": [
+          43
+        ]
+      }
+    },
+    "coil.family.MAXCUT": {
+      "valid": 16,
+      "raw_match": 0,
+      "post_match": 3,
+      "block": 15,
+      "raw_block": 15,
+      "prompt": 18706,
+      "tokens": 22865,
+      "n": 18,
+      "new_match": 3,
+      "lost_match": 0,
+      "kind": {
+        "none": 12,
+        "sym": 6
+      },
+      "seconds": 190.81514762415708,
+      "device": {
+        "NVIDIA H200": 18
+      },
+      "status": {
+        "highs": {
+          "optimal": 16,
+          "no_parse": 2
+        },
+        "highs_raw": {
+          "optimal": 16,
+          "no_parse": 2
+        }
+      },
+      "hits": {
+        "full": [
+          5,
+          5,
+          5
+        ],
+        "local": [
+          3,
+          5,
+          4
+        ],
+        "sampled": [
+          5,
+          5,
+          5
+        ],
+        "raw": [
+          1,
+          2,
+          1
+        ],
+        "raw_local": [
+          1,
+          1,
+          1
+        ],
+        "displaced": [
+          1,
+          1,
+          2
+        ],
+        "metropolis": [
+          5,
+          5,
+          5
+        ],
+        "highs": [
+          5
+        ],
+        "highs_raw": [
+          1
+        ]
+      },
+      "feasible": {
+        "full": [
+          16,
+          16,
+          16
+        ],
+        "local": [
+          16,
+          16,
+          16
+        ],
+        "sampled": [
+          16,
+          16,
+          16
+        ],
+        "raw": [
+          16,
+          16,
+          16
+        ],
+        "raw_local": [
+          16,
+          16,
+          16
+        ],
+        "displaced": [
+          16,
+          16,
+          16
+        ],
+        "metropolis": [
+          16,
+          16,
+          16
+        ],
+        "highs": [
+          16
+        ],
+        "highs_raw": [
+          16
+        ]
+      }
+    },
+    "coil.family.MDS": {
+      "valid": 18,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 17,
+      "raw_block": 17,
+      "prompt": 18806,
+      "tokens": 18696,
+      "n": 18,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 15,
+        "pair": 3
+      },
+      "seconds": 167.48372756012637,
+      "device": {
+        "NVIDIA H200": 18
+      },
+      "status": {
+        "highs": {
+          "optimal": 14,
+          "infeasible": 4
+        },
+        "highs_raw": {
+          "optimal": 14,
+          "infeasible": 4
+        }
+      },
+      "hits": {
+        "full": [
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "sampled": [
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          0,
+          0,
+          0
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          17,
+          17,
+          17
+        ],
+        "local": [
+          17,
+          17,
+          17
+        ],
+        "sampled": [
+          17,
+          17,
+          17
+        ],
+        "raw": [
+          17,
+          17,
+          17
+        ],
+        "raw_local": [
+          17,
+          17,
+          17
+        ],
+        "displaced": [
+          17,
+          17,
+          17
+        ],
+        "metropolis": [
+          17,
+          17,
+          17
+        ],
+        "highs": [
+          13
+        ],
+        "highs_raw": [
+          13
+        ]
+      }
+    },
+    "coil.family.MIS": {
+      "valid": 18,
+      "raw_match": 0,
+      "post_match": 3,
+      "block": 15,
+      "raw_block": 15,
+      "prompt": 18698,
+      "tokens": 22778,
+      "n": 18,
+      "new_match": 3,
+      "lost_match": 0,
+      "kind": {
+        "none": 14,
+        "star": 1,
+        "pair": 3
+      },
+      "seconds": 193.97983426775318,
+      "device": {
+        "NVIDIA H200": 18
+      },
+      "status": {
+        "highs": {
+          "infeasible": 8,
+          "optimal": 10
+        },
+        "highs_raw": {
+          "infeasible": 8,
+          "optimal": 10
+        }
+      },
+      "hits": {
+        "full": [
+          7,
+          7,
+          7
+        ],
+        "local": [
+          7,
+          7,
+          7
+        ],
+        "sampled": [
+          7,
+          7,
+          7
+        ],
+        "raw": [
+          6,
+          6,
+          6
+        ],
+        "raw_local": [
+          6,
+          6,
+          7
+        ],
+        "displaced": [
+          4,
+          4,
+          4
+        ],
+        "metropolis": [
+          7,
+          7,
+          7
+        ],
+        "highs": [
+          3
+        ],
+        "highs_raw": [
+          2
+        ]
+      },
+      "feasible": {
+        "full": [
+          11,
+          11,
+          11
+        ],
+        "local": [
+          11,
+          11,
+          11
+        ],
+        "sampled": [
+          11,
+          11,
+          11
+        ],
+        "raw": [
+          9,
+          9,
+          9
+        ],
+        "raw_local": [
+          9,
+          9,
+          10
+        ],
+        "displaced": [
+          8,
+          8,
+          8
+        ],
+        "metropolis": [
+          11,
+          11,
+          11
+        ],
+        "highs": [
+          7
+        ],
+        "highs_raw": [
+          5
+        ]
+      }
+    },
+    "coil.family.MVC": {
+      "valid": 18,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 18,
+      "raw_block": 18,
+      "prompt": 18936,
+      "tokens": 16693,
+      "n": 18,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 16,
+        "pair": 2
+      },
+      "seconds": 180.8398570442417,
+      "device": {
+        "NVIDIA H200": 18
+      },
+      "status": {
+        "highs": {
+          "optimal": 17,
+          "infeasible": 1
+        },
+        "highs_raw": {
+          "optimal": 17,
+          "infeasible": 1
+        }
+      },
+      "hits": {
+        "full": [
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "sampled": [
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          0,
+          0,
+          0
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          9,
+          9,
+          9
+        ],
+        "local": [
+          9,
+          9,
+          9
+        ],
+        "sampled": [
+          9,
+          9,
+          9
+        ],
+        "raw": [
+          9,
+          9,
+          9
+        ],
+        "raw_local": [
+          9,
+          9,
+          9
+        ],
+        "displaced": [
+          9,
+          9,
+          9
+        ],
+        "metropolis": [
+          9,
+          9,
+          9
+        ],
+        "highs": [
+          9
+        ],
+        "highs_raw": [
+          9
+        ]
+      }
+    },
+    "coil.n.12": {
+      "valid": 7,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 5,
+      "raw_block": 5,
+      "prompt": 6670,
+      "tokens": 7608,
+      "n": 7,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 7
+      },
+      "seconds": 48.700224764664505,
+      "device": {
+        "NVIDIA H200": 7
+      },
+      "status": {
+        "highs": {
+          "optimal": 5,
+          "infeasible": 2
+        },
+        "highs_raw": {
+          "optimal": 5,
+          "infeasible": 2
+        }
+      },
+      "hits": {
+        "full": [
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "sampled": [
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          0,
+          0,
+          0
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ],
+        "sampled": [
+          6,
+          6,
+          6
+        ],
+        "raw": [
+          6,
+          6,
+          6
+        ],
+        "raw_local": [
+          6,
+          6,
+          6
+        ],
+        "displaced": [
+          6,
+          6,
+          6
+        ],
+        "metropolis": [
+          6,
+          6,
+          6
+        ],
+        "highs": [
+          5
+        ],
+        "highs_raw": [
+          5
+        ]
+      }
+    },
+    "coil.n.13": {
+      "valid": 5,
+      "raw_match": 0,
+      "post_match": 2,
+      "block": 5,
+      "raw_block": 5,
+      "prompt": 5781,
+      "tokens": 3726,
+      "n": 6,
+      "new_match": 2,
+      "lost_match": 0,
+      "kind": {
+        "pair": 2,
+        "sym": 2,
+        "none": 2
+      },
+      "seconds": 60.44050089491066,
+      "device": {
+        "NVIDIA H200": 6
+      },
+      "status": {
+        "highs": {
+          "optimal": 5,
+          "no_parse": 1
+        },
+        "highs_raw": {
+          "optimal": 5,
+          "no_parse": 1
+        }
+      },
+      "hits": {
+        "full": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ],
+        "sampled": [
+          3,
+          3,
+          3
+        ],
+        "raw": [
+          1,
+          1,
+          1
+        ],
+        "raw_local": [
+          1,
+          1,
+          2
+        ],
+        "displaced": [
+          1,
+          1,
+          1
+        ],
+        "metropolis": [
+          3,
+          3,
+          3
+        ],
+        "highs": [
+          3
+        ],
+        "highs_raw": [
+          1
+        ]
+      },
+      "feasible": {
+        "full": [
+          4,
+          4,
+          4
+        ],
+        "local": [
+          4,
+          4,
+          4
+        ],
+        "sampled": [
+          4,
+          4,
+          4
+        ],
+        "raw": [
+          3,
+          3,
+          3
+        ],
+        "raw_local": [
+          3,
+          3,
+          4
+        ],
+        "displaced": [
+          3,
+          3,
+          3
+        ],
+        "metropolis": [
+          4,
+          4,
+          4
+        ],
+        "highs": [
+          4
+        ],
+        "highs_raw": [
+          3
+        ]
+      }
+    },
+    "coil.n.14": {
+      "valid": 7,
+      "raw_match": 0,
+      "post_match": 1,
+      "block": 7,
+      "raw_block": 7,
+      "prompt": 6882,
+      "tokens": 5121,
+      "n": 7,
+      "new_match": 1,
+      "lost_match": 0,
+      "kind": {
+        "none": 4,
+        "sym": 2,
+        "pair": 1
+      },
+      "seconds": 88.56113070949989,
+      "device": {
+        "NVIDIA H200": 7
+      },
+      "status": {
+        "highs": {
+          "optimal": 7
+        },
+        "highs_raw": {
+          "optimal": 7
+        }
+      },
+      "hits": {
+        "full": [
+          2,
+          2,
+          2
+        ],
+        "local": [
+          1,
+          2,
+          1
+        ],
+        "sampled": [
+          2,
+          2,
+          2
+        ],
+        "raw": [
+          1,
+          2,
+          1
+        ],
+        "raw_local": [
+          1,
+          1,
+          1
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          2,
+          2,
+          2
+        ],
+        "highs": [
+          2
+        ],
+        "highs_raw": [
+          1
+        ]
+      },
+      "feasible": {
+        "full": [
+          5,
+          5,
+          5
+        ],
+        "local": [
+          5,
+          5,
+          5
+        ],
+        "sampled": [
+          5,
+          5,
+          5
+        ],
+        "raw": [
+          5,
+          5,
+          5
+        ],
+        "raw_local": [
+          5,
+          5,
+          5
+        ],
+        "displaced": [
+          4,
+          4,
+          4
+        ],
+        "metropolis": [
+          5,
+          5,
+          5
+        ],
+        "highs": [
+          5
+        ],
+        "highs_raw": [
+          5
+        ]
+      }
+    },
+    "coil.n.15": {
+      "valid": 6,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 6,
+      "raw_block": 6,
+      "prompt": 5979,
+      "tokens": 6206,
+      "n": 6,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 4,
+        "star": 1,
+        "pair": 1
+      },
+      "seconds": 76.14997229014989,
+      "device": {
+        "NVIDIA H200": 6
+      },
+      "status": {
+        "highs": {
+          "optimal": 5,
+          "infeasible": 1
+        },
+        "highs_raw": {
+          "optimal": 5,
+          "infeasible": 1
+        }
+      },
+      "hits": {
+        "full": [
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "sampled": [
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          0,
+          0,
+          0
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          4,
+          4,
+          4
+        ],
+        "local": [
+          4,
+          4,
+          4
+        ],
+        "sampled": [
+          4,
+          4,
+          4
+        ],
+        "raw": [
+          3,
+          3,
+          3
+        ],
+        "raw_local": [
+          3,
+          3,
+          3
+        ],
+        "displaced": [
+          4,
+          4,
+          4
+        ],
+        "metropolis": [
+          4,
+          4,
+          4
+        ],
+        "highs": [
+          4
+        ],
+        "highs_raw": [
+          3
+        ]
+      }
+    },
+    "coil.n.16": {
+      "valid": 4,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 4,
+      "raw_block": 4,
+      "prompt": 4050,
+      "tokens": 4275,
+      "n": 4,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 4
+      },
+      "seconds": 51.03868719493039,
+      "device": {
+        "NVIDIA H200": 4
+      },
+      "status": {
+        "highs": {
+          "infeasible": 1,
+          "optimal": 3
+        },
+        "highs_raw": {
+          "infeasible": 1,
+          "optimal": 3
+        }
+      },
+      "hits": {
+        "full": [
+          1,
+          1,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1
+        ],
+        "sampled": [
+          1,
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1,
+          1
+        ],
+        "raw_local": [
+          1,
+          1,
+          1
+        ],
+        "displaced": [
+          1,
+          1,
+          1
+        ],
+        "metropolis": [
+          1,
+          1,
+          1
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ],
+        "sampled": [
+          3,
+          3,
+          3
+        ],
+        "raw": [
+          3,
+          3,
+          3
+        ],
+        "raw_local": [
+          3,
+          3,
+          3
+        ],
+        "displaced": [
+          3,
+          3,
+          3
+        ],
+        "metropolis": [
+          3,
+          3,
+          3
+        ],
+        "highs": [
+          2
+        ],
+        "highs_raw": [
+          2
+        ]
+      }
+    },
+    "coil.n.17": {
+      "valid": 7,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 5,
+      "raw_block": 5,
+      "prompt": 7233,
+      "tokens": 5422,
+      "n": 7,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 7
+      },
+      "seconds": 53.084629976830904,
+      "device": {
+        "NVIDIA H200": 7
+      },
+      "status": {
+        "highs": {
+          "optimal": 7
+        },
+        "highs_raw": {
+          "optimal": 7
+        }
+      },
+      "hits": {
+        "full": [
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "sampled": [
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          0,
+          0,
+          0
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          2,
+          2,
+          2
+        ],
+        "local": [
+          2,
+          2,
+          2
+        ],
+        "sampled": [
+          2,
+          2,
+          2
+        ],
+        "raw": [
+          2,
+          2,
+          2
+        ],
+        "raw_local": [
+          2,
+          2,
+          2
+        ],
+        "displaced": [
+          2,
+          2,
+          2
+        ],
+        "metropolis": [
+          2,
+          2,
+          2
+        ],
+        "highs": [
+          2
+        ],
+        "highs_raw": [
+          2
+        ]
+      }
+    },
+    "coil.n.18": {
+      "valid": 4,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 4,
+      "raw_block": 4,
+      "prompt": 4164,
+      "tokens": 6537,
+      "n": 4,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 4
+      },
+      "seconds": 25.8175634983539,
+      "device": {
+        "NVIDIA H200": 4
+      },
+      "status": {
+        "highs": {
+          "infeasible": 4
+        },
+        "highs_raw": {
+          "infeasible": 4
+        }
+      },
+      "hits": {
+        "full": [
+          1,
+          1,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1
+        ],
+        "sampled": [
+          1,
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1,
+          1
+        ],
+        "raw_local": [
+          1,
+          1,
+          1
+        ],
+        "displaced": [
+          1,
+          1,
+          1
+        ],
+        "metropolis": [
+          1,
+          1,
+          1
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          2,
+          2,
+          2
+        ],
+        "local": [
+          2,
+          2,
+          2
+        ],
+        "sampled": [
+          2,
+          2,
+          2
+        ],
+        "raw": [
+          2,
+          2,
+          2
+        ],
+        "raw_local": [
+          2,
+          2,
+          2
+        ],
+        "displaced": [
+          2,
+          2,
+          2
+        ],
+        "metropolis": [
+          2,
+          2,
+          2
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      }
+    },
+    "coil.n.19": {
+      "valid": 1,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 1,
+      "raw_block": 1,
+      "prompt": 1067,
+      "tokens": 996,
+      "n": 1,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 1
+      },
+      "seconds": 5.673529406291588,
+      "device": {
+        "NVIDIA H200": 1
+      },
+      "status": {
+        "highs": {
+          "optimal": 1
+        },
+        "highs_raw": {
+          "optimal": 1
+        }
+      },
+      "hits": {
+        "full": [
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "sampled": [
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          0,
+          0,
+          0
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          1,
+          1,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1
+        ],
+        "sampled": [
+          1,
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1,
+          1
+        ],
+        "raw_local": [
+          1,
+          1,
+          1
+        ],
+        "displaced": [
+          1,
+          1,
+          1
+        ],
+        "metropolis": [
+          1,
+          1,
+          1
+        ],
+        "highs": [
+          1
+        ],
+        "highs_raw": [
+          1
+        ]
+      }
+    },
+    "coil.n.20": {
+      "valid": 5,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 5,
+      "raw_block": 5,
+      "prompt": 5388,
+      "tokens": 6002,
+      "n": 5,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 5
+      },
+      "seconds": 24.49722059030319,
+      "device": {
+        "NVIDIA H200": 5
+      },
+      "status": {
+        "highs": {
+          "optimal": 4,
+          "infeasible": 1
+        },
+        "highs_raw": {
+          "optimal": 4,
+          "infeasible": 1
+        }
+      },
+      "hits": {
+        "full": [
+          1,
+          1,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1
+        ],
+        "sampled": [
+          1,
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1,
+          1
+        ],
+        "raw_local": [
+          1,
+          1,
+          1
+        ],
+        "displaced": [
+          1,
+          1,
+          1
+        ],
+        "metropolis": [
+          1,
+          1,
+          1
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          5,
+          5,
+          5
+        ],
+        "local": [
+          5,
+          5,
+          5
+        ],
+        "sampled": [
+          5,
+          5,
+          5
+        ],
+        "raw": [
+          5,
+          5,
+          5
+        ],
+        "raw_local": [
+          5,
+          5,
+          5
+        ],
+        "displaced": [
+          5,
+          5,
+          5
+        ],
+        "metropolis": [
+          5,
+          5,
+          5
+        ],
+        "highs": [
+          4
+        ],
+        "highs_raw": [
+          4
+        ]
+      }
+    },
+    "coil.n.21": {
+      "valid": 5,
+      "raw_match": 0,
+      "post_match": 2,
+      "block": 5,
+      "raw_block": 5,
+      "prompt": 5457,
+      "tokens": 6621,
+      "n": 5,
+      "new_match": 2,
+      "lost_match": 0,
+      "kind": {
+        "none": 2,
+        "pair": 2,
+        "sym": 1
+      },
+      "seconds": 18.691580928571057,
+      "device": {
+        "NVIDIA H200": 5
+      },
+      "status": {
+        "highs": {
+          "infeasible": 2,
+          "optimal": 3
+        },
+        "highs_raw": {
+          "infeasible": 2,
+          "optimal": 3
+        }
+      },
+      "hits": {
+        "full": [
+          2,
+          2,
+          2
+        ],
+        "local": [
+          2,
+          2,
+          2
+        ],
+        "sampled": [
+          2,
+          2,
+          2
+        ],
+        "raw": [
+          1,
+          1,
+          1
+        ],
+        "raw_local": [
+          1,
+          1,
+          1
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          2,
+          2,
+          2
+        ],
+        "highs": [
+          2
+        ],
+        "highs_raw": [
+          1
+        ]
+      },
+      "feasible": {
+        "full": [
+          5,
+          5,
+          5
+        ],
+        "local": [
+          5,
+          5,
+          5
+        ],
+        "sampled": [
+          5,
+          5,
+          5
+        ],
+        "raw": [
+          5,
+          5,
+          5
+        ],
+        "raw_local": [
+          5,
+          5,
+          5
+        ],
+        "displaced": [
+          4,
+          4,
+          4
+        ],
+        "metropolis": [
+          5,
+          5,
+          5
+        ],
+        "highs": [
+          3
+        ],
+        "highs_raw": [
+          3
+        ]
+      }
+    },
+    "coil.n.22": {
+      "valid": 6,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 6,
+      "raw_block": 6,
+      "prompt": 6611,
+      "tokens": 9318,
+      "n": 6,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 6
+      },
+      "seconds": 76.56073988467688,
+      "device": {
+        "NVIDIA H200": 6
+      },
+      "status": {
+        "highs": {
+          "infeasible": 2,
+          "optimal": 4
+        },
+        "highs_raw": {
+          "infeasible": 2,
+          "optimal": 4
+        }
+      },
+      "hits": {
+        "full": [
+          1,
+          1,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1
+        ],
+        "sampled": [
+          1,
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1,
+          1
+        ],
+        "raw_local": [
+          1,
+          1,
+          1
+        ],
+        "displaced": [
+          1,
+          1,
+          1
+        ],
+        "metropolis": [
+          1,
+          1,
+          1
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          5,
+          5,
+          5
+        ],
+        "local": [
+          5,
+          5,
+          5
+        ],
+        "sampled": [
+          5,
+          5,
+          5
+        ],
+        "raw": [
+          5,
+          5,
+          5
+        ],
+        "raw_local": [
+          5,
+          5,
+          5
+        ],
+        "displaced": [
+          5,
+          5,
+          5
+        ],
+        "metropolis": [
+          5,
+          5,
+          5
+        ],
+        "highs": [
+          4
+        ],
+        "highs_raw": [
+          4
+        ]
+      }
+    },
+    "coil.n.23": {
+      "valid": 4,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 3,
+      "raw_block": 3,
+      "prompt": 5617,
+      "tokens": 8618,
+      "n": 5,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "pair": 1,
+        "none": 4
+      },
+      "seconds": 72.82242369896267,
+      "device": {
+        "NVIDIA H200": 5
+      },
+      "status": {
+        "highs": {
+          "optimal": 4,
+          "no_parse": 1
+        },
+        "highs_raw": {
+          "optimal": 4,
+          "no_parse": 1
+        }
+      },
+      "hits": {
+        "full": [
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "sampled": [
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          0,
+          0,
+          0
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ],
+        "sampled": [
+          3,
+          3,
+          3
+        ],
+        "raw": [
+          3,
+          3,
+          3
+        ],
+        "raw_local": [
+          3,
+          3,
+          3
+        ],
+        "displaced": [
+          3,
+          3,
+          3
+        ],
+        "metropolis": [
+          3,
+          3,
+          3
+        ],
+        "highs": [
+          3
+        ],
+        "highs_raw": [
+          3
+        ]
+      }
+    },
+    "coil.n.24": {
+      "valid": 9,
+      "raw_match": 0,
+      "post_match": 1,
+      "block": 9,
+      "raw_block": 9,
+      "prompt": 10247,
+      "tokens": 10582,
+      "n": 9,
+      "new_match": 1,
+      "lost_match": 0,
+      "kind": {
+        "none": 7,
+        "sym": 1,
+        "pair": 1
+      },
+      "seconds": 131.0803626581328,
+      "device": {
+        "NVIDIA H200": 9
+      },
+      "status": {
+        "highs": {
+          "optimal": 9
+        },
+        "highs_raw": {
+          "optimal": 9
+        }
+      },
+      "hits": {
+        "full": [
+          1,
+          1,
+          1
+        ],
+        "local": [
+          0,
+          1,
+          1
+        ],
+        "sampled": [
+          1,
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "displaced": [
+          0,
+          0,
+          1
+        ],
+        "metropolis": [
+          1,
+          1,
+          1
+        ],
+        "highs": [
+          1
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          8,
+          8,
+          8
+        ],
+        "local": [
+          8,
+          8,
+          8
+        ],
+        "sampled": [
+          8,
+          8,
+          8
+        ],
+        "raw": [
+          8,
+          8,
+          8
+        ],
+        "raw_local": [
+          8,
+          8,
+          8
+        ],
+        "displaced": [
+          8,
+          8,
+          8
+        ],
+        "metropolis": [
+          8,
+          8,
+          8
+        ],
+        "highs": [
+          8
+        ],
+        "highs_raw": [
+          8
+        ]
+      }
+    },
+    "coil.variant.0": {
+      "valid": 36,
+      "raw_match": 0,
+      "post_match": 2,
+      "block": 32,
+      "raw_block": 32,
+      "prompt": 38091,
+      "tokens": 43346,
+      "n": 36,
+      "new_match": 2,
+      "lost_match": 0,
+      "kind": {
+        "none": 29,
+        "pair": 6,
+        "star": 1
+      },
+      "seconds": 378.7464727366072,
+      "device": {
+        "NVIDIA H200": 36
+      },
+      "status": {
+        "highs": {
+          "infeasible": 3,
+          "optimal": 33
+        },
+        "highs_raw": {
+          "infeasible": 3,
+          "optimal": 33
+        }
+      },
+      "hits": {
+        "full": [
+          4,
+          4,
+          4
+        ],
+        "local": [
+          4,
+          4,
+          4
+        ],
+        "sampled": [
+          4,
+          4,
+          4
+        ],
+        "raw": [
+          3,
+          3,
+          3
+        ],
+        "raw_local": [
+          3,
+          3,
+          4
+        ],
+        "displaced": [
+          2,
+          2,
+          2
+        ],
+        "metropolis": [
+          4,
+          4,
+          4
+        ],
+        "highs": [
+          2
+        ],
+        "highs_raw": [
+          1
+        ]
+      },
+      "feasible": {
+        "full": [
+          31,
+          31,
+          31
+        ],
+        "local": [
+          31,
+          31,
+          31
+        ],
+        "sampled": [
+          31,
+          31,
+          31
+        ],
+        "raw": [
+          29,
+          29,
+          29
+        ],
+        "raw_local": [
+          29,
+          29,
+          30
+        ],
+        "displaced": [
+          29,
+          29,
+          29
+        ],
+        "metropolis": [
+          31,
+          31,
+          31
+        ],
+        "highs": [
+          29
+        ],
+        "highs_raw": [
+          27
+        ]
+      }
+    },
+    "coil.variant.1": {
+      "valid": 34,
+      "raw_match": 0,
+      "post_match": 4,
+      "block": 33,
+      "raw_block": 33,
+      "prompt": 37055,
+      "tokens": 37686,
+      "n": 36,
+      "new_match": 4,
+      "lost_match": 0,
+      "kind": {
+        "none": 28,
+        "sym": 6,
+        "pair": 2
+      },
+      "seconds": 354.3720937596712,
+      "device": {
+        "NVIDIA H200": 36
+      },
+      "status": {
+        "highs": {
+          "optimal": 24,
+          "infeasible": 10,
+          "no_parse": 2
+        },
+        "highs_raw": {
+          "optimal": 24,
+          "infeasible": 10,
+          "no_parse": 2
+        }
+      },
+      "hits": {
+        "full": [
+          8,
+          8,
+          8
+        ],
+        "local": [
+          6,
+          8,
+          7
+        ],
+        "sampled": [
+          8,
+          8,
+          8
+        ],
+        "raw": [
+          4,
+          5,
+          4
+        ],
+        "raw_local": [
+          4,
+          4,
+          4
+        ],
+        "displaced": [
+          3,
+          3,
+          4
+        ],
+        "metropolis": [
+          8,
+          8,
+          8
+        ],
+        "highs": [
+          6
+        ],
+        "highs_raw": [
+          2
+        ]
+      },
+      "feasible": {
+        "full": [
+          22,
+          22,
+          22
+        ],
+        "local": [
+          22,
+          22,
+          22
+        ],
+        "sampled": [
+          22,
+          22,
+          22
+        ],
+        "raw": [
+          22,
+          22,
+          22
+        ],
+        "raw_local": [
+          22,
+          22,
+          22
+        ],
+        "displaced": [
+          21,
+          21,
+          21
+        ],
+        "metropolis": [
+          22,
+          22,
+          22
+        ],
+        "highs": [
+          16
+        ],
+        "highs_raw": [
+          16
+        ]
+      }
+    },
+    "coil.kind.none": {
+      "valid": 55,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 50,
+      "raw_block": 50,
+      "prompt": 59675,
+      "tokens": 67467,
+      "n": 57,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "none": 57
+      },
+      "seconds": 574.5828781509965,
+      "device": {
+        "NVIDIA H200": 57
+      },
+      "status": {
+        "highs": {
+          "optimal": 42,
+          "infeasible": 13,
+          "no_parse": 2
+        },
+        "highs_raw": {
+          "optimal": 42,
+          "infeasible": 13,
+          "no_parse": 2
+        }
+      },
+      "hits": {
+        "full": [
+          4,
+          4,
+          4
+        ],
+        "local": [
+          4,
+          4,
+          4
+        ],
+        "sampled": [
+          4,
+          4,
+          4
+        ],
+        "raw": [
+          4,
+          4,
+          4
+        ],
+        "raw_local": [
+          4,
+          4,
+          4
+        ],
+        "displaced": [
+          4,
+          4,
+          4
+        ],
+        "metropolis": [
+          4,
+          4,
+          4
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          40,
+          40,
+          40
+        ],
+        "local": [
+          40,
+          40,
+          40
+        ],
+        "sampled": [
+          40,
+          40,
+          40
+        ],
+        "raw": [
+          40,
+          40,
+          40
+        ],
+        "raw_local": [
+          40,
+          40,
+          40
+        ],
+        "displaced": [
+          40,
+          40,
+          40
+        ],
+        "metropolis": [
+          40,
+          40,
+          40
+        ],
+        "highs": [
+          32
+        ],
+        "highs_raw": [
+          32
+        ]
+      }
+    },
+    "coil.kind.pair": {
+      "valid": 8,
+      "raw_match": 0,
+      "post_match": 3,
+      "block": 8,
+      "raw_block": 8,
+      "prompt": 8362,
+      "tokens": 10047,
+      "n": 8,
+      "new_match": 3,
+      "lost_match": 0,
+      "kind": {
+        "pair": 8
+      },
+      "seconds": 82.135759579367,
+      "device": {
+        "NVIDIA H200": 8
+      },
+      "status": {
+        "highs": {
+          "optimal": 8
+        },
+        "highs_raw": {
+          "optimal": 8
+        }
+      },
+      "hits": {
+        "full": [
+          3,
+          3,
+          3
+        ],
+        "local": [
+          3,
+          3,
+          3
+        ],
+        "sampled": [
+          3,
+          3,
+          3
+        ],
+        "raw": [
+          2,
+          2,
+          2
+        ],
+        "raw_local": [
+          2,
+          2,
+          3
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          3,
+          3,
+          3
+        ],
+        "highs": [
+          3
+        ],
+        "highs_raw": [
+          2
+        ]
+      },
+      "feasible": {
+        "full": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ],
+        "sampled": [
+          6,
+          6,
+          6
+        ],
+        "raw": [
+          5,
+          5,
+          5
+        ],
+        "raw_local": [
+          5,
+          5,
+          6
+        ],
+        "displaced": [
+          3,
+          3,
+          3
+        ],
+        "metropolis": [
+          6,
+          6,
+          6
+        ],
+        "highs": [
+          6
+        ],
+        "highs_raw": [
+          5
+        ]
+      }
+    },
+    "coil.kind.star": {
+      "valid": 1,
+      "raw_match": 0,
+      "post_match": 0,
+      "block": 1,
+      "raw_block": 1,
+      "prompt": 995,
+      "tokens": 698,
+      "n": 1,
+      "new_match": 0,
+      "lost_match": 0,
+      "kind": {
+        "star": 1
+      },
+      "seconds": 12.66054229195773,
+      "device": {
+        "NVIDIA H200": 1
+      },
+      "status": {
+        "highs": {
+          "optimal": 1
+        },
+        "highs_raw": {
+          "optimal": 1
+        }
+      },
+      "hits": {
+        "full": [
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "sampled": [
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "metropolis": [
+          0,
+          0,
+          0
+        ],
+        "highs": [
+          0
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          1,
+          1,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1
+        ],
+        "sampled": [
+          1,
+          1,
+          1
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "displaced": [
+          1,
+          1,
+          1
+        ],
+        "metropolis": [
+          1,
+          1,
+          1
+        ],
+        "highs": [
+          1
+        ],
+        "highs_raw": [
+          0
+        ]
+      }
+    },
+    "coil.kind.sym": {
+      "valid": 6,
+      "raw_match": 0,
+      "post_match": 3,
+      "block": 6,
+      "raw_block": 6,
+      "prompt": 6114,
+      "tokens": 2820,
+      "n": 6,
+      "new_match": 3,
+      "lost_match": 0,
+      "kind": {
+        "sym": 6
+      },
+      "seconds": 63.73938647395699,
+      "device": {
+        "NVIDIA H200": 6
+      },
+      "status": {
+        "highs": {
+          "optimal": 6
+        },
+        "highs_raw": {
+          "optimal": 6
+        }
+      },
+      "hits": {
+        "full": [
+          5,
+          5,
+          5
+        ],
+        "local": [
+          3,
+          5,
+          4
+        ],
+        "sampled": [
+          5,
+          5,
+          5
+        ],
+        "raw": [
+          1,
+          2,
+          1
+        ],
+        "raw_local": [
+          1,
+          1,
+          1
+        ],
+        "displaced": [
+          1,
+          1,
+          2
+        ],
+        "metropolis": [
+          5,
+          5,
+          5
+        ],
+        "highs": [
+          5
+        ],
+        "highs_raw": [
+          1
+        ]
+      },
+      "feasible": {
+        "full": [
+          6,
+          6,
+          6
+        ],
+        "local": [
+          6,
+          6,
+          6
+        ],
+        "sampled": [
+          6,
+          6,
+          6
+        ],
+        "raw": [
+          6,
+          6,
+          6
+        ],
+        "raw_local": [
+          6,
+          6,
+          6
+        ],
+        "displaced": [
+          6,
+          6,
+          6
+        ],
+        "metropolis": [
+          6,
+          6,
+          6
+        ],
+        "highs": [
+          6
+        ],
+        "highs_raw": [
+          6
+        ]
+      }
+    }
+  },
+  "report": "92c5487f71eac2104d86f7612e2dccbce8f080257f6d265419ed4212ffd73f5c"
+}
