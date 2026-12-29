@@ -12,9 +12,9 @@ def cuts(a, x):
     return ((a @ z.T).T * (1 - z)).sum(axis=-1)
 
 
-@njit(cache=True)
+@njit(cache=True, boundscheck=True)
 def greedy(indptr, indices, order):
-    blocked = np.zeros(order.size, dtype=np.bool_)
+    blocked = np.zeros(indptr.size - 1, dtype=np.bool_)
     picked = np.empty_like(order)
     n = 0
     for i in order:
@@ -96,7 +96,7 @@ def draw(a, cid, s, blocks, mode, local=False):
     return best, sampled, trace, x
 
 
-@njit(cache=True)
+@njit(cache=True, boundscheck=True)
 def serial_moves(ptr, col, weight, x, val, sites, z, temp):
     best = int(val.max())
     inc = x[np.argmax(val)].copy()

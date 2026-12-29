@@ -79,3 +79,20 @@ def test_conditional_expectation():
         mass = np.prod(np.where(x == 1, p, 1 - p), axis=1)
         advantage = mass @ ((x @ h).max() - x @ h)
         assert np.isclose(advantage, np.sum(abs(h) / (1 + np.exp(abs(h) / t))))
+
+
+def test_partial_order_uses_global_vertex_ids():
+    from .kernel import greedy
+
+    n = 64
+    a = matrix(n, np.array([0, 61, 62]), np.array([63, 63, 63]), np.array([1, 1, -1]))
+    for order in ([63], [63, 61, 62, 3], [61, 62, 63, 3], []):
+        got = greedy(a.indptr, a.indices, np.asarray(order, dtype=np.int64))
+        expected = []
+        for v in order:
+            if all(a[i, v] == 0 for i in expected):
+                expected.append(v)
+        assert got.tolist() == expected
+    first = np.array([0, 61, 62])
+    _, second, flip = region(a, first, "toy", 17)
+    assert 63 not in second and len(second) == 60 and not flip.any()

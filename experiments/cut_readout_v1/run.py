@@ -20,7 +20,7 @@ from .two_color import region, solve, alternate
 
 def root(n):
     require(n in (79, 80), "iteration")
-    return OUT / f"E005-1.{n}"
+    return OUT / "checked" / f"E005-1.{n}"
 
 
 def path(n, name, s):
