@@ -277,3 +277,5 @@
 2026-12-29　[E005-1.118](E005_posttraining/E005-1.118_record.md) 用 1200 题历史记录分离程序生成与控制器用量，CPU 核查中。
 
 2026-12-29　[E005-1.105](E005_posttraining/E005-1.105_record.md) 2×288 程序、[E005-1.108](E005_posttraining/E005-1.108_record.md) 八种求解器、[E005-1.110](E005_posttraining/E005-1.110_record.md) 证书和 [E005-1.114](E005_posttraining/E005-1.114_record.md) 枚举全部完成。[E005-1.115](E005_posttraining/E005-1.115_record.md) 新题长度、[E005-1.116](E005_posttraining/E005-1.116_record.md) 近等预算直接推理和 [E005-1.118](E005_posttraining/E005-1.118_record.md) 1200 题搜索控制成本全部核查通过。[E005-1.117](E005_posttraining/E005-1.117_record.md) 及 [E005-1.95](E005_posttraining/E005-1.95_record.md) 的两个模型正在运行。
+
+- [E005-1.119](E005_posttraining/E005-1.119_record.md)　32B 历史训练序列长度复核，已登记，结果待返回。
