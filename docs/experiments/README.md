@@ -309,3 +309,7 @@
 2026-12-29 23:29　[续跑检查清单](E005_posttraining/E005-1.95_resume_20261229_001.json) 在独立目录两次一致。[E005-1.95](E005_posttraining/E005-1.95_record.md) 剩余 24 题，[E005-1.121](E005_posttraining/E005-1.121_record.md) B、C 剩余 48 和 96 题。仅完成 CPU 预检，未续跑 GPU，原始成绩和时限不变。
 
 2026-12-29 23:33　[E005-1.115 同模型 token](E005_posttraining/E005-1.115_analysis.md)、[E005-1.116 相近用量](E005_posttraining/E005-1.116_analysis.md)、[E005-1.118 在线控制器](E005_posttraining/E005-1.118_analysis.md) 已核验。单次生成、训练用量、每次命中用量和存储清点各自单列。62 项相关测试本机与服务器全部通过。
+
+2026-12-30 06:36　[E005-1.95](E005_posttraining/E005-1.95_record.md) 与 [E005-1.121](E005_posttraining/E005-1.121_record.md) 补齐原始批次，已提交 3 个独立 H200 作业至公共科研项目，平台回查 NORMAL（20）。
+
+2026-12-30 06:38　[E005-1.123](E005_posttraining/E005-1.123_record.md) 登记反馈时机对照，保持原始预算和种子，测量先搜索再重排的上界。属于对既有实验的机制分析。
