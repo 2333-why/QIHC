@@ -229,3 +229,7 @@
 ### 2026-12-29 18:20　新题完整主对照与跨模型核验
 
 [E005-1.71](E005_posttraining/E005-1.71_analysis_20261229.md) 四项主检验完成，完整程序 1056/1296，另有未适配 32B 基座待返回。[E005-1.72](E005_posttraining/E005-1.72_record.md)、[E005-1.73](E005_posttraining/E005-1.73_record.md)、[E005-1.74](E005_posttraining/E005-1.74_record.md)、[E005-1.75](E005_posttraining/E005-1.75_record.md)、[E005-1.76](E005_posttraining/E005-1.76_record.md) 已完成，见[快照 006](E005_posttraining/E005-1.71_summary_20261229_006.json)。[E005-1.78](E005_posttraining/E005-1.78_record.md) 三次训练已结束，CPU 评分中。[E005-1.86](E005_posttraining/E005-1.86_record.md)、[E005-1.87](E005_posttraining/E005-1.87_record.md) 外部题已提交三条，[E005-1.101](E005_posttraining/E005-1.101_record.md) Llama 训练已提交。
+
+### 2026-12-29 18:27　补充直接答题
+
+[E005-1.102](E005_posttraining/E005-1.102_record.md) 复用同一 504 题，8 个检查点按题直接交二元决策。方法与统计已确定，结果待返回。
