@@ -223,3 +223,5 @@
 2026-12-29 13:58　[E005-1.97](E005_posttraining/E005-1.97_analysis_20261229.md) 完成冻结 504 题开发诊断。[E005-1.98](E005_posttraining/E005-1.98_analysis_20261229.md) 完成 R01000 全部 2600 题求解验证。
 
 2026-12-29 13:59　[E005-1.99](E005_posttraining/E005-1.99_record.md) 和 [E005-1.100](E005_posttraining/E005-1.100_record.md) 固定容量价格读出及 2398 道去重外部题。
+
+2026-12-29 14:10　[E005-1.99](E005_posttraining/E005-1.99_analysis_20261229.md) 两个开发组和 [E005-1.100](E005_posttraining/E005-1.100_analysis_20261229.md) 去重后 2398 题均完成。[E005-1.101](E005_posttraining/E005-1.101_record.md) 登记 Llama 同监督后训练。
