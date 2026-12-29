@@ -165,3 +165,5 @@
 2026-12-29 11:27　[E005-1.71 Qwen3-32B 主实验](E005_posttraining/E005-1.71_record.md)、[E005-1.72 Llama-3.1-8B-Instruct](E005_posttraining/E005-1.72_record.md)、[E005-1.73 Qwen2.5-7B-Instruct](E005_posttraining/E005-1.73_record.md)、[E005-1.74 Gemma-3-27B-it](E005_posttraining/E005-1.74_record.md)、[E005-1.75 GLM-4-32B-0414](E005_posttraining/E005-1.75_record.md)、[E005-1.76 Qwen3-4B](E005_posttraining/E005-1.76_record.md) 准备中，432 道新题及 COIL-DEL 72 道拓扑迁移。
 
 2026-12-29 11:39　[E005-1.71](E005_posttraining/E005-1.71_record.md) 至 [E005-1.76](E005_posttraining/E005-1.76_record.md) 已提交公共科研项目五个单卡作业，申请 4、实配 NORMAL（20），等待调度。[E005-1.77](E005_posttraining/E005-1.77_record.md) 登记 Metropolis 和两种输入的 HiGHS 对照。
+
+2026-12-29 11:48　171–176 五个作业均已进入运行。登记 [E005-1.78](E005_posttraining/E005-1.78_record.md) 的 Qwen3-4B 三种子对照，按空闲资源启动。
