@@ -1,0 +1,505 @@
+{
+  "parent": "0644e2b069b99100dd60a6dc9078db6e090652e38fbd7103a6ebc99eeeed2b66",
+  "code": {
+    "analyze": "97b86dcd8b43ff8d07895cfd922d71b64cdae9382ff91297550e4ecd1ab62787"
+  },
+  "by_task": {
+    "MCP": {
+      "raw_match": 0,
+      "post_match": 4,
+      "overlap_match": 4,
+      "valid": 38,
+      "block": 36,
+      "tokens": 269396,
+      "prompt": 166405,
+      "n": 100,
+      "new_match": 4,
+      "lost_match": 0,
+      "kind": {
+        "none": 79,
+        "pairs": 17,
+        "inverse": 4
+      },
+      "status": {
+        "highs": {
+          "no_parse": 62,
+          "optimal": 38
+        },
+        "highs_raw": {
+          "no_parse": 62,
+          "optimal": 38
+        }
+      },
+      "seconds": 5822.997799025645,
+      "hits": {
+        "full": [
+          3,
+          2,
+          3
+        ],
+        "local": [
+          3,
+          4,
+          3
+        ],
+        "raw": [
+          0,
+          0,
+          0
+        ],
+        "raw_local": [
+          0,
+          0,
+          0
+        ],
+        "sampled": [
+          3,
+          2,
+          3
+        ],
+        "metropolis": [
+          3,
+          3,
+          3
+        ],
+        "displaced": [
+          0,
+          0,
+          0
+        ],
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "highs": [
+          4
+        ],
+        "highs_raw": [
+          0
+        ]
+      },
+      "feasible": {
+        "full": [
+          7,
+          6,
+          7
+        ],
+        "local": [
+          7,
+          6,
+          7
+        ],
+        "raw": [
+          5,
+          3,
+          6
+        ],
+        "raw_local": [
+          5,
+          4,
+          4
+        ],
+        "sampled": [
+          7,
+          6,
+          7
+        ],
+        "metropolis": [
+          7,
+          6,
+          7
+        ],
+        "displaced": [
+          3,
+          2,
+          3
+        ],
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "highs": [
+          6
+        ],
+        "highs_raw": [
+          4
+        ]
+      }
+    },
+    "MIS": {
+      "raw_match": 22,
+      "post_match": 72,
+      "overlap_match": 79,
+      "valid": 83,
+      "block": 83,
+      "tokens": 111762,
+      "prompt": 113277,
+      "n": 100,
+      "new_match": 50,
+      "lost_match": 0,
+      "kind": {
+        "pairs": 50,
+        "none": 48,
+        "inverse": 2
+      },
+      "status": {
+        "highs": {
+          "optimal": 83,
+          "no_parse": 17
+        },
+        "highs_raw": {
+          "optimal": 83,
+          "no_parse": 17
+        }
+      },
+      "seconds": 1646.8408787516237,
+      "hits": {
+        "full": [
+          72,
+          72,
+          72
+        ],
+        "local": [
+          68,
+          65,
+          65
+        ],
+        "raw": [
+          35,
+          36,
+          36
+        ],
+        "raw_local": [
+          34,
+          32,
+          32
+        ],
+        "sampled": [
+          72,
+          72,
+          70
+        ],
+        "metropolis": [
+          72,
+          72,
+          72
+        ],
+        "displaced": [
+          22,
+          22,
+          22
+        ],
+        "overlap": [
+          79,
+          79,
+          78
+        ],
+        "highs": [
+          72
+        ],
+        "highs_raw": [
+          35
+        ]
+      },
+      "feasible": {
+        "full": [
+          73,
+          72,
+          73
+        ],
+        "local": [
+          73,
+          72,
+          73
+        ],
+        "raw": [
+          39,
+          39,
+          41
+        ],
+        "raw_local": [
+          42,
+          40,
+          43
+        ],
+        "sampled": [
+          73,
+          73,
+          73
+        ],
+        "metropolis": [
+          73,
+          72,
+          73
+        ],
+        "displaced": [
+          25,
+          24,
+          25
+        ],
+        "overlap": [
+          79,
+          79,
+          79
+        ],
+        "highs": [
+          73
+        ],
+        "highs_raw": [
+          39
+        ]
+      }
+    },
+    "MVC": {
+      "raw_match": 21,
+      "post_match": 76,
+      "overlap_match": 82,
+      "valid": 92,
+      "block": 92,
+      "tokens": 120770,
+      "prompt": 115273,
+      "n": 100,
+      "new_match": 55,
+      "lost_match": 0,
+      "kind": {
+        "pairs": 55,
+        "inverse": 7,
+        "none": 38
+      },
+      "status": {
+        "highs": {
+          "optimal": 92,
+          "no_parse": 8
+        },
+        "highs_raw": {
+          "optimal": 92,
+          "no_parse": 8
+        }
+      },
+      "seconds": 1848.7352016416262,
+      "hits": {
+        "full": [
+          76,
+          76,
+          76
+        ],
+        "local": [
+          64,
+          69,
+          70
+        ],
+        "raw": [
+          36,
+          37,
+          36
+        ],
+        "raw_local": [
+          34,
+          33,
+          36
+        ],
+        "sampled": [
+          76,
+          75,
+          76
+        ],
+        "metropolis": [
+          76,
+          76,
+          76
+        ],
+        "displaced": [
+          21,
+          21,
+          21
+        ],
+        "overlap": [
+          82,
+          82,
+          82
+        ],
+        "highs": [
+          76
+        ],
+        "highs_raw": [
+          37
+        ]
+      },
+      "feasible": {
+        "full": [
+          76,
+          76,
+          76
+        ],
+        "local": [
+          76,
+          76,
+          76
+        ],
+        "raw": [
+          38,
+          41,
+          37
+        ],
+        "raw_local": [
+          42,
+          38,
+          38
+        ],
+        "sampled": [
+          76,
+          76,
+          76
+        ],
+        "metropolis": [
+          76,
+          76,
+          76
+        ],
+        "displaced": [
+          27,
+          27,
+          27
+        ],
+        "overlap": [
+          82,
+          82,
+          82
+        ],
+        "highs": [
+          76
+        ],
+        "highs_raw": [
+          39
+        ]
+      }
+    }
+  },
+  "overall": {
+    "raw_match": 43,
+    "post_match": 152,
+    "overlap_match": 165,
+    "valid": 213,
+    "block": 211,
+    "tokens": 501928,
+    "prompt": 394955,
+    "n": 300,
+    "new_match": 109,
+    "lost_match": 0,
+    "kind": {
+      "none": 165,
+      "pairs": 122,
+      "inverse": 13
+    },
+    "status": {
+      "highs": {
+        "no_parse": 87,
+        "optimal": 213
+      },
+      "highs_raw": {
+        "no_parse": 87,
+        "optimal": 213
+      }
+    },
+    "seconds": 9318.573879418895,
+    "hits": {
+      "full": [
+        151,
+        150,
+        151
+      ],
+      "local": [
+        135,
+        138,
+        138
+      ],
+      "raw": [
+        71,
+        73,
+        72
+      ],
+      "raw_local": [
+        68,
+        65,
+        68
+      ],
+      "sampled": [
+        151,
+        149,
+        149
+      ],
+      "metropolis": [
+        151,
+        151,
+        151
+      ],
+      "displaced": [
+        43,
+        43,
+        43
+      ],
+      "overlap": [
+        165,
+        165,
+        164
+      ],
+      "highs": [
+        152
+      ],
+      "highs_raw": [
+        72
+      ]
+    },
+    "feasible": {
+      "full": [
+        156,
+        154,
+        156
+      ],
+      "local": [
+        156,
+        154,
+        156
+      ],
+      "raw": [
+        82,
+        83,
+        84
+      ],
+      "raw_local": [
+        89,
+        82,
+        85
+      ],
+      "sampled": [
+        156,
+        155,
+        156
+      ],
+      "metropolis": [
+        156,
+        154,
+        156
+      ],
+      "displaced": [
+        55,
+        53,
+        55
+      ],
+      "overlap": [
+        165,
+        165,
+        165
+      ],
+      "highs": [
+        155
+      ],
+      "highs_raw": [
+        82
+      ]
+    }
+  },
+  "source": "6de34ca07343a4d2ee64dc8f1d1a5c970bcdb3565eb7f21bbcfac4a6f8d0586c"
+}
