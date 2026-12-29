@@ -295,3 +295,5 @@
 - [E005-1.86](E005_posttraining/E005-1.86_analysis.md)、[E005-1.87](E005_posttraining/E005-1.87_analysis.md)、[E005-1.88](E005_posttraining/E005-1.88_analysis.md) 全 4×300 份完成。32B 的反馈与引导提升分别为 26.22、4.56 点。两个适配检查点距离规则优于关系投票。[最终快照](E005_posttraining/E005-1.86_summary_20261229_003.json)
 
 - [E005-1.117](E005_posttraining/E005-1.117_record.md)　单轮修订 432 题已完成。22/432，输出 732,322。程序加引导和 HiGHS 命中分别增加 34.34 与 46.30 点。输出节省 45.11%，总量节省区间含零。[分析](E005_posttraining/E005-1.117_analysis.md)
+
+2026-12-29 22:49　[E005-1.122](E005_posttraining/E005-1.122_record.md) 在原始执行记录上复核每命中一个原题最优解所需的推理 token。CPU 准备中。
