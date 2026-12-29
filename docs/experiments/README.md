@@ -211,3 +211,5 @@
 - 2026-12-29 13:14　[174 首次评测](E005_posttraining/E005-1.74_record.md)已返回。[178](E005_posttraining/E005-1.78_record.md)第一张训练卡已提交。[192](E005_posttraining/E005-1.92_analysis_20261229.md) 完成，193 等 SFT 冻结。
 
 - 2026-12-29 13:17　[194 部分回放](E005_posttraining/E005-1.94_record.md)显示 Gemma 仅修复语法后仍受模型内容限制，[195](E005_posttraining/E005-1.95_record.md)登记同题五模型的通用二元紧凑输出消融。
+
+- 2026-12-29 13:23　[173](E005_posttraining/E005-1.73_analysis_20261229.md)和 [174](E005_posttraining/E005-1.74_analysis_20261229.md)完整评分，[176](E005_posttraining/E005-1.76_record.md)生成中。[194](E005_posttraining/E005-1.94_record.md)已回放 3 标签。[195](E005_posttraining/E005-1.95_record.md)五模型通过 CPU 预检。[196](E005_posttraining/E005-1.96_record.md)登记三种子后训练验证。
