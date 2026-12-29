@@ -273,3 +273,5 @@
 2026-12-29　[E005-1.102](E005_posttraining/E005-1.102_record.md) 八个检查点 4032 份单轮答案齐备，[E005-1.106](E005_posttraining/E005-1.106_record.md) 独立审计通过，[E005-1.112](E005_posttraining/E005-1.112_record.md) 九条件比较完成。[E005-1.116](E005_posttraining/E005-1.116_record.md) 在公共科研项目 H200 上运行中。
 
 2026-12-29　[E005-1.117](E005_posttraining/E005-1.117_record.md) 登记单次推理先答再改，研究去掉笔记重读后的 token 与命中差。
+
+2026-12-29　[E005-1.118](E005_posttraining/E005-1.118_record.md) 用 1200 题历史记录分离程序生成与控制器用量，CPU 核查中。
