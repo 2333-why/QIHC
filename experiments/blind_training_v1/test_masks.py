@@ -22,3 +22,32 @@ def test_order_and_mask():
             == [1.0] * 101
         )
     assert len({tuple(schedule("sft", s)) for s in RUNS}) == 3
+
+
+def test_question_level_aggregation():
+    import pytest
+    from .data import ARMS
+    from .analyze import contrast
+
+    vals = {}
+    for i, s in enumerate(RUNS):
+        for a in ARMS:
+            good = [int(a == "guided" and j <= i) for j in range(3)]
+            vals[s, a] = [
+                dict(
+                    id=str(k),
+                    dataset="novel",
+                    hits=dict(full=good, raw=[0] * 3, local=good),
+                )
+                for k in range(432)
+            ]
+    res = contrast(vals, "novel")
+    assert res["sft"]["attempts"] == 3888
+    assert res["sft"]["left"] == 2592
+    assert res["sft"]["delta"] == pytest.approx(2 / 3)
+    assert res["sft"]["delta_by_seed"] == pytest.approx([1 / 3, 2 / 3, 1])
+    assert res["equal"]["holm"] == pytest.approx(5 / 5001)
+    assert res["local"]["holm"] == 1
+    vals[29, "shuffle"].pop()
+    with pytest.raises(ValueError):
+        contrast(vals, "novel")
