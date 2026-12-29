@@ -217,3 +217,5 @@
 2026-12-29 13:32　[E005-1.75](E005_posttraining/E005-1.75_analysis_20261229.md) 原接口 504 份评分完成，适配问题另列。[E005-1.78](E005_posttraining/E005-1.78_record.md) 两个训练种子已提，第三个待提交。[E005-1.96](E005_posttraining/E005-1.96_record.md) 三组教师掩码准备完成。
 
 2026-12-29 13:41　[E005-1.97](E005_posttraining/E005-1.97_record.md) 登记单容量决策读出。[E005-1.98](E005_posttraining/E005-1.98_record.md) 登记 KPLIB 两个规模共 2600 题的外部求解对照。
+
+2026-12-29 13:46　[E005-1.72](E005_posttraining/E005-1.72_analysis_20261229.md) Llama 原格式完成。[E005-1.78](E005_posttraining/E005-1.78_record.md) 三个训练种子已提交。
