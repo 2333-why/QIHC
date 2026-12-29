@@ -167,3 +167,5 @@
 2026-12-29 11:39　[E005-1.71](E005_posttraining/E005-1.71_record.md) 至 [E005-1.76](E005_posttraining/E005-1.76_record.md) 已提交公共科研项目五个单卡作业，申请 4、实配 NORMAL（20），等待调度。[E005-1.77](E005_posttraining/E005-1.77_record.md) 登记 Metropolis 和两种输入的 HiGHS 对照。
 
 2026-12-29 11:48　171–176 五个作业均已进入运行。登记 [E005-1.78](E005_posttraining/E005-1.78_record.md) 的 Qwen3-4B 三种子对照，按空闲资源启动。
+
+2026-12-29 11:59　[E005-1.79](E005_posttraining/E005-1.79_record.md) 与 [E005-1.80](E005_posttraining/E005-1.80_record.md) 登记整个 Gset 的条件读出与设温、扩展读出对照。
