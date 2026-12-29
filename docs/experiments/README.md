@@ -241,3 +241,7 @@
 ### 2026-12-29 18:47　容量分支的两个匹配对照
 
 [E005-1.104](E005_posttraining/E005-1.104_record.md) 复用同一批预测，补充带相同容量策略的遗传与禁忌搜索。[E005-1.105](E005_posttraining/E005-1.105_record.md) 新的 288 题协议已经锁定。结果待返回。
+
+### 2026-12-29 18:59　新题与直接求解
+
+[E005-1.71](E005_posttraining/E005-1.71_summary_20261229_007.json)、[E005-1.77](E005_posttraining/E005-1.77_record.md)、[E005-1.78](E005_posttraining/E005-1.78_analysis_20261229.md)、[E005-1.93](E005_posttraining/E005-1.93_record.md)、[E005-1.94](E005_posttraining/E005-1.94_record.md) 全部完成。[E005-1.103](E005_posttraining/E005-1.103_analysis_20261229.md) 直接给定程序和写出程序都已完成经典求解。[E005-1.104](E005_posttraining/E005-1.104_analysis_20261229.md) 完成 32B 和 4B，Llama 待返回。[E005-1.105](E005_posttraining/E005-1.105_record.md) 已通过 288 题双重精确验证。[E005-1.102](E005_posttraining/E005-1.102_record.md) 已完成三个 32B 标签。[E005-1.106](E005_posttraining/E005-1.106_record.md) 登记两轮直接作答与独立载荷核验。
