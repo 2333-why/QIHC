@@ -1,0 +1,695 @@
+{
+  "base": {
+    "tag": "base",
+    "source": "84669b3e334ff0882f7bbf69a8591db13cfc536c8f295d7de114a26054f02392",
+    "audit": "8f9c0988e3de0789f802b41813e7f2f2d0400fa4eafc050f6fd12947f6951ab2",
+    "counts": {
+      "novel": {
+        "n": 432,
+        "feasible": 204,
+        "hit": 0,
+        "quality_sum": 108.44115116162945,
+        "quality": 0.2510211832445126
+      },
+      "novel.MAXCUT": {
+        "n": 72,
+        "feasible": 72,
+        "hit": 0,
+        "quality_sum": 41.38392599861444,
+        "quality": 0.5747767499807561
+      },
+      "novel.KP": {
+        "n": 72,
+        "feasible": 63,
+        "hit": 0,
+        "quality_sum": 46.49827610553653,
+        "quality": 0.6458093903546741
+      },
+      "coil": {
+        "n": 72,
+        "feasible": 34,
+        "hit": 2,
+        "quality_sum": 21.427487292866296,
+        "quality": 0.29760399017869854
+      },
+      "coil.MDS": {
+        "n": 18,
+        "feasible": 16,
+        "hit": 0,
+        "quality_sum": 5.7732811306340714,
+        "quality": 0.32073784059078175
+      },
+      "novel.MDS": {
+        "n": 72,
+        "feasible": 2,
+        "hit": 0,
+        "quality_sum": 1.5238095238095237,
+        "quality": 0.021164021164021163
+      },
+      "novel.MCP": {
+        "n": 72,
+        "feasible": 44,
+        "hit": 0,
+        "quality_sum": 10.725370136399548,
+        "quality": 0.1489634741166604
+      },
+      "novel.MVC": {
+        "n": 72,
+        "feasible": 1,
+        "hit": 0,
+        "quality_sum": 0.7,
+        "quality": 0.009722222222222222
+      },
+      "coil.MIS": {
+        "n": 18,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "novel.MIS": {
+        "n": 72,
+        "feasible": 22,
+        "hit": 0,
+        "quality_sum": 7.609769397269396,
+        "quality": 0.1056912416287416
+      },
+      "coil.MVC": {
+        "n": 18,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "coil.MAXCUT": {
+        "n": 18,
+        "feasible": 18,
+        "hit": 2,
+        "quality_sum": 15.65420616223222,
+        "quality": 0.8696781201240122
+      }
+    }
+  },
+  "fresh": {
+    "tag": "fresh",
+    "source": "b9707596178ef62a931882a7816f09c9408f68d6cb514e8df7f0280f0ee543e2",
+    "audit": "8f9c0988e3de0789f802b41813e7f2f2d0400fa4eafc050f6fd12947f6951ab2",
+    "counts": {
+      "novel": {
+        "n": 432,
+        "feasible": 199,
+        "hit": 1,
+        "quality_sum": 96.88454413205454,
+        "quality": 0.2242697780834596
+      },
+      "novel.MAXCUT": {
+        "n": 72,
+        "feasible": 72,
+        "hit": 0,
+        "quality_sum": 33.28512110918167,
+        "quality": 0.46229334873863426
+      },
+      "novel.KP": {
+        "n": 72,
+        "feasible": 57,
+        "hit": 0,
+        "quality_sum": 43.99207081625599,
+        "quality": 0.6110009835591109
+      },
+      "coil": {
+        "n": 72,
+        "feasible": 35,
+        "hit": 1,
+        "quality_sum": 21.08799056259074,
+        "quality": 0.2928887578137603
+      },
+      "coil.MDS": {
+        "n": 18,
+        "feasible": 17,
+        "hit": 0,
+        "quality_sum": 5.812178344531286,
+        "quality": 0.32289879691840473
+      },
+      "novel.MDS": {
+        "n": 72,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "novel.MCP": {
+        "n": 72,
+        "feasible": 44,
+        "hit": 1,
+        "quality_sum": 12.355198396374865,
+        "quality": 0.1715999777274287
+      },
+      "novel.MVC": {
+        "n": 72,
+        "feasible": 1,
+        "hit": 0,
+        "quality_sum": 0.7,
+        "quality": 0.009722222222222222
+      },
+      "coil.MIS": {
+        "n": 18,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "novel.MIS": {
+        "n": 72,
+        "feasible": 25,
+        "hit": 0,
+        "quality_sum": 6.552153810242046,
+        "quality": 0.09100213625336175
+      },
+      "coil.MVC": {
+        "n": 18,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "coil.MAXCUT": {
+        "n": 18,
+        "feasible": 18,
+        "hit": 1,
+        "quality_sum": 15.275812218059448,
+        "quality": 0.848656234336636
+      }
+    }
+  },
+  "guided": {
+    "tag": "guided",
+    "source": "5f0f6dd5836c49c7e860921dcd89ffc6453402f5deb94ef8606df83ee1a60d78",
+    "audit": "8f9c0988e3de0789f802b41813e7f2f2d0400fa4eafc050f6fd12947f6951ab2",
+    "counts": {
+      "novel": {
+        "n": 1296,
+        "feasible": 1265,
+        "hit": 1056,
+        "quality_sum": 1247.8380191760903,
+        "quality": 0.9628379777593289
+      },
+      "novel.MAXCUT": {
+        "n": 216,
+        "feasible": 213,
+        "hit": 199,
+        "quality_sum": 209.6753732635366,
+        "quality": 0.9707193206645214
+      },
+      "novel.KP": {
+        "n": 216,
+        "feasible": 213,
+        "hit": 76,
+        "quality_sum": 208.78239699480412,
+        "quality": 0.9665851712722413
+      },
+      "coil": {
+        "n": 216,
+        "feasible": 205,
+        "hit": 143,
+        "quality_sum": 167.199059417388,
+        "quality": 0.7740697195249445
+      },
+      "coil.MDS": {
+        "n": 54,
+        "feasible": 51,
+        "hit": 13,
+        "quality_sum": 26.42760180995476,
+        "quality": 0.4894000335176807
+      },
+      "novel.MDS": {
+        "n": 216,
+        "feasible": 198,
+        "hit": 142,
+        "quality_sum": 188.533658008658,
+        "quality": 0.8728410092993426
+      },
+      "novel.MCP": {
+        "n": 216,
+        "feasible": 213,
+        "hit": 212,
+        "quality_sum": 212.9090909090909,
+        "quality": 0.9856902356902357
+      },
+      "novel.MVC": {
+        "n": 216,
+        "feasible": 216,
+        "hit": 216,
+        "quality_sum": 216.0,
+        "quality": 1.0
+      },
+      "coil.MIS": {
+        "n": 54,
+        "feasible": 52,
+        "hit": 45,
+        "quality_sum": 51.01190476190475,
+        "quality": 0.9446649029982361
+      },
+      "novel.MIS": {
+        "n": 216,
+        "feasible": 212,
+        "hit": 211,
+        "quality_sum": 211.9375,
+        "quality": 0.9811921296296297
+      },
+      "coil.MVC": {
+        "n": 54,
+        "feasible": 51,
+        "hit": 48,
+        "quality_sum": 50.80833333333333,
+        "quality": 0.940895061728395
+      },
+      "coil.MAXCUT": {
+        "n": 54,
+        "feasible": 51,
+        "hit": 37,
+        "quality_sum": 38.951219512195124,
+        "quality": 0.7213188798554653
+      }
+    }
+  },
+  "llama": {
+    "tag": "llama",
+    "source": "a49e68566dfbc26b3c842696aacaa60f817beeca4c741f99208ba4682c67ebde",
+    "audit": "8f9c0988e3de0789f802b41813e7f2f2d0400fa4eafc050f6fd12947f6951ab2",
+    "counts": {
+      "novel": {
+        "n": 432,
+        "feasible": 142,
+        "hit": 0,
+        "quality_sum": 58.07366101572777,
+        "quality": 0.1344297708697402
+      },
+      "novel.MAXCUT": {
+        "n": 72,
+        "feasible": 68,
+        "hit": 0,
+        "quality_sum": 34.36111737290514,
+        "quality": 0.4772377412903492
+      },
+      "novel.KP": {
+        "n": 72,
+        "feasible": 50,
+        "hit": 0,
+        "quality_sum": 16.078502932930512,
+        "quality": 0.223312540735146
+      },
+      "coil": {
+        "n": 72,
+        "feasible": 25,
+        "hit": 0,
+        "quality_sum": 17.4126482886879,
+        "quality": 0.24184233734288751
+      },
+      "coil.MDS": {
+        "n": 18,
+        "feasible": 7,
+        "hit": 0,
+        "quality_sum": 3.471428571428571,
+        "quality": 0.19285714285714284
+      },
+      "novel.MDS": {
+        "n": 72,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "novel.MCP": {
+        "n": 72,
+        "feasible": 12,
+        "hit": 0,
+        "quality_sum": 3.9110248368762304,
+        "quality": 0.054319789401058756
+      },
+      "novel.MVC": {
+        "n": 72,
+        "feasible": 1,
+        "hit": 0,
+        "quality_sum": 0.4666666666666667,
+        "quality": 0.006481481481481481
+      },
+      "coil.MIS": {
+        "n": 18,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "novel.MIS": {
+        "n": 72,
+        "feasible": 11,
+        "hit": 0,
+        "quality_sum": 3.2563492063492063,
+        "quality": 0.045227072310405646
+      },
+      "coil.MVC": {
+        "n": 18,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "coil.MAXCUT": {
+        "n": 18,
+        "feasible": 18,
+        "hit": 0,
+        "quality_sum": 13.94121971725933,
+        "quality": 0.7745122065144072
+      }
+    }
+  },
+  "plan": {
+    "tag": "plan",
+    "source": "933c2f15b733e64310ad1d504854d9717bcab72d1b9fa0190faec6e2839a2ede",
+    "audit": "8f9c0988e3de0789f802b41813e7f2f2d0400fa4eafc050f6fd12947f6951ab2",
+    "counts": {
+      "novel": {
+        "n": 432,
+        "feasible": 270,
+        "hit": 26,
+        "quality_sum": 193.5480793010703,
+        "quality": 0.4480279613450701
+      },
+      "novel.MAXCUT": {
+        "n": 72,
+        "feasible": 72,
+        "hit": 0,
+        "quality_sum": 42.50808281708468,
+        "quality": 0.590390039126176
+      },
+      "novel.KP": {
+        "n": 72,
+        "feasible": 65,
+        "hit": 5,
+        "quality_sum": 50.9702605110377,
+        "quality": 0.7079202848755236
+      },
+      "novel.MDS": {
+        "n": 72,
+        "feasible": 18,
+        "hit": 2,
+        "quality_sum": 11.803563647681294,
+        "quality": 0.16393838399557353
+      },
+      "novel.MCP": {
+        "n": 72,
+        "feasible": 43,
+        "hit": 2,
+        "quality_sum": 30.87466464134421,
+        "quality": 0.42881478668533624
+      },
+      "novel.MVC": {
+        "n": 72,
+        "feasible": 22,
+        "hit": 10,
+        "quality_sum": 19.432735247208928,
+        "quality": 0.26989910065567957
+      },
+      "novel.MIS": {
+        "n": 72,
+        "feasible": 50,
+        "hit": 7,
+        "quality_sum": 37.95877243671361,
+        "quality": 0.5272051727321334
+      }
+    }
+  },
+  "qwen25": {
+    "tag": "qwen25",
+    "source": "f13fb52c2da551299db27ef6acf98438d33bd19c1cbf35fce1183ecb19f25b78",
+    "audit": "8f9c0988e3de0789f802b41813e7f2f2d0400fa4eafc050f6fd12947f6951ab2",
+    "counts": {
+      "novel": {
+        "n": 432,
+        "feasible": 133,
+        "hit": 0,
+        "quality_sum": 64.45610928406005,
+        "quality": 0.14920395667606492
+      },
+      "novel.MAXCUT": {
+        "n": 72,
+        "feasible": 54,
+        "hit": 0,
+        "quality_sum": 27.62261932496233,
+        "quality": 0.3836474906244768
+      },
+      "novel.KP": {
+        "n": 72,
+        "feasible": 34,
+        "hit": 0,
+        "quality_sum": 17.76552542363318,
+        "quality": 0.24674340866157193
+      },
+      "coil": {
+        "n": 72,
+        "feasible": 28,
+        "hit": 1,
+        "quality_sum": 17.682493859835958,
+        "quality": 0.24559019249772163
+      },
+      "coil.MDS": {
+        "n": 18,
+        "feasible": 10,
+        "hit": 0,
+        "quality_sum": 2.35991785991786,
+        "quality": 0.13110654777321443
+      },
+      "novel.MDS": {
+        "n": 72,
+        "feasible": 26,
+        "hit": 0,
+        "quality_sum": 9.937066267066267,
+        "quality": 0.13801480926480927
+      },
+      "novel.MCP": {
+        "n": 72,
+        "feasible": 6,
+        "hit": 0,
+        "quality_sum": 2.766774891774892,
+        "quality": 0.03842742905242905
+      },
+      "novel.MVC": {
+        "n": 72,
+        "feasible": 6,
+        "hit": 0,
+        "quality_sum": 3.7196969696969693,
+        "quality": 0.05166245791245791
+      },
+      "coil.MIS": {
+        "n": 18,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "novel.MIS": {
+        "n": 72,
+        "feasible": 7,
+        "hit": 0,
+        "quality_sum": 2.644426406926407,
+        "quality": 0.03672814454064454
+      },
+      "coil.MVC": {
+        "n": 18,
+        "feasible": 1,
+        "hit": 0,
+        "quality_sum": 0.6956521739130435,
+        "quality": 0.03864734299516908
+      },
+      "coil.MAXCUT": {
+        "n": 18,
+        "feasible": 17,
+        "hit": 1,
+        "quality_sum": 14.626923826005056,
+        "quality": 0.8126068792225031
+      }
+    }
+  },
+  "qwen4": {
+    "tag": "qwen4",
+    "source": "8e6d5baeaf086847414af505784f3184ff5498c7f4ed857ac40f698eae84e17c",
+    "audit": "8f9c0988e3de0789f802b41813e7f2f2d0400fa4eafc050f6fd12947f6951ab2",
+    "counts": {
+      "novel": {
+        "n": 432,
+        "feasible": 140,
+        "hit": 0,
+        "quality_sum": 48.44245798636739,
+        "quality": 0.11213531941288747
+      },
+      "novel.MAXCUT": {
+        "n": 72,
+        "feasible": 54,
+        "hit": 0,
+        "quality_sum": 11.49778539787289,
+        "quality": 0.1596914638593457
+      },
+      "novel.KP": {
+        "n": 72,
+        "feasible": 14,
+        "hit": 0,
+        "quality_sum": 8.195041663863593,
+        "quality": 0.11382002310921657
+      },
+      "coil": {
+        "n": 72,
+        "feasible": 42,
+        "hit": 0,
+        "quality_sum": 16.120452738375743,
+        "quality": 0.22389517692188532
+      },
+      "coil.MDS": {
+        "n": 18,
+        "feasible": 13,
+        "hit": 0,
+        "quality_sum": 2.7179397357028936,
+        "quality": 0.1509966519834941
+      },
+      "novel.MDS": {
+        "n": 72,
+        "feasible": 44,
+        "hit": 0,
+        "quality_sum": 15.442630517630526,
+        "quality": 0.2144809794115351
+      },
+      "novel.MCP": {
+        "n": 72,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "novel.MVC": {
+        "n": 72,
+        "feasible": 28,
+        "hit": 0,
+        "quality_sum": 13.307000407000407,
+        "quality": 0.1848194500972279
+      },
+      "coil.MIS": {
+        "n": 18,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "novel.MIS": {
+        "n": 72,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "coil.MVC": {
+        "n": 18,
+        "feasible": 12,
+        "hit": 0,
+        "quality_sum": 8.006773756933605,
+        "quality": 0.4448207642740891
+      },
+      "coil.MAXCUT": {
+        "n": 18,
+        "feasible": 17,
+        "hit": 0,
+        "quality_sum": 5.395739245739246,
+        "quality": 0.2997632914299581
+      }
+    }
+  },
+  "sft": {
+    "tag": "sft",
+    "source": "71bf1f7c4295c8a5dc2d20bebf641b2f015b7cebb0fa18e2d7ead461f300ed9f",
+    "audit": "8f9c0988e3de0789f802b41813e7f2f2d0400fa4eafc050f6fd12947f6951ab2",
+    "counts": {
+      "novel": {
+        "n": 432,
+        "feasible": 199,
+        "hit": 1,
+        "quality_sum": 100.77870408836381,
+        "quality": 0.2332840372415829
+      },
+      "novel.MAXCUT": {
+        "n": 72,
+        "feasible": 72,
+        "hit": 0,
+        "quality_sum": 35.745095051830994,
+        "quality": 0.4964596534976527
+      },
+      "novel.KP": {
+        "n": 72,
+        "feasible": 59,
+        "hit": 0,
+        "quality_sum": 44.73812486384281,
+        "quality": 0.6213628453311502
+      },
+      "coil": {
+        "n": 72,
+        "feasible": 35,
+        "hit": 2,
+        "quality_sum": 21.21242424324517,
+        "quality": 0.29461700337840513
+      },
+      "coil.MDS": {
+        "n": 18,
+        "feasible": 17,
+        "hit": 0,
+        "quality_sum": 5.77286928757517,
+        "quality": 0.3207149604208428
+      },
+      "novel.MDS": {
+        "n": 72,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "novel.MCP": {
+        "n": 72,
+        "feasible": 45,
+        "hit": 1,
+        "quality_sum": 13.160058079175725,
+        "quality": 0.1827785844329962
+      },
+      "novel.MVC": {
+        "n": 72,
+        "feasible": 1,
+        "hit": 0,
+        "quality_sum": 0.7,
+        "quality": 0.009722222222222222
+      },
+      "coil.MIS": {
+        "n": 18,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "novel.MIS": {
+        "n": 72,
+        "feasible": 22,
+        "hit": 0,
+        "quality_sum": 6.435426093514329,
+        "quality": 0.0893809179654768
+      },
+      "coil.MVC": {
+        "n": 18,
+        "feasible": 0,
+        "hit": 0,
+        "quality_sum": 0.0,
+        "quality": 0.0
+      },
+      "coil.MAXCUT": {
+        "n": 18,
+        "feasible": 18,
+        "hit": 2,
+        "quality_sum": 15.439554955669994,
+        "quality": 0.8577530530927775
+      }
+    }
+  }
+}
