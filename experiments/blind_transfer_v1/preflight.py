@@ -78,7 +78,7 @@ def preflight(lane):
     if lane == 74:
         from transformers import Gemma3ForConditionalGeneration as loader
 
-        require(loader.config_class == type(cfg), "gemma architecture")
+        require(loader.config_class is type(cfg), "gemma architecture")
     else:
         from transformers import AutoModelForCausalLM
 
