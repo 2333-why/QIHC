@@ -79,3 +79,29 @@ class TestCertificates(unittest.TestCase):
         m = deepcopy(ref["gold"])
         m["constraints"][0]["op"] = "eq"
         self.assertEqual(certificate(m, ref)["state"], "all")
+
+    def test_free_extrema(self):
+        from .study import query
+        from itertools import product
+
+        g = sample(False)
+        g["constraints"] = []
+        for direction in ("max", "min"):
+            g["objective"]["sense"] = direction
+            opt = (max if direction == "max" else min)(
+                objective(g, x) for x in product((0, 1), repeat=9)
+            )
+            ref = dict(gold=g, optimum=opt)
+            for i in range(4):
+                m = deepcopy(g)
+                if i == 1:
+                    m["objective"]["sense"] = "min" if direction == "max" else "max"
+                elif i == 2:
+                    m["objective"].update(linear=[0] * 9, quadratic=[])
+                elif i == 3:
+                    m["objective"]["linear"][1] = -3
+                v = certificate(m, ref)
+                for a, pos in [("yes", True), ("no", False)]:
+                    self.assertEqual(
+                        query(m, v["value"], ref, pos) is None, v[a] is None
+                    )

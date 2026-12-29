@@ -28,7 +28,7 @@ from experiments.confirm_v1.score import bits
 from experiments.paper_v1.score import paired
 from experiments.feedback_routing_v1.score import holm
 
-ROOT = BASE / "results/E005-1.109-110_faces"
+ROOT = BASE / "results/E005-1.109-110_faces" / "certified"
 ARMS = ("before", "after")
 RULES = ("all", "any")
 STATES = ("all", "mixed", "none", "invalid", "infeasible")
@@ -107,6 +107,44 @@ def query(m, value, ref, positive):
     return y
 
 
+def extreme(m, value, ref, positive):
+    """Optimize the best or worst original cost over generated optima.
+
+    For unconstrained originals every assignment is feasible. The maximum
+    variation of the original score is bounded by the sum of the absolute
+    coefficients. Multiplying the generated objective by one more than that
+    sum makes its unit gap dominate any secondary change. Combine coefficients
+    before solving to avoid two almost identical hard equality constraints.
+    """
+    from ortools.sat.python import cp_model
+
+    gold = ref["gold"]
+    require(not gold["constraints"] and not gold["logic"], "requires a free original")
+    cp = cp_model.CpModel()
+    x = [cp.NewBoolVar("x" + str(j)) for j in range(len(m["variables"]))]
+    for r in m["constraints"]:
+        cp.Add(literal(cp, x, r) == 1)
+    a = gold["objective"]
+    bound = sum(map(abs, a["linear"])) + sum(abs(c) for _, _, c in a["quadratic"])
+
+    def sign(p):
+        return 1 if p["objective"]["sense"] == "max" else -1
+
+    products = {}
+    primary = sign(m) * score(cp, x, m, products)
+    secondary = sign(gold) * score(cp, x, gold, products)
+    cp.Maximize((bound + 1) * primary + (1 if positive else -1) * secondary)
+    solver = cp_model.CpSolver()
+    solver.parameters.num_search_workers = 1
+    solver.parameters.max_time_in_seconds = SECONDS
+    solver.parameters.random_seed = 17
+    status = solver.Solve(cp)
+    require(status == cp_model.OPTIMAL, "unresolved lexicographic optimum")
+    y = [int(solver.Value(v)) for v in x]
+    require(optimal(m, y, value), "first objective changed")
+    return y if bool(bits(ref, y)[0]) == positive else None
+
+
 def certificate(m, ref):
     if m is None:
         return dict(state="invalid")
@@ -130,8 +168,9 @@ def certificate(m, ref):
     )
     val = int(best["objective"])
     require(val == best["objective"] and optimal(m, best["x"], val), "integer optimum")
-    yes = query(m, val, ref, True)
-    no = query(m, val, ref, False)
+    test = query if ref["gold"]["constraints"] else extreme
+    yes = test(m, val, ref, True)
+    no = test(m, val, ref, False)
     require(yes is not None or no is not None, "empty optimum set")
     state = "none" if yes is None else "all" if no is None else "mixed"
     return dict(state=state, value=val, yes=yes, no=no)
