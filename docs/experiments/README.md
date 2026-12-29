@@ -169,3 +169,5 @@
 2026-12-29 11:48　171–176 五个作业均已进入运行。登记 [E005-1.78](E005_posttraining/E005-1.78_record.md) 的 Qwen3-4B 三种子对照，按空闲资源启动。
 
 2026-12-29 11:59　[E005-1.79](E005_posttraining/E005-1.79_record.md) 与 [E005-1.80](E005_posttraining/E005-1.80_record.md) 登记整个 Gset 的条件读出与设温、扩展读出对照。
+
+2026-12-29 12:09　[E005-1.79](E005_posttraining/E005-1.79_analysis_20261229.md) 和 [E005-1.80](E005_posttraining/E005-1.80_analysis_20261229.md) 已完成全部 71 张 Gset 图。创智和本地所有位串、切值和步号一致。
