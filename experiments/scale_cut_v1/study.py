@@ -130,7 +130,9 @@ def freeze(plan):
         import pyscipopt
 
 
-def instance(root, run_id, gid, seed, n, e, arms, budgets, core):
+def instance(
+    root, run_id, gid, seed, n, e, arms, budgets, core, runner=run, quiet=False
+):
     fold = root / "raw" / gid / str(seed)
     key = dict(
         id=gid, seed=seed, graph=filekey(e), n=n, m=len(e), run_id=run_id, core=core
@@ -163,7 +165,7 @@ def instance(root, run_id, gid, seed, n, e, arms, budgets, core):
             result = check(item["row"], e, warm, budgets, t)
         else:
             before = stamp()
-            result = run(a, e, warm, s, budgets, t)
+            result = runner(a, e, warm, s, budgets, t)
             save(
                 f,
                 dict(
@@ -179,7 +181,7 @@ def instance(root, run_id, gid, seed, n, e, arms, budgets, core):
                 gid,
                 seed,
                 a,
-                " ".join(str(x["v"]) for x in result["search"]),
+                "saved" if quiet else " ".join(str(x["v"]) for x in result["search"]),
                 "ms",
                 round(result["prep_ms"], 2),
                 round(result["solve_ms"], 2),
