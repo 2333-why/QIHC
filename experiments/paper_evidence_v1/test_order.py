@@ -80,6 +80,41 @@ class LabelOrder(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "costs"):
             check_call(dict(call, direct_extra_input=8), prompts)
 
+    def test_repeated_text_and_missing_candidate(self):
+        from .order import revision_counts
+
+        common = dict(
+            eligible="1",
+            structural_choice="pair",
+            structural_match="0",
+            neighborhood_first_answer="A",
+        )
+        calls = {
+            ("a",): dict(
+                common, edge_first_answer="B", incumbent_choice="star", incumbent_match="1"
+            ),
+            ("b",): dict(
+                common, edge_first_answer="A", incumbent_choice="pair", incumbent_match="0"
+            ),
+        }
+        text = {k: dict(edge_first="E first", neighborhood_first="N first") for k in calls}
+        paths = {
+            "structural": {
+                ("a", "1"): dict(hit="0", seen="0"),
+                ("a", "2"): dict(hit="0", seen="1"),
+                ("b", "1"): dict(hit="1", seen="1"),
+            },
+            "incumbent": {
+                (q, z): dict(hit="1", style="open")
+                for q, z in [("a", "1"), ("a", "2"), ("b", "1")]
+            },
+        }
+        result = revision_counts(calls, paths, text)
+        self.assertEqual((result["absent"], result["present"]), (1, 1))
+        self.assertEqual((result["conflicting"], result["dependent"]), (1, 2))
+        self.assertEqual((result["dependent_before"], result["dependent_after"]), (1, 3))
+        self.assertEqual((result["fixed"], result["open"]), (1, 2))
+
     def test_six_tests(self):
         v = {k: [0, 0] for k in range(6)}
         fields = ("gain", "l", "h", "p", "holm")

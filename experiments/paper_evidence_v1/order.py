@@ -227,6 +227,7 @@ def audit(t):
                 value = tuple(r[f] for f in ("solution_int", "feasible", "seen", "hit"))
                 check(mask.setdefault(ix, value) == value, "same program and seed")
     check_totals(calls, paths, t)
+    check_revisions(calls, paths, prompts)
     recorded = index(t("order_contrasts"), "cluster", "test")
     check(len(recorded) == 12, "two fixed families")
     for (level, label), r in recorded.items():
@@ -263,3 +264,59 @@ def audit(t):
             abs(sum(effects) / len(effects) * 100 - float(r["delta_pp"])) < 1e-7,
             "paired estimate",
         )
+
+
+def revision_counts(calls, paths, prompts):
+    """Descriptive decomposition, with repeated *texts* counted separately."""
+    labels = defaultdict(set)
+    seen_keys = {}
+    counts = Counter()
+    for ix, r in calls.items():
+        if int(r["eligible"]):
+            for tag in NAMES:
+                labels[prompts[ix][tag]].add(r[tag + "_answer"])
+            tag = NAMES[RULES.index(r["structural_choice"])]
+            seen_keys[ix] = prompts[ix][tag]
+        if r["incumbent_choice"] != r["structural_choice"]:
+            diff = int(r["incumbent_match"]) - int(r["structural_match"])
+            counts[{1: "fixed", 0: "unchanged", -1: "spoiled"}[diff]] += 1
+    counts["texts"] = len(labels)
+    counts["conflicting"] = sum(len(a) > 1 for a in labels.values())
+    unstable = {k for k, msg in seen_keys.items() if len(labels[msg]) > 1}
+    counts["dependent"] = len(unstable)
+    for key, r in paths["incumbent"].items():
+        p = paths["structural"][key]
+        win = int(r["hit"]) - int(p["hit"])
+        if win > 0:
+            counts["present" if int(p["seen"]) else "absent"] += 1
+        if win < 0:
+            counts["lost"] += 1
+        counts[r["style"]] += win
+        if (key[0],) in unstable:
+            counts["dependent_before"] += int(p["hit"])
+            counts["dependent_after"] += int(r["hit"])
+    return counts
+
+
+def check_revisions(calls, paths, prompts):
+    expected = Counter(
+        fixed=22,
+        spoiled=3,
+        texts=94,
+        conflicting=4,
+        dependent=12,
+        dependent_before=3,
+        dependent_after=14,
+        present=26,
+        absent=34,
+        lost=9,
+        open=51,
+    )
+    got = revision_counts(calls, paths, prompts)
+    check(got == expected, "incumbent revision analysis")
+    print(
+        "Incumbent gains absent / present / losses",
+        got["absent"],
+        got["present"],
+        got["lost"],
+    )

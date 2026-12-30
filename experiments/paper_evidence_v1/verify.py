@@ -563,6 +563,25 @@ def audit_tokens(t):
         == spend["fresh", "program"],
         "continued accounting",
     )
+    if "parsed_per_432" in next(t("token_usage")):
+        notes = calls["base", "two_turn"]
+        first = total((r for r in notes if r["call"] == "1"), "input_tokens")
+        output = total(notes, "output_tokens")
+        program = spend["base", "program"]
+        guided = total(
+            t("token_pairs", baseline="two_turn"), "program_guided_hits_of_3"
+        )
+        answers = total((r for r in notes if r["call"] == "2"), "answer_hit")
+        check(
+            (first, output) == (112006, 674579)
+            and round(100 * (program / (first + output) - 1), 2) == 7.10,
+            "waived second input",
+        )
+        check(
+            round(program * 3 / guided) == 4946
+            and round(spend["base", "two_turn"] / answers) == 60722,
+            "base token yield",
+        )
     per_call = 1 - spend["base", "program"] / spend["base", "two_turn"]
     per_hit = 1 - total(z, "draft_local_hits") / total(z, "feedback_guided_hits")
     print(

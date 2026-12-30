@@ -283,6 +283,7 @@ def validate_ranks(t, programs, solutions, goals):
 
 
 def audit(t):
+    verify_graphs(t)
     rows = index(t("new_requests"), "id")
     returns = index(t("new_returns"), "id", "stage")
     data = index(t("new_programs"), "id", "stage")
@@ -381,3 +382,100 @@ def audit(t):
         initial["hits"],
         "initial revision hits",
     )
+
+
+def verify_graphs(t):
+    """Score semantic vectors and check the source of each winning cut."""
+    refs = list(t("paired_reference_checks"))
+    if "adjacency_masks" not in refs[0]:
+        return
+    if "order_reference_checks.csv" in t.manifest:
+        refs.extend(t("order_reference_checks"))
+    graph = {}
+    targets = {}
+    for r in refs:
+        q, n = r["id"], int(r["n"])
+        adj = list(map(int, r["adjacency_masks"].split()))
+        check(len(adj) == n and all(0 <= z < 1 << n for z in adj), "adjacency format")
+        check(
+            all((adj[i] >> i) & 1 == 0 for i in range(n))
+            and all(
+                adj[i] >> j & 1 == adj[j] >> i & 1 for i in range(n) for j in range(i)
+            ),
+            "simple undirected graph",
+        )
+        check(sum(z.bit_count() for z in adj) == 2 * int(r["edges"]), "number of edges")
+        key = r["study"], r["graph"]
+        check(graph.setdefault(key, adj) == adj, "one graph per request group")
+        check(q not in targets, "unique request")
+        targets[q] = (adj, r["family"], int(r["optimum"]), int(r["number_of_optima"]))
+
+    def score(q, x):
+        adj, family, _, _ = targets[q]
+        check(0 <= x < 1 << len(adj), "graph mask")
+        touched = 0
+        crossing = 0
+        for i, row in enumerate(adj):
+            if x >> i & 1:
+                touched |= row
+                crossing += (row & ~x).bit_count()
+            elif family == "MVC" and row & ~x:
+                return None
+        if family == "MDS" and (touched | x) != (1 << len(adj)) - 1:
+            return None
+        if family == "MIS" and touched & x:
+            return None
+        return crossing if family == "MAXCUT" else x.bit_count()
+
+    for name in ("semantic_decisions", "order_decisions"):
+        if name + ".csv" not in t.manifest:
+            continue
+        for d in t(name):
+            q = d["id"]
+            val = score(q, int(d["solution_int"])) if d["solution_int"] else None
+            check(
+                (val is not None) == int(d["feasible"])
+                and (val == targets[q][2]) == int(d["hit"]),
+                "original graph constraints",
+            )
+    counts = Counter()
+    for g in t("rank_optima", panel="Paired"):
+        q = g["id"]
+        check(score(q, int(g["solution"])) == targets[q][2], "paired optimal value")
+        counts[q] += 1
+    check(
+        len(counts) == 288 and all(n == targets[q][3] for q, n in counts.items()),
+        "paired optimum counts",
+    )
+    for r in t("new_requests"):
+        data = payload_of(r["question"])
+        if "undirected edges" in data:
+            adj = [0] * int(r["n"])
+            for i, j in data["undirected edges"]:
+                adj[i] |= 1 << j
+                adj[j] |= 1 << i
+            targets[r["id"]] = (adj, None, None, None)
+
+    for r in t("face_paths"):
+        if not r["step"]:
+            continue
+        adj = targets[r["id"]][0]
+        high, low = int(r["high"]), int(r["low"])
+        free = high ^ low
+        fixed = [i for i in range(len(adj)) if not free >> i & 1]
+        cut = sum((adj[i] & ~high).bit_count() for i in fixed if low >> i & 1)
+        check(cut == int(r["fixed_edges_cut"]), "fixed cut from graph")
+        for j, ones, zeros in zip(
+            *[
+                list(map(int, r[z].split()))
+                for z in ("indices", "one_neighbors", "zero_neighbors")
+            ],
+            strict=True,
+        ):
+            check(
+                not adj[j] & free
+                and (adj[j] & low).bit_count() == ones
+                and (adj[j] & ~high).bit_count() == zeros,
+                "witness graph boundary",
+            )
+    print("Validated", len(graph), "paired and semantic graphs and every cut witness")

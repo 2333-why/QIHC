@@ -1,6 +1,7 @@
 """Check field ablations and exact reachable-set witnesses on a fixed chain."""
 
 from collections import defaultdict
+from statistics import median
 from .verify import check, index, total
 
 
@@ -61,6 +62,11 @@ def witness(r, n, goals):
     ):
         check(best(x, 0) == int(r[k]), "witness " + k)
     check(best(a, free) == int(r["record_cut"]), "best completion")
+    gains = [abs(p - q) for j, p, q in entries if extra >> j & 1]
+    check(
+        all(gains) and sum(gains) == int(r["record_cut"]) - int(r["best_order_cut"]),
+        "additive cut gain",
+    )
     check(
         best(a, varied) == int(r["best_order_cut"]) < best(a, free), "best permutation"
     )
@@ -164,6 +170,7 @@ def audit(t):
         goals[r["panel"].lower(), r["id"]].add(int(r["solution"]))
     charged = index(t("charged_trajectories", family="MAXCUT"), *PAIR)
     witnesses = 0
+    examples = []
     for key, r in faces.items():
         f = fields[key]
         g = goals[key[:2]]
@@ -204,7 +211,26 @@ def audit(t):
             witness(r, int(f["n"]), g)
             check(r["record_cut"] == f["target"], "witness objective")
             witnesses += 1
+            if r["stream"] == "repeat":
+                examples.append(r)
     print("Verified", witnesses, "conditional completions outside all schedules")
+    check(
+        len(examples) == 95 and all(r["exact"] == "1" for r in examples),
+        "exact winning updates",
+    )
+    graphs = {(r["panel"], r["graph"]) for r in examples}
+    stuck = median(int(r["unsampled"]).bit_count() for r in examples)
+    gain = median(int(r["record_cut"]) - int(r["best_order_cut"]) for r in examples)
+    check((len(graphs), stuck, gain) == (42, 2, 3), "reordered cut comparison")
+    print(
+        "Winning updates",
+        len(examples),
+        "graphs",
+        len(graphs),
+        "median missed bits and edges",
+        stuck,
+        gain,
+    )
     check_totals(t, fields, faces)
     for name, table in (("field", fields), ("face", faces)):
         tests = index(t(name + "_tests"), "panel", "other")

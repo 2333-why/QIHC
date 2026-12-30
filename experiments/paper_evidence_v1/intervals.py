@@ -317,6 +317,18 @@ def joint_tables(t):
                 (int(r["improved"]), int(r["worse"])) == (sum(diff > 0), sum(diff < 0)),
                 "interaction signs",
             )
+    contribution = defaultdict(int)
+    for r in t("writer_questions", panel="New", model="Qwen3-32B", stage="continued"):
+        row = questions["New", "Qwen3-32B", r["id"]]
+        vals = []
+        for a in ("raw_local", "raw", "local", "full"):
+            check(row["continued_" + a] == r[a + "_hits"], "same guided comparison")
+            vals.append(int(r[a + "_hits"]))
+        contribution[r["family"]] += vals[0] - vals[1] - vals[2] + vals[3]
+    check(
+        dict(contribution) == dict(MAXCUT=28, MDS=16, MVC=1, MIS=0, MCP=0, KP=0),
+        "interaction by family",
+    )
     compare("Feedback by search", effects, readers, fields, n_tests=12)
 
 
