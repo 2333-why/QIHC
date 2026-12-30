@@ -24,6 +24,46 @@ class Checks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate"):
                 index(t("totals"), "id")
 
+    def test_charge_includes_notes_once_on_each_side(self):
+        from .verify import question_charge
+
+        first = dict(
+            id="i",
+            valid="1",
+            family="MVC",
+            operation="calculations",
+            call="1",
+            input_tokens="3",
+            output_tokens="6",
+            total_tokens="9",
+            answer_hit="",
+            answer_feasible="",
+        )
+        final = dict(
+            first,
+            operation="answer",
+            call="2",
+            input_tokens="11",
+            output_tokens="2",
+            total_tokens="13",
+            answer_hit="0",
+            answer_feasible="1",
+        )
+        self.assertEqual(
+            question_charge("short_notes", [final, first]), (final, (14, 8))
+        )
+        for change, error in (
+            (dict(id="j"), "same answer"),
+            (dict(call="3"), "turn number"),
+            (dict(input_tokens="6"), "missing notes"),
+        ):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
+                question_charge("two_turn", [first, {**final, **change}])
+        with self.assertRaisesRegex(ValueError, "extra answer"):
+            question_charge("short_notes", [{**first, "answer_hit": "1"}, final])
+        with self.assertRaisesRegex(ValueError, "answer turns"):
+            question_charge("two_turn", [final])
+
     def test_one_block(self):
         from .faces import witness
 

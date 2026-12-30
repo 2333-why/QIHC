@@ -396,6 +396,114 @@ def audit_programs(t):
         )
 
 
+def question_charge(route, group):
+    """Return the final turn and the full input/output cost of a question."""
+    expected = {
+        "short_notes": ("calculations", "answer"),
+        "two_turn": ("calculations", "answer"),
+    }.get(route, (route,))
+    turns = sorted(group, key=lambda x: int(x["call"]))
+    check(tuple(x["operation"] for x in turns) == expected, "answer turns")
+    for i, x in enumerate(turns, start=1):
+        check(int(x["call"]) == i, "turn number")
+        check(
+            all(x[k] == turns[0][k] for k in ("id", "family", "valid")),
+            "same answer",
+        )
+        if x["operation"] in ("calculations", "program"):
+            check(x["answer_hit"] == x["answer_feasible"] == "", "extra answer")
+    if len(turns) == 2:
+        # In this chat template the first exchange is repeated on turn two.
+        check(
+            int(turns[1]["input_tokens"]) >= int(turns[0]["total_tokens"]),
+            "missing notes",
+        )
+    return turns[-1], (total(turns, "input_tokens"), total(turns, "output_tokens"))
+
+
+def audit_feasibility(t, calls):
+    """Rebuild parse, feasibility and hit counts at identical question IDs."""
+    charges = {}
+    for (stage, route), batch in calls.items():
+        groups = defaultdict(list)
+        for row in batch:
+            groups[row["id"]].append(row)
+        charges[stage, route] = {
+            q: question_charge(route, group) for q, group in groups.items()
+        }
+    writers = {}
+    for stage, route in calls:
+        if route == "program":
+            actual = "continued" if stage == "fresh" else stage
+            writers[stage] = index(
+                t("writer_questions", panel="New", stage=actual, model="Qwen3-32B"),
+                "id",
+            )
+    usage = index(t("token_usage"), "stage", "route", "solver")
+    check({k[:2] for k in usage} == set(charges), "usage coverage")
+    for (stage, route, solver), row in usage.items():
+        n = 3 if solver and solver != "highs" else 1
+        check((route == "program") == bool(solver), "solver label")
+        check(int(row["trials"]) == n * 432, "outcome denominator")
+        parsed = feasible = hits = 0
+        items = charges[stage, route]
+        if solver:
+            check(len(writers[stage]) == len(items) == 432, "writer size")
+        for q, (answer, cost) in items.items():
+            valid = int(answer["valid"])
+            if solver:
+                w = writers[stage][q,]
+                check(
+                    (w["family"], int(w["parse"]), int(w["input"]), int(w["output"]))
+                    == (answer["family"], valid, *cost),
+                    "charged program",
+                )
+                f, h = int(w[solver + "_feasible"]), int(w[solver + "_hits"])
+            else:
+                f, h = int(answer["answer_feasible"]), int(answer["answer_hit"])
+            check(0 <= h <= f <= n * valid <= n, "outcome nesting")
+            parsed += valid
+            feasible += f
+            hits += h
+        check(
+            (parsed, feasible, hits)
+            == (
+                int(row["parsed_per_432"]),
+                int(row["feasible"]),
+                int(row["successes"]),
+            ),
+            "parsed, feasible, optimal",
+        )
+        for count, key in ((feasible, "feasible_pct"), (hits, "rate_pct")):
+            check(abs(100 * count / (432 * n) - float(row[key])) < 0.0001, key)
+
+    for row in t("token_pairs"):
+        q = row["id"]
+        answer, direct = charges["base", row["baseline"]][q]
+        writer = writers["base"][q,]
+        _, program = charges["base", "program"][q]
+        check(answer["family"] == writer["family"] == row["family"], "paired family")
+        for prefix, cost in (("baseline", direct), ("program", program)):
+            check(
+                (*cost, sum(cost))
+                == tuple(int(row[prefix + k]) for k in ("_input", "_output", "_total")),
+                "paired charge",
+            )
+        check(sum(direct) - sum(program) == int(row["saved_tokens"]), "savings")
+        check(
+            row["answer_valid"] == answer["valid"]
+            and row["program_valid"] == writer["parse"]
+            and row["baseline_feasible"] == answer["answer_feasible"]
+            and row["baseline_hit"] == answer["answer_hit"]
+            and row["program_guided_feasible_of_3"] == writer["full_feasible"]
+            and row["program_guided_hits_of_3"] == writer["full_hits"]
+            and row["program_highs_feasible"] == writer["highs_feasible"]
+            and row["program_highs_hit"] == writer["highs_hits"],
+            "paired outcomes",
+        )
+    print("Verified", len(usage), "parse / feasibility / optimality rows")
+
+
 def audit_tokens(t):
     calls = defaultdict(list)
     for row in t("token_calls"):
@@ -405,6 +513,8 @@ def audit_tokens(t):
             "token sum",
         )
         calls[row["model_tag"], row["route"]].append(row)
+    if "parsed_per_432" in next(t("token_usage")):
+        audit_feasibility(t, calls)
     spend = {}
     for row in t("token_usage"):
         key = row["stage"], row["route"]

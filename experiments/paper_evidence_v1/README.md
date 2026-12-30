@@ -9,7 +9,7 @@ python -m experiments.paper_evidence_v1.verify /path/to/pbit_evidence.zip
 
 An extracted table directory is also accepted. Check the published ZIP digest separately before use. The internal manifest detects changes to individual CSV files. No model files, network, GPU or server results are read.
 
-The command pairs questions and seeds for the four main ablations, checks training summaries, reproduces selection bounds and late wins, and compares charged and uncharged analyses. It also verifies the direct-solver and token totals. In the paired semantic experiment it recovers the chosen label from the two supplied logits, reconstructs each decision's cardinality, and compares reported feasibility and objective to the reference optimum.
+The command pairs questions and seeds for the four main ablations, checks training summaries, reproduces selection bounds and late wins, and compares charged and uncharged analyses. It also verifies the direct-solver and token totals. When the feasibility columns are present, it reconstructs all 26 cost and outcome rows. It checks each call's position and charge, pairs terminal answers with the corresponding programs and distinguishes successful parsing, feasibility under the original constraints and optimality. In the notes conditions, the input for the second turn includes the preceding exchange. In the paired semantic experiment it recovers the chosen label from the two supplied logits, reconstructs each decision's cardinality, and compares reported feasibility and objective to the reference optimum.
 
 These are arithmetic and alignment checks on the supplied tables. To inspect candidate-level coverage, use the original archived trajectories with `experiments.semantic_check_v1.audit` for E005-1.125 and E005-1.127. The experiment-specific scoring commands reproduce resampling and multiplicity corrections. Consult the [record](../../docs/experiments/E005_posttraining/E005-1.127_record.md) for the frozen versions and commands.
 
@@ -30,3 +30,16 @@ The verifier recognizes the additional studies by the file names in the suppleme
 - For [E005-1.132](../../docs/experiments/E005_posttraining/E005-1.132_record.md), it cross-checks the three original seeds against the charged trajectories. The planned comparisons use 16 additional search seeds per graph. Each graph contributes one paired observation.
 - For [E005-1.133](../../docs/experiments/E005_posttraining/E005-1.133_record.md), it checks the nesting of the observed, reorderable and conditionally attainable sets of solutions. For every win over the strongest reordering, it reconstructs the cut values of the example block from the supplied fixed neighbors. The server audit additionally checks all 592 boundaries and every optimum for each parsed run. The raw chain stays fixed.
 - For [E005-1.130](../../docs/experiments/E005_posttraining/E005-1.130_record.md), it recomputes both single-order decisions, the difference of logit margins and all route costs. Each of the two six-test families keeps the four requests per graph together and includes all failed parses.
+
+### Recreate the question and decision evidence on the archive host
+
+The optional archive export needs the original sealed predictions for E005-1.71, 102, 106, 116 and 117 and the shared environment. It runs on CPU and reads the local tokenizer. It neither loads weights nor generates answers. The exported data contain the synthetic New questions, the user messages, normalized programs and final decisions. The text of working notes stays in the source archive.
+
+```bash
+export QIHC_BASE="${QIHC_BASE:-/inspire/hdd/global_user/czxs25210022/why}"
+export QIHC_ENV="${QIHC_ENV:-$QIHC_BASE/envs/qihc-cu128}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+"$QIHC_ENV/bin/python" -m experiments.paper_evidence_v1.export
+```
+
+The same command verifies an existing export. The [E005-1.116 record](../../docs/experiments/E005_posttraining/E005-1.116_record.md) gives the source versions and locations. The public arithmetic and interval checks above do not need archive access.
