@@ -754,6 +754,10 @@ def main():
             from .order import audit as order_audit
 
             order_audit(tables)
+        if any(k.startswith("prospective_") for k in tables.manifest):
+            from .cuts import audit as cut_audit
+
+            cut_audit(tables)
         print("Verified", len(tables.manifest), "CSV files")
     finally:
         tables.close()

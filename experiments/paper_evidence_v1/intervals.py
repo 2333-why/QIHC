@@ -346,6 +346,18 @@ def main():
             cut_tables(t)
         if "order_decisions.csv" in t.manifest:
             order_tables(t)
+        if "prospective_tests.csv" in t.manifest:
+            from .cuts import tables, effects
+
+            _, programs, rows, tests = tables(t)
+            vectors, _ = effects(rows, programs)
+            compare(
+                "Prospective cuts",
+                vectors,
+                tests,
+                ("delta_pp", "lo_pp", "hi_pp", "p", "holm"),
+                n_tests=3,
+            )
     finally:
         t.close()
 
