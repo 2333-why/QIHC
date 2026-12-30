@@ -162,6 +162,65 @@ def tables(t):
     )
 
 
+def reversed_cut(draft, ideal):
+    """Does every original edge have the opposite sign, with no other edges?"""
+    if not draft:
+        return False
+    pairs = {(i, j) for i, j, _ in ideal[3]}
+    # In minimization units a true unit-weight edge has q_ij = +2.
+    coeff = Counter()
+    for i, j, q in draft[3]:
+        if i != j:
+            coeff[min(i, j), max(i, j)] += q if draft[1] == "min" else -q
+    return (
+        bool(pairs)
+        and {k for k, v in coeff.items() if v} == pairs
+        and all(coeff[k] < 0 for k in pairs)
+    )
+
+
+def diagnose(rows, programs, reversed_ids):
+    """Post hoc accounting on the frozen panel. Does not enter the three tests."""
+    matches = Counter()
+    outcomes = Counter()
+    gaps = Counter()
+    signs = Counter()
+    for (gid, tag), p in programs.items():
+        matches[tag] += int(p["corrected_exact"])
+        matches[tag, "raw"] += int(p["raw_exact"])
+        if gid in reversed_ids["sft"]:
+            signs[tag, "exact"] += int(p["corrected_exact"])
+    for (gid, tag, _), r in rows.items():
+        hit, can = int(r["native"]), int(r["faces"])
+        outcomes[tag] += hit
+        gaps[tag] += can - hit
+        if gid in reversed_ids["sft"]:
+            signs[tag, "hit"] += hit
+            signs[tag, "can"] += can
+            signs[tag, "zero"] += int(r["native_cut"] == "0")
+    # These checks refer only to the published panel, after independent reconstruction.
+    check(
+        all(not matches[tag, "raw"] for tag in WRITERS)
+        and [matches[tag] for tag in WRITERS] == [70, 65],
+        "raw and projected matches",
+    )
+    check(
+        len(reversed_ids["sft"]) == 5
+        and not reversed_ids["continued"]
+        and signs["continued", "exact"] == 5
+        and signs["sft", "zero"] == 80
+        and signs["sft", "can"] == gaps["sft"] == 71
+        and signs["sft", "hit"] == gaps["continued"] == 0
+        and signs["continued", "hit"] == 75,
+        "sign reversal diagnosis",
+    )
+    increase = outcomes["continued"] - outcomes["sft"]
+    closed = gaps["sft"] - gaps["continued"]
+    check((increase, increase - closed, closed) == (99, 28, 71), "hit decomposition")
+    print("SFT reversed edge signs", *sorted(reversed_ids["sft"]))
+    print("Hit gain / expanded ceiling / closed gap", increase, increase - closed, closed)
+
+
 def audit(t):
     inputs, programs, rows, tests = tables(t)
     vectors, counts = effects(rows, programs)
@@ -171,6 +230,7 @@ def audit(t):
     sizes = Counter()
     goals = 0
     totals = {key: Counter() for key in WRITERS}
+    reversed_ids = {key: set() for key in WRITERS}
     for (gid,), q in inputs.items():
         g = graph(q)
         sizes[q["source"], int(g[0] >= 20)] += 1
@@ -182,6 +242,8 @@ def audit(t):
         for tag in WRITERS:
             p = programs[gid, tag]
             models = writer(p, g, q["question"])
+            if reversed_cut(models[0], g[1]):
+                reversed_ids[tag].add(gid)
             for z in SEEDS:
                 r = rows[gid, tag, str(z)]
                 a, b, c, d = check_path(r, g, models)
@@ -205,6 +267,7 @@ def audit(t):
             == (int(r["better_graphs"]), int(r["worse_graphs"])),
             "graph directions",
         )
+    diagnose(rows, programs, reversed_ids)
     print("Prospective 72 graph optima", goals)
     for k, v in totals.items():
         print(

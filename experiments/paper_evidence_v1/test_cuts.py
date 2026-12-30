@@ -62,6 +62,30 @@ class CutAudit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "attainable"):
             replay.verify(dict(row, faces=1 - row["faces"]), models, goals)
 
+    def test_reversed_signs_require_exact_support(self):
+        ideal = audit.graph(self.g)[1]
+        self.assertFalse(audit.reversed_cut(None, ideal))
+        self.assertFalse(audit.reversed_cut(ideal, ideal))
+        program = list(copy.deepcopy(ideal))
+        program[1] = "min"
+        self.assertTrue(audit.reversed_cut(program, ideal))
+        program[3][0][2] = -1
+        self.assertTrue(audit.reversed_cut(program, ideal))
+        program[3].append([1, 0, 1])
+        self.assertFalse(audit.reversed_cut(program, ideal))
+        program[3].pop()
+        program[3].append([0, 2, -2])
+        self.assertFalse(audit.reversed_cut(program, ideal))
+
+    def test_global_sign_in_maximization_coordinates(self):
+        ideal = audit.graph(self.g)[1]
+        program = copy.deepcopy(ideal)
+        for term in program[3]:
+            term[2] = -term[2]
+        self.assertTrue(audit.reversed_cut(program, ideal))
+        program[3][0][2] *= -1
+        self.assertFalse(audit.reversed_cut(program, ideal))
+
     def test_exact_path(self):
         self.exercise(self.m, self.y, 198201, 1)
 
