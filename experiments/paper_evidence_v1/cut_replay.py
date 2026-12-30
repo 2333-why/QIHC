@@ -162,26 +162,200 @@ def verify(r, models, goals):
     bounds, w = oracle(goals, history, completions, masks["native"])
     check(all(int(r[k]) == v for k, v in bounds.items()), "attainable candidates")
     check(json.loads(r["witness"]) == w, "unsampled bit witness")
+    return history
+
+
+def best_fixed_cut(history, n, edges):
+    """Exact maximum of the original cut across the visited boundaries.
+
+    If a true edge was left out of the draft, a free block can contain
+    both endpoints. Branch on an endpoint until the remaining free set
+    is independent under the true graph. A separate optimum is computed
+    at each boundary. No candidate enters the sampling process.
+    """
+    low, high = [
+        z.ravel() for z in history[16:].reshape(37, 4, 16).transpose(1, 0, 2)[:2]
+    ]
+    shifts = np.arange(n)
+    base = (low[:, None] >> shifts) & 1
+    available = ((low ^ high)[:, None] >> shifts) & 1
+    adj = np.zeros((n, n), dtype=np.int64)
+    for i, j in edges:
+        adj[i, j] = adj[j, i] = 1
+    degrees = adj.sum(axis=0)
+
+    def maximize(z, free):
+        active = (free @ adj) * free
+        needs_split = active.any(axis=1)
+        value = -1
+        if not needs_split.all():
+            done = ~needs_split
+            x = z[done]
+            x = x | (free[done] * ((2 * (x @ adj)) < degrees))
+            value = int(((degrees - x @ adj) * x).sum(1).max())
+        if needs_split.any():
+            x, left = z[needs_split], free[needs_split]
+            branch = active[needs_split].argmax(axis=1)
+            ix = np.arange(len(x)), branch
+            left[ix] = 0
+            value = max(value, maximize(x, left))
+            x[ix] = 1
+            value = max(value, maximize(x, left))
+        return value
+
+    return maximize(base, available)
+
+
+def weight_error(draft, pairs):
+    from collections import Counter
+
+    weights = Counter()
+    for i, j, v in draft[3]:
+        weights[min(i, j), max(i, j)] += v * (1 if draft[1] == "min" else -1) / 2
+    radius = sum(abs(int(e in pairs) - weights[e]) for e in pairs | set(weights))
+    return weights, radius
+
+
+def new_panel(t):
+    """Check all 19 original and repeat seeds, including the equality cases."""
+    from .verify import index
+    from .questions import fields, payload_of, solve
+    from collections import Counter
+
+    cases = index(t("new_requests"), "id")
+    programs = index(t("new_programs", stage="fresh"), "id")
+    paths = index(t("field_paths", panel="new"), "id", "seed")
+    upper = index(t("face_paths", panel="new"), "id", "seed")
+    check(paths.keys() == upper.keys() and len(paths) == 1368, "all New cuts")
+    goals = {}
+    done = unavailable = 0
+    gaps = []
+    lost = []
+    for key, r in upper.items():
+        cid, seed = key
+        f = paths[key]
+        request = cases[cid,]
+        q = programs[cid,]
+        models = [
+            fields(json.loads(q[k] or q["draft"])) for k in ("draft", "corrected")
+        ]
+        if models[0] is None:
+            check(r["valid"] == "0", "failure retained")
+            unavailable += 1
+            continue
+        n = int(request["n"])
+        payload = payload_of(request["question"])
+        if cid not in goals:
+            goals[cid] = solve("MAXCUT", n, payload)
+        targets = goals[cid]
+        recorded, _, z, cm = trajectory(r["graph"], int(seed), models)
+        check(all(v == int(f[k + "_first"]) for k, v in recorded.items()), "New record")
+        bounds, w = oracle(targets, z, cm, recorded["native"])
+        check(all(v == int(r[k]) for k, v in bounds.items()), "New upper bounds")
+        check(bool(w) == bool(r["step"]), "New witness")
+        if w:
+            check(all(int(r[k]) == v for k, v in w.items()), "winning boundary")
+        pairs = {tuple(e) for e in payload["undirected edges"]}
+        weights, radius = weight_error(models[0], pairs)
+        missing = {e for e in pairs if not weights[e]}
+        best = best_fixed_cut(z, n, pairs)
+        predicted = recorded["native"]
+        actual = sum(((predicted >> i) ^ (predicted >> j)) & 1 for i, j in pairs)
+        check(
+            actual == int(f["native_first_cut"])
+            and (best == int(f["target"])) == bool(bounds["faces"]),
+            "cut value",
+        )
+        check(0 <= best - actual <= radius, "interaction loss bound")
+        if best == int(f["target"]) and best > actual:
+            blocks = z[16:].reshape(37, 4, 16)
+            low = blocks[:, 0].ravel()
+            free = low ^ blocks[:, 1].ravel()
+            feasible = {m for m in targets if (((low ^ m) & ~free) == 0).any()}
+            gaps.append((cid, int(seed), best, actual, len(feasible)))
+            if missing:
+                check(
+                    missing == {(9, 11)} and best - actual == radius == 1,
+                    "one lost edge",
+                )
+
+                def crosses(x):
+                    return (x >> 9 ^ x >> 11) & 1
+
+                check(
+                    len(targets) == 152
+                    and sum(map(crosses, targets)) == 128
+                    and all(map(crosses, feasible))
+                    and not crosses(predicted),
+                    "equality witness",
+                )
+            else:
+                check(
+                    set(weights) == pairs and all(w == -1 for w in weights.values()),
+                    "reversed signs",
+                )
+        if best != actual:
+            lost.append((best - actual, radius))
+        done += 1
+    check((done, unavailable) == (1349, 19), "19 streams for 72 cuts")
+    check(
+        sorted(gaps)
+        == [
+            ("n3-27-12", 198102, 27, 26, 18),
+            ("n3-27-12", 198113, 27, 26, 16),
+            ("n3-27-17", 198102, 36, 0, 4),
+            ("n3-27-17", 198116, 36, 0, 4),
+        ],
+        "four gaps",
+    )
+    print(
+        "Verified New paths",
+        done,
+        "unavailable",
+        unavailable,
+        "positive loss counts (loss, bound)",
+        dict(Counter(lost)),
+    )
 
 
 def replay(t):
     inputs, programs, rows, _ = tables(t)
     done = skipped = 0
+    diagnostics = {k: [0, 0, 0] for k in WRITERS}
     check((len(inputs), len(programs), len(rows)) == (72, 144, 2304), "sample size")
     for j, ((gid,), question) in enumerate(inputs.items(), 1):
         g = graph(question)
         for tag in WRITERS:
             models = writer(programs[gid, tag], g, question["question"])
+            pairs = {(i, j) for i, j, _ in g[1][3]}
+            if models[0]:
+                _, radius = weight_error(models[0], pairs)
             for seed in SEEDS:
                 r = rows[gid, tag, str(seed)]
                 check_path(r, g, models)
                 if not models[0]:
                     skipped += 1
                     continue
-                verify(r, models, g[2])
+                z = verify(r, models, g[2])
+                target = int(question["opt"])
+                # The mask test already certifies the exact optimum when possible.
+                best = target if int(r["faces"]) else best_fixed_cut(z, g[0], pairs)
+                loss = best - int(r["native_cut"])
+                check(
+                    0 <= loss <= radius and (best == target) == bool(int(r["faces"])),
+                    "prospective interaction error bound",
+                )
+                values = diagnostics[tag]
+                values[0] += target - best
+                values[1] += loss
+                values[2] += int(loss > 0)
                 done += 1
         if j % 18 == 0:
             print("Replay", j, "of 72", flush=True)
+    print(
+        "Cut gaps on usable programs (outside blocks, within blocks, positive within)",
+        diagnostics,
+    )
     print(
         "Verified paired paths", done, "unavailable", skipped, "block draws", done * 592
     )
@@ -192,6 +366,9 @@ if __name__ == "__main__":
     parser.add_argument("path")
     t = Tables(parser.parse_args().path)
     try:
-        replay(t)
+        if "new_programs.csv" in t.manifest and "face_paths.csv" in t.manifest:
+            new_panel(t)
+        if "prospective_paths.csv" in t.manifest:
+            replay(t)
     finally:
         t.close()

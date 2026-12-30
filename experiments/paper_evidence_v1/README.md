@@ -55,3 +55,34 @@ python -m unittest experiments.paper_evidence_v1.test_questions
 ```
 
 The paired interval command checks the additional twelve tests from [E005-1.111](../../docs/experiments/E005_posttraining/E005-1.111_record.md) when `joint_effects.csv` is available. The effect is the advantage of guided over local search after correction minus that advantage on the draft. Every row of `joint_questions.csv` retains paired questions across training stages.
+
+## Check reachability directly from the coefficients
+
+[The fixed-chain diagnostic](../../docs/experiments/E005_posttraining/E005-1.133_analysis.md)
+and [the fresh cut panel](../../docs/experiments/E005_posttraining/E005-1.134_record.md)
+use both sides of a sampled move. The code below needs NumPy and the released
+data. It imports neither the production runtime nor neural model packages.
+
+```bash
+python -m experiments.paper_evidence_v1.cut_replay /path/to/pbit_evidence.zip
+```
+
+For New, the command reconstructs the chains of the continued checkpoint, the two
+records, the final rescoring of paid points, the true optimum sets and the oracle
+over all within-block schedules. It optimizes each visited boundary in the original
+graph, even if a draft omission made two adjacent vertices eligible to move together.
+It checks the cut loss against the interaction error on every active run and
+reproduces the two sharp one-edge cases. When the prospective panel is present,
+the command also checks both writers against all three fingerprints of each
+trajectory and verifies the hit and order indicators. The statistics command
+repeats the three paired comparisons as a single family.
+
+The standalone export runs on the CPU side only after both writers' tracks are
+sealed. Pass the verified SHA-256 of the complete scoring report. It re-tokenizes
+the questions with the shared tokenizer, keeps model coefficients and token counts
+and releases no checkpoint weights or free-form generations.
+
+```bash
+"$QIHC_ENV/bin/python" -m experiments.paper_evidence_v1.cut_export "$report_sha256"
+"$QIHC_ENV/bin/python" -m unittest experiments.paper_evidence_v1.test_cuts
+```

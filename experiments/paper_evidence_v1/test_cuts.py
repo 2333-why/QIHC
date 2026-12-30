@@ -85,6 +85,23 @@ class CutAudit(unittest.TestCase):
         self.assertEqual(bounds, dict(explicit=0, orders=1, faces=1))
         self.assertIsNone(w)
 
+    def test_missing_interactions(self):
+        # Deliberately omit multiple true edges from a block. The two
+        # nonfree bits of each boundary can vary across the 16 chains.
+        rng = np.random.default_rng(91)
+        edges = {(0, 1), (1, 2), (2, 0), (3, 4), (5, 2), (6, 1), (4, 6)}
+        choices = [
+            (x, sum((x >> i ^ x >> j) & 1 for i, j in edges)) for x in range(128)
+        ]
+        for free in (1, 7, 23, 31, 63, 127):
+            z = np.zeros(2384, dtype=np.uint32)
+            block = z[16:].reshape(37, 4, 16)
+            low = rng.integers(0, 128, 16) & ~free
+            block[:, 0] = low
+            block[:, 1] = low | free
+            expected = max(v for x, v in choices if x & ~free in low)
+            self.assertEqual(replay.best_fixed_cut(z, 7, edges), expected)
+
     def test_statistical_units(self):
         a, b = {}, {}
         for g in range(72):
