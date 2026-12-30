@@ -42,8 +42,10 @@ def cluster(rows, field, difference, size, *, sort=False):
     return [sum(groups[k]) / size for k in keys]
 
 
-def compare(label, effects, recorded, fields):
-    check(len(effects) == 4 and effects.keys() == recorded.keys(), label + " family")
+def compare(label, effects, recorded, fields, *, n_tests=4):
+    check(
+        len(effects) == n_tests and effects.keys() == recorded.keys(), label + " family"
+    )
     measured = {key: estimates(x) for key, x in effects.items()}
     adj = holm({k: v[-1] for k, v in measured.items()})
     for k, v in measured.items():
@@ -177,6 +179,58 @@ def semantic_tables(t):
         )
 
 
+def cut_tables(t):
+    from .faces import contrast, COMPARE
+
+    for kind, arms in COMPARE.items():
+        effects = {}
+        record = index(t(kind + "_tests"), "panel", "other")
+        for panel in ("new", "paired"):
+            rows = list(t(kind + "_paths", panel=panel, stream="repeat"))
+            for other in arms:
+                vec = cluster(
+                    rows, "graph", lambda r: contrast(r, kind, other), 16, sort=True
+                )
+                a = record[panel, other]
+                check(
+                    (len(vec), sum(x > 0 for x in vec), sum(x < 0 for x in vec))
+                    == (72, int(a["pos"]), int(a["neg"])),
+                    "cut signs",
+                )
+                effects[panel, other] = vec
+        compare(kind, effects, record, ("delta_pp", "lo_pp", "hi_pp", "p", "holm"))
+
+
+def order_tables(t):
+    from .order import TESTS
+
+    calls = list(t("order_judgments"))
+    paths = index(t("order_decisions"), "arm", "id", "seed")
+    for level, n in (("graph", 4), ("template", 24)):
+        effects = {}
+        for label, (arm, other, metric) in TESTS.items():
+            if metric == "match":
+
+                def diff(r):
+                    return int(r[arm + "_match"]) - int(r[other + "_match"])
+
+                effects[label] = cluster(calls, level, diff, n, sort=True)
+            else:
+
+                def diff_hit(r):
+                    return int(r["hit"]) - int(paths[other, r["id"], r["seed"]]["hit"])
+
+                selected = (r for r in paths.values() if r["arm"] == arm)
+                effects[label] = cluster(selected, level, diff_hit, n * 3, sort=True)
+        compare(
+            "Order by " + level,
+            effects,
+            {r["test"]: r for r in t("order_contrasts", cluster=level)},
+            ("delta_pp", "lo_pp", "hi_pp", "p", "holm"),
+            n_tests=6,
+        )
+
+
 def ratio(rows, numerator, denominator):
     """Bootstrap a ratio of totals, never an average of instance ratios."""
     n = len(rows)
@@ -225,6 +279,10 @@ def main():
         main_tables(t)
         costs(t)
         semantic_tables(t)
+        if "field_paths.csv" in t.manifest:
+            cut_tables(t)
+        if "order_decisions.csv" in t.manifest:
+            order_tables(t)
     finally:
         t.close()
 

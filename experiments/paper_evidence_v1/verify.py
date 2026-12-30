@@ -84,6 +84,85 @@ def total(rows, key):
     return sum(int(r[key]) for r in rows)
 
 
+def audit_example(t):
+    """Reconstruct the opening figure, including all ties, without a solver."""
+    rows = sorted(t("cut_example"), key=lambda r: int(r["vertex"]))
+    check(
+        len(rows) == 15 and [int(r["vertex"]) for r in rows] == list(range(15)),
+        "vertex index",
+    )
+    ids = {r["id"] for r in rows}
+    check(len(ids) == 1, "one opening problem")
+    cid = ids.pop()
+    graph = []
+    for r in rows:
+        adj = [int(s) for s in r["neighbors"].split()]
+        check(len(adj) == len(set(adj)) == int(r["degree"]), "degree")
+        graph.append(set(adj))
+    check(
+        all(
+            i != j and 0 <= j < len(rows) and i in graph[j]
+            for i, adj in enumerate(graph)
+            for j in adj
+        ),
+        "undirected simple graph",
+    )
+    edges = [(i, j) for i, adj in enumerate(graph) for j in adj if i < j]
+    check(len(edges) == 24, "number of edges")
+    coeffs = [int(r["linear"]) for r in rows]
+    diff = [len(adj) - b for adj, b in zip(graph, coeffs)]
+    check(
+        diff == [int(r["shortfall"]) for r in rows]
+        and sorted(diff) == [0] * 10 + [1] * 5,
+        "five marked vertices",
+    )
+    scores = []
+    for mask in range(1 << len(rows)):
+        x = [(mask >> i) & 1 for i in range(len(rows))]
+        cut = sum(x[i] ^ x[j] for i, j in edges)
+        draft = sum(x[i] * b for i, b in enumerate(coeffs)) - 2 * sum(
+            x[i] * x[j] for i, j in edges
+        )
+        check(
+            cut == draft + sum(x[i] * v for i, v in enumerate(diff)),
+            "degree projection",
+        )
+        scores.append((cut, draft))
+    target, written = (max(s[k] for s in scores) for k in (0, 1))
+    check((target, written) == (19, 17), "maximum cut and predicted maximum")
+    dist = Counter(c for c, d in scores if d == written)
+    check(dist == {17: 4, 18: 10, 19: 10}, "distribution at the written optimum")
+    original = {i for i, (c, _) in enumerate(scores) if c == target}
+    if "rank_optima.csv" in t.manifest:
+        check(
+            original
+            == {int(r["solution"]) for r in t("rank_optima", panel="New", id=cid)},
+            "reference masks",
+        )
+    for stage, program, both in (
+        ("before", sum(dist.values()), dist[target]),
+        ("after", len(original), len(original)),
+    ):
+        (line,) = t("exact_sets", id=cid, stage=stage)
+        check(
+            (
+                int(line["optimal_decisions"]),
+                int(line["program_optima"]),
+                int(line["intersection"]),
+            )
+            == (len(original), program, both),
+            "exact sets in example",
+        )
+    for k, label in enumerate(("cp_sat", "highs", "scip")):
+        check(all(r[label] in ("0", "1") for r in rows), "binary solver vector")
+        x = sum(int(r[label]) << i for i, r in enumerate(rows))
+        check(scores[x] == (17 + k, written), "solver vector " + label)
+    print(
+        "Figure 1 32768 assignments, cut sizes at draft optimum",
+        dict(sorted(dist.items())),
+    )
+
+
 def audit_primary(t):
     """Recreate the four pre-decoding contrasts, pairing within each seed."""
     key = ("id", "seed")
@@ -523,6 +602,8 @@ def main():
     parser.add_argument("path", type=Path)
     tables = Tables(parser.parse_args().path)
     try:
+        if "cut_example.csv" in tables.manifest:
+            audit_example(tables)
         audit_primary(tables)
         audit_selection(tables)
         audit_programs(tables)
@@ -532,6 +613,14 @@ def main():
             from .ranks import audit as rank_audit
 
             rank_audit(tables)
+        if "field_paths.csv" in tables.manifest:
+            from .faces import audit as face_audit
+
+            face_audit(tables)
+        if any(k.startswith("order_") for k in tables.manifest):
+            from .order import audit as order_audit
+
+            order_audit(tables)
         print("Verified", len(tables.manifest), "CSV files")
     finally:
         tables.close()

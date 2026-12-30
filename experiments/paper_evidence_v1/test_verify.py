@@ -24,6 +24,54 @@ class Checks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate"):
                 index(t("totals"), "id")
 
+    def test_one_block(self):
+        from .faces import witness
+
+        # Two free bits. A sample changes only the first. The second must change.
+        r = dict(
+            start=3,
+            draw=2,
+            prior=3,
+            answer=1,
+            unsampled=2,
+            step=1,
+            chain=0,
+            low=0,
+            high=3,
+            indices="0 1",
+            one_neighbors="0 2",
+            zero_neighbors="2 0",
+            fixed_edges_cut=1,
+            start_cut=3,
+            draw_cut=1,
+            prior_cut=3,
+            record_cut=5,
+            best_order_cut=3,
+        )
+        witness(r, 6, {1, 62})
+        for key, val in (
+            ("unsampled", 1),
+            ("low", 2),
+            ("best_order_cut", 5),
+            ("answer", 3),
+            ("draw_cut", 7),
+        ):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                witness({**r, key: val}, 6, {1, 62})
+        with self.assertRaisesRegex(ValueError, "outside"):
+            witness(r, 6, {1, 2, 62})
+
+    def test_non_simple_opening(self):
+        from .verify import audit_example
+
+        rows = [dict(id="a", vertex=v, degree="0", neighbors="") for v in range(15)]
+        rows[0].update(degree="2", neighbors="1 1")
+        with self.assertRaisesRegex(ValueError, "degree"):
+            audit_example(lambda name: rows)
+        rows[0].update(degree="1", neighbors="1")
+        with self.assertRaisesRegex(ValueError, "undirected"):
+            audit_example(lambda name: rows)
+
     def test_semantic_arithmetic(self):
         call = dict(
             n="6", graph="g", family="MDS", parsed="1", eligible="1", template="t"
