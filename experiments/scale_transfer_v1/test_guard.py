@@ -20,6 +20,7 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(r["search"][-1]["v"], 2)
         self.assertEqual(r["ub"], 2)
         self.assertTrue(r["streamed"])
+        self.assertEqual(r["thread_stack"], 64 * 1024 * 1024)
 
     def test_overrun(self):
         event = dict(point=snapshot(2, 98.0, np.array([0, 1, 0], np.uint8)))

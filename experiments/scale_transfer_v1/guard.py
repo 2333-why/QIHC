@@ -28,6 +28,18 @@ FIRST = "0d6a72f6b43116e3f682e814512d410d53a49f04"
 LEGACY = "d3e56b992ffd5e22edb1f00ee7ddf92a58526d6d54f4e2b13192e1918076c91b"
 WATCHED = "64e895dafda604d407a3c5ae0d170bd3f104e700620377b4c703f38002bff889"
 GRACE = 45
+STACK = 64 * 1024 * 1024
+
+
+def isolated():
+    """One solver thread with a larger native stack on recursive instances."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    threading.stack_size(STACK)
+    # The main thread only joins. Pinning, build and solver clocks remain in child.
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        worker.submit(child).result()
 
 
 def send(d):
@@ -97,7 +109,9 @@ def harvest(events, stopped, e, warm, budgets, warm_ms):
     # A regular exit must agree with the strictly in-time callback stream.
     copy = trace.finish(prep, r["solve_ms"], budgets, warm_ms)
     need(all(copy[k] == r[k] for k in ("search", "total")), "stream mismatch")
-    r.update(limit_ms=budgets[-1] + 1350, guard_s=GRACE, streamed=True)
+    r.update(
+        limit_ms=budgets[-1] + 1350, guard_s=GRACE, streamed=True, thread_stack=STACK
+    )
     return check(r, e, warm, budgets, warm_ms)
 
 
@@ -131,7 +145,9 @@ def watched(a, e, warm, seed, budgets, warm_ms):
         p.communicate()
         raise
     if p.returncode and not stopped:
-        raise RuntimeError(err.decode(errors="replace")[-1600:])
+        raise RuntimeError(
+            str(p.returncode) + " " + err.decode(errors="replace")[-1600:]
+        )
     events = [json.loads(line) for line in raw.splitlines()]
     out = harvest(events, stopped, e, warm, budgets, warm_ms)
     if out["status"] == "EXTERNAL_STOP":
@@ -171,9 +187,14 @@ def drive(study, j):
             "guard version or environment mismatch",
         )
         meta = dict(
-            plan=h, shard=j, env=env, guard=digest(Path(__file__)), grace_s=GRACE
+            plan=h,
+            shard=j,
+            env=env,
+            guard=digest(Path(__file__)),
+            grace_s=GRACE,
+            thread_stack=STACK,
         )
-        receipt = base.seal(root / f"guard-{j}.json", meta)
+        receipt = base.seal(root / f"guard-stack-{j}.json", meta)
         print(base.stamp(), "GUARDED", h, j, receipt, flush=True)
         base.freeze(ARMS)
         results = []
@@ -211,6 +232,6 @@ if __name__ == "__main__":
     p.add_argument("--shard", type=int, default=0)
     args = p.parse_args()
     if args.study == "child":
-        child()
+        isolated()
     else:
         drive(args.study, args.shard)
