@@ -65,6 +65,19 @@ class Checks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unparsed"):
             audit_decision(absent, ref, dict(no_answer, solution_int="0"))
 
+    def test_rank_categories(self):
+        from .ranks import state, pair
+
+        check = lambda a: state((1, -9), a, 0)
+        self.assertEqual(check((0, 60)), "strict")
+        self.assertEqual(check((1, -9)), "equal")
+        self.assertEqual(check((1, -8)), "open")
+        self.assertEqual(state(None, None, 0), "invalid")
+        with self.assertRaisesRegex(ValueError, "lower bound"):
+            state((1, 0), (0, 1), 1)
+        with self.assertRaisesRegex(ValueError, "complete"):
+            pair(dict(t_violation="1", t_signed_cost=""), "t")
+
     def test_zip_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "data.zip"

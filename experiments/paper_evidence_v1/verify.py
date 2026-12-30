@@ -528,6 +528,10 @@ def main():
         audit_programs(tables)
         audit_tokens(tables)
         audit_semantic(tables)
+        if "rank_decisions.csv" in tables.manifest:
+            from .ranks import audit as rank_audit
+
+            rank_audit(tables)
         print("Verified", len(tables.manifest), "CSV files")
     finally:
         tables.close()

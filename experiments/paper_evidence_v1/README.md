@@ -21,3 +21,5 @@ python -m experiments.paper_evidence_v1.intervals /path/to/pbit_evidence.zip
 ```
 
 The primary ablations and the selectors use questions in their stored order. The four-request and two-request studies use sorted graph identifiers, while a separate sensitivity check groups by wording pair. Named questions and paid transitions use sorted identifiers. Each effect uses 5,000 paired bootstrap draws and 5,000 two-sided sign flips with seed 17. A cluster retains all of its questions and seeds. For four answer baselines and three fixed-text controls, the tool also bootstraps the ratio of totals using the same pairs. These seven cost intervals have no sign-flip tests.
+
+When the four attainable-score tables are present, the verifier also checks membership in the supplied optimum sets, the order of each returned score relative to the best score over all optima, and the counts in each comparison. The [E005-1.131 record](../../docs/experiments/E005_posttraining/E005-1.131_record.md) describes the independent server analysis, which has access to the complete candidate archives.
