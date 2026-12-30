@@ -253,7 +253,7 @@ def cp(method, e, warm, seed, budgets, warm_ms):
     )
 
 
-def scip(method, e, warm, seed, budgets, warm_ms):
+def scip(method, e, warm, seed, budgets, warm_ms, monitor=None):
     from pyscipopt import Model, Eventhdlr, SCIP_EVENTTYPE
 
     trace = Trace(warm, e)
@@ -295,7 +295,10 @@ def scip(method, e, warm, seed, budgets, warm_ms):
         )
         raw = objective(xval, e)
         need(raw >= round(m.getSolObjVal(best)), "LP edge value")
+        improved = raw > trace.history[-1][1]
         trace.record(now(trace.clock), raw, lambda: xval)
+        if monitor is not None and improved:
+            monitor(trace, t)
 
     class Sink(Eventhdlr):
         def eventinit(self):
@@ -309,6 +312,8 @@ def scip(method, e, warm, seed, budgets, warm_ms):
 
     model.includeEventhdlr(Sink(), "trace", "best incumbent")
     trace.clock = time.perf_counter()
+    if monitor is not None:
+        monitor(trace, t)
     model.optimize()
     elapsed = now(trace.clock)
     receive(model, elapsed)
