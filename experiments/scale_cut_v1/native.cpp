@@ -140,7 +140,10 @@ static uint32_t probability(double p) {
     // 31 random bits allow signed SIMD threshold comparisons.
     return uint32_t(min<double>(2147483647.,floor(p*2147483648.+.5)));
 }
-static void single(const Graph& g,Log& l,RNG& r,int slow){
+// A read-only observer may archive a completed sweep. It cannot consume sampler RNG.
+struct NoObserver { template<class... T> void operator()(const T&...)const{} };
+template<class Observer=NoObserver>
+static void single(const Graph& g,Log& l,RNG& r,int slow,Observer observe=Observer()){
     Bits x(g.n),order(g.n);
     vector<uint32_t> th(g.radius+1);
     iota(order.begin(),order.end(),0);
@@ -160,6 +163,7 @@ static void single(const Graph& g,Log& l,RNG& r,int slow){
                 }
             }
             l.visits+=g.n;
+            observe(static_cast<const Bits&>(x),score,z+1,sweeps);
             if(!l.more())return;
         }
     }
@@ -248,7 +252,8 @@ static Bits one(const State& x,int k){
 static int argmax(const Lanes& x){
     int k=0;for(int z=1;z<8;++z)if(x.s[z]>x.s[k])k=z;return k;
 }
-static void block_search(const Graph& g, Log& l,Log& sampled,RNG& r,int method){
+template<class Observer=NoObserver>
+static void block_search(const Graph& g, Log& l,Log& sampled,RNG& r,int method,Observer observe=Observer()){
     auto blocks=g.blocks();
     Bits order(blocks.size());iota(order.begin(),order.end(),0);
     ParallelRandom rand8(r);
@@ -311,6 +316,7 @@ static void block_search(const Graph& g, Log& l,Log& sampled,RNG& r,int method){
                 k=argmax(score);
                 if(score.s[k]>sampled.best)sampled.save(score.s[k],one(x,k));
             }
+            observe(static_cast<const State&>(x),static_cast<const Lanes&>(score),z+1,sweeps);
             if(!l.more())return;
         }
     }

@@ -73,14 +73,14 @@ def get_sources():
         raise RuntimeError("unexpected MQLib checkout")
 
 
-def compile_library():
+def compile_library(source=HERE / "native.cpp", folder=BUILD, library=LIB, tag=None):
     """Both MQLib and the other native heuristics use the same compiler flags."""
     get_sources()
-    files = [str(HERE / "native.cpp")] + [str(MQ / "src" / (s + ".cpp")) for s in FILES]
+    files = [str(source)] + [str(MQ / "src" / (s + ".cpp")) for s in FILES]
     if WIN:
         # The unmodified MQLib source includes the POSIX clock header.
-        (BUILD / "sys").mkdir(exist_ok=True)
-        shutil.copyfile(HERE / "wall.h", BUILD / "sys" / "time.h")
+        (folder / "sys").mkdir(exist_ok=True)
+        shutil.copyfile(HERE / "wall.h", folder / "sys" / "time.h")
         if os.environ.get("VCToolsInstallDir") and shutil.which("cl"):
             setup = ""
         else:
@@ -117,18 +117,18 @@ def compile_library():
             "/LD",
             "/D_CRT_SECURE_NO_WARNINGS",
             "/D_USE_MATH_DEFINES",
-            "/I" + str(BUILD),
+            "/I" + str(folder),
             "/I" + str(MQ / "include"),
             "/FI" + str(HERE / "msvc.h"),
             *files,
-            "/Fe:" + LIB.name,
+            "/Fe:" + library.name,
         ]
-        script = BUILD / "native_build.cmd"
+        script = folder / "native_build.cmd"
         script.write_text(
             "@echo off\n" + setup + subprocess.list2cmdline(args) + "\n",
             encoding="ascii",
         )
-        subprocess.run(["cmd.exe", "/d", "/c", str(script)], cwd=BUILD, check=True)
+        subprocess.run(["cmd.exe", "/d", "/c", str(script)], cwd=folder, check=True)
     else:
         args = [
             os.environ.get("CXX", "g++"),
@@ -140,14 +140,14 @@ def compile_library():
             "-I" + str(MQ / "include"),
             *files,
             "-o",
-            str(LIB),
+            str(library),
         ]
-        subprocess.run(args, cwd=BUILD, check=True)
+        subprocess.run(args, cwd=folder, check=True)
     save(
-        BUILD / "built.json",
+        folder / "built.json",
         dict(
-            binary=digest(LIB),
-            source=fingerprint(),
+            binary=digest(library),
+            source=tag or fingerprint(),
             mqlib=REV,
             args=args,
             python=sys.version,
