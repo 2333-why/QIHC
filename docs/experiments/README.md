@@ -327,3 +327,7 @@
 2026-12-30　[E005-1.125](E005_posttraining/E005-1.125_record.md) 已完成 72 图 288 题，四项预定检验均通过。[整图统计与误差来源](E005_posttraining/E005-1.125_analysis.md)。
 
 2026-12-30　[E005-1.127](E005_posttraining/E005-1.127_record.md) 准备中。用 72 张额外图和 12 对新表述检验可行性反馈对任务混淆的作用。
+
+2026-12-30　[E005-1.124](E005_posttraining/E005-1.124_record.md) 全部四组完成，[分析](E005_posttraining/E005-1.124_analysis.md)给出等步数对照。[E005-1.121](E005_posttraining/E005-1.121_record.md) A+B+C 全量扩展完成，[分析](E005_posttraining/E005-1.121_analysis.md)保留 A 为主组。[E005-1.95](E005_posttraining/E005-1.95_record.md) 已完成 Llama 续跑和三模型[分析](E005_posttraining/E005-1.95_analysis.md)，Gemma 与 GLM 紧凑组未运行。
+
+2026-12-30　[E005-1.128](E005_posttraining/E005-1.128_record.md) 准备进行 CPU 回放，单独改变后继状态并复核计费候选。
