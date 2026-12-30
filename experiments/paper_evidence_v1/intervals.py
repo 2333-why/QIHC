@@ -246,6 +246,65 @@ def ratio(rows, numerator, denominator):
     )
 
 
+def charge_sensitivity(t):
+    """Use the same question resample for both costs and both hit rates."""
+    calls = index(
+        t(
+            "token_calls",
+            checkpoint="Qwen3-32B",
+            model_tag="base",
+            route="two_turn",
+            call="2",
+        ),
+        "id",
+    )
+    pairs = list(t("token_pairs", baseline="two_turn"))
+    check(
+        len(calls) == 432 and calls.keys() == index(pairs, "id").keys(), "second inputs"
+    )
+    reread = np.array([int(calls[row["id"],]["input_tokens"]) for row in pairs])
+
+    def column(field):
+        return np.array([int(row[field]) for row in pairs])
+
+    x = np.stack(
+        [
+            column("program_total"),
+            column("baseline_total") - reread,
+            reread,
+            column("baseline_hit"),
+            column("program_guided_hits_of_3"),
+        ],
+        axis=1,
+    )
+    sample = np.random.default_rng(17).integers(0, len(x), (5000, len(x)))
+    sums = np.vstack((x.sum(0), x[sample].sum(axis=1)))
+    program, waived, second, answers, guided = sums.T
+    check((sums > 0).all(), "nonempty resampling totals")
+
+    def interval(v):
+        return np.array([v[0], *np.quantile(v[1:], [0.025, 0.975])]) * 100
+
+    expected = [
+        ((program - waived) / second, [7.052591, 3.837353, 10.244013]),
+        (program / waived - 1, [7.102729, 3.865522, 10.316920]),
+        (
+            1 - 3 * program * answers / (guided * waived),
+            [83.651638, 76.995337, 89.527718],
+        ),
+        (
+            1 - 3 * program * answers / (guided * (waived + second)),
+            [91.854772, 88.540031, 94.781866],
+        ),
+    ]
+    for values, reference in expected:
+        check(
+            np.allclose(interval(values), reference, rtol=0, atol=1e-6),
+            "charge sensitivity",
+        )
+    print("Verified second-input threshold and three paired cost intervals")
+
+
 def costs(t):
     families = list(t("token_savings", group="all", metric="total"))
     check(len(families) == 4, "four direct-answer routes")
@@ -339,6 +398,8 @@ def main():
     try:
         main_tables(t)
         costs(t)
+        if "token_calls.csv" in t.manifest and "new_requests.csv" in t.manifest:
+            charge_sensitivity(t)
         semantic_tables(t)
         if "joint_effects.csv" in t.manifest:
             joint_tables(t)

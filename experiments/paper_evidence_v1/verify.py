@@ -577,6 +577,14 @@ def audit_tokens(t):
             and round(100 * (program / (first + output) - 1), 2) == 7.10,
             "waived second input",
         )
+        reread = total((r for r in notes if r["call"] == "2"), "input_tokens")
+        check(
+            reread == 792177
+            and first + output + reread == spend["base", "two_turn"]
+            and round(100 * (program - first - output) / reread, 2) == 7.05
+            and round((first + output) / answers) == 30253,
+            "cost with discounted second input",
+        )
         check(
             round(program * 3 / guided) == 4946
             and round(spend["base", "two_turn"] / answers) == 60722,
