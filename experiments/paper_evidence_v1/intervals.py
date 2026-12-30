@@ -271,6 +271,55 @@ def costs(t):
     print("Verified four paired budget intervals and three per-optimum intervals")
 
 
+def joint_tables(t):
+    """Compare the advantage of guided search before and after correction."""
+    readers = index(t("joint_effects"), "panel", "model", "stage")
+    questions = index(t("joint_questions"), "panel", "model", "id")
+    panels = defaultdict(list)
+    for key, r in questions.items():
+        panels[key[:2]].append(r)
+    check(len(panels) == 4 and len(questions) == 1596, "interaction panels")
+    fields = ("delta_pp", "low_pp", "high_pp", "p", "holm")
+    effects = {}
+    for (panel, model), rows in panels.items():
+        n = 300 if panel == "Named" else 432
+        repeats = 9 if model == "Qwen3-4B" else 3
+        check(
+            len(rows) == n and all(int(r["trials"]) == repeats for r in rows),
+            "interaction trials",
+        )
+        changes = {}
+        for stage in ("sft", "continued"):
+            values = np.array(
+                [
+                    [
+                        int(r[stage + "_" + a])
+                        for a in ("raw_local", "raw", "local", "full")
+                    ]
+                    for r in rows
+                ]
+            )
+            check(
+                np.all((values >= 0) & (values <= repeats)),
+                "interaction decision counts",
+            )
+            changes[stage] = (values @ [1, -1, -1, 1]) / repeats
+        changes["change"] = changes["continued"] - changes["sft"]
+        for stage, diff in changes.items():
+            key = panel, model, stage
+            effects[key] = diff
+            r = readers[key]
+            check(
+                int(r["questions"]) == n and int(r["trials"]) == n * repeats,
+                "joint denominators",
+            )
+            check(
+                (int(r["improved"]), int(r["worse"])) == (sum(diff > 0), sum(diff < 0)),
+                "interaction signs",
+            )
+    compare("Feedback by search", effects, readers, fields, n_tests=12)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
@@ -279,6 +328,8 @@ def main():
         main_tables(t)
         costs(t)
         semantic_tables(t)
+        if "joint_effects.csv" in t.manifest:
+            joint_tables(t)
         if "field_paths.csv" in t.manifest:
             cut_tables(t)
         if "order_decisions.csv" in t.manifest:

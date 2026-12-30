@@ -43,3 +43,15 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 ```
 
 The same command verifies an existing export. The [E005-1.116 record](../../docs/experiments/E005_posttraining/E005-1.116_record.md) gives the source versions and locations. The public arithmetic and interval checks above do not need archive access.
+
+### From the question to a verified hit
+
+When `new_requests.csv`, `new_programs.csv` and `new_returns.csv` are included, the standard-library verifier can start at the synthetic questions. It optimizes over every original assignment using variable elimination for graph tasks and remaining-capacity dynamic programming for knapsack. It keeps ties in both procedures. It compares all 10,987 masks to the submitted optimum sets without using their targets during optimization.
+
+The checker also recomputes the actual program correction for each of the 1,728 drafts from its text and fields. For unit rows it computes row distances with binary sets and verifies primal and dual assignment costs. The checks cover 39,744 program outcomes, 2,592 final direct answers, the 449 pairs with two feasible decisions and 10,368 return scores across the continued and SFT rank tables. Rejected drafts count as failures. These are the same runs as the original reports.
+
+```bash
+python -m unittest experiments.paper_evidence_v1.test_questions
+```
+
+The paired interval command checks the additional twelve tests from [E005-1.111](../../docs/experiments/E005_posttraining/E005-1.111_record.md) when `joint_effects.csv` is available. The effect is the advantage of guided over local search after correction minus that advantage on the draft. Every row of `joint_questions.csv` retains paired questions across training stages.

@@ -719,6 +719,10 @@ def main():
         audit_programs(tables)
         audit_tokens(tables)
         audit_semantic(tables)
+        if "new_requests.csv" in tables.manifest:
+            from .questions import audit as question_audit
+
+            question_audit(tables)
         if "rank_decisions.csv" in tables.manifest:
             from .ranks import audit as rank_audit
 
