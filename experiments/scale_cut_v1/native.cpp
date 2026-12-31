@@ -142,8 +142,8 @@ static uint32_t probability(double p) {
 }
 // A read-only observer may archive a completed sweep. It cannot consume sampler RNG.
 struct NoObserver { template<class... T> void operator()(const T&...)const{} };
-template<class Observer=NoObserver>
-static void single(const Graph& g,Log& l,RNG& r,int slow,Observer observe=Observer()){
+template<class Observer=NoObserver,class Record=Log>
+static void single(const Graph& g,Record& l,RNG& r,int slow,Observer observe=Observer()){
     Bits x(g.n),order(g.n);
     vector<uint32_t> th(g.radius+1);
     iota(order.begin(),order.end(),0);
@@ -169,7 +169,8 @@ static void single(const Graph& g,Log& l,RNG& r,int slow,Observer observe=Observ
     }
 }
 // Incremental gain buckets. Tabu tenure, aspiration and perturbation after stalls.
-static void tabu(const Graph& g,Log& l,RNG& rng){
+template<class Record=Log>
+static void tabu(const Graph& g,Record& l,RNG& rng){
     Bits x=l.history[0].x, gain(g.n), pos(g.n), until(g.n);
     vector<Bits> bucket(2*g.radius+1);
     const int base=max(5,int(sqrt(g.n)));
@@ -252,8 +253,8 @@ static Bits one(const State& x,int k){
 static int argmax(const Lanes& x){
     int k=0;for(int z=1;z<8;++z)if(x.s[z]>x.s[k])k=z;return k;
 }
-template<class Observer=NoObserver>
-static void block_search(const Graph& g, Log& l,Log& sampled,RNG& r,int method,Observer observe=Observer()){
+template<class Observer=NoObserver,class Record=Log>
+static void block_search(const Graph& g, Record& l,Record& sampled,RNG& r,int method,Observer observe=Observer()){
     auto blocks=g.blocks();
     Bits order(blocks.size());iota(order.begin(),order.end(),0);
     ParallelRandom rand8(r);
