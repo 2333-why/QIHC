@@ -11,7 +11,7 @@ SOURCE = HERE / "matched.cpp"
 
 def fingerprint():
     key = hashlib.sha256(orig.fingerprint().encode())
-    for f in [SOURCE, Path(__file__)]:
+    for f in [SOURCE, HERE / "window.h", Path(__file__)]:
         key.update(f.read_bytes().replace(b"\r\n", b"\n"))
     return key.hexdigest()[:16]
 
