@@ -93,7 +93,75 @@ def unique(rows, key):
     return table
 
 
+def local_witness(z, n, e, y, cut, model):
+    def bits(k):
+        b = bytes.fromhex(z[k])
+        x = np.unpackbits(np.frombuffer(b, dtype=np.uint8), bitorder="little")
+        check(len(x) == 8 * ((n + 7) // 8) and not x[n:].any(), "witness width")
+        return x[:n]
+
+    a, b, active = bits("before"), bits("draw"), bits("active").astype(bool)
+    u, v, w = e
+    moved = a != b
+    check(
+        not np.any(active[u] & active[v]) and not np.any(moved & ~active),
+        "block independence",
+    )
+    check(
+        int(active.sum()) == int(z["width"])
+        and bool(active.any()) == (z["kind"] == "block"),
+        "active",
+    )
+
+    def gains(weight):
+        d = (1 - 2 * (a[u] != a[v]).astype(int)) * weight
+        return (np.bincount(u, d, minlength=n) + np.bincount(v, d, minlength=n)).astype(
+            int
+        )
+
+    unit, estimated = gains(1), gains(w)
+    choose = active & ((estimated > 0) | ((estimated == 0) & moved))
+    check(np.array_equal(a ^ choose, y), "local completion")
+    before = int(np.sum(a[u] != a[v]))
+    order = before + int(unit[moved & (unit > 0)].sum())
+    ideal = before + int(unit[active & (unit > 0)].sum())
+    count = int(np.sum(active & ~moved & (unit > 0)))
+    check(
+        int((b[u] != b[v]).sum()) == int(z["draw_cut"])
+        and before == int(z["before_cut"]),
+        "endpoint scores",
+    )
+    check(
+        (order, ideal, count)
+        == tuple(int(z[k]) for k in ("order_cut", "best_cut", "unchanged")),
+        "all prefix score",
+    )
+    check(ideal >= cut and (ideal > order) == (count > 0), "strictness theorem")
+    check(
+        order
+        <= int(z["through_winner"])
+        <= int(z["observed"])
+        <= int(z["upper"])
+        <= min(len(w), model // int(w.min())),
+        "trajectory bounds",
+    )
+    check(z["stop"] in ("matched", "later", "end"), "replay stop")
+    check((z["stop"] == "matched") == (int(z["observed"]) >= cut), "certificate")
+    check(
+        int(z["upper"])
+        == (
+            min(len(w), model // int(w.min()))
+            if z["stop"] == "matched"
+            else int(z["observed"])
+        ),
+        "conservative bound",
+    )
+
+
 def verify(src):
+    witnesses = unique(
+        src.rows("matched_witnesses"), lambda z: (z["instance"], int(z["seed"]))
+    )
     masks = {}
     for r in src.rows("matched_decisions"):
         b = bytes.fromhex(r["packed"])
@@ -177,6 +245,18 @@ def verify(src):
                             and int(x["initial"]) == truth,
                             "scores",
                         )
+                        if (a, c, t) == ("heat", "inclusive", 25):
+                            row = witnesses.pop(trial)
+                            check(
+                                row["decision_key"] == x["decision_key"]
+                                and int(row["cut"]) == cut,
+                                "returned witness",
+                            )
+                            y = np.unpackbits(
+                                np.frombuffer(masks[x["decision_key"]], dtype=np.uint8),
+                                bitorder="little",
+                            )[:n]
+                            local_witness(row, n, e, y, cut, model)
                         check(model >= previous, "incumbent")
                         previous = model
                         if a.endswith("_sample"):
@@ -191,7 +271,7 @@ def verify(src):
                             trial, dict(start=truth, m=e.shape[1])
                         )
                         d[a] = cut
-    check(not runs and not pts and used == set(masks), "unused data")
+    check(not witnesses and not runs and not pts and used == set(masks), "unused data")
     print(
         72, "relabelled graphs,", len(used), "unique decisions, 1944 runs, 19008 points"
     )
