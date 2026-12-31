@@ -1,7 +1,7 @@
 """Descriptive checks after the prespecified scale comparisons.
 
 CSV inputs suffice. All fields in each row use the same set of graphs.
-No panel or method is chosen on the basis of an observed gain.
+The six-method envelope and cross-time comparisons are retrospective.
 """
 
 from collections import defaultdict
@@ -91,6 +91,8 @@ def summarize(source):
         v["m"] = x["m"]
         v["general"] = max(v[a] for a in GENERAL)
         v["special"] = max(v[a] for a in SPECIAL)
+        v["six"] = max(v["special"], v["general"])
+        v["general_solver_2s"] = max(trials[g, s, "solver", 2000][a] for a in GENERAL)
         v["external"] = int(runs[g, s, "scip"]["exit_status"] == "EXTERNAL_STOP")
         v["guard_oracle"] = v["m"] if v["external"] else v["general"]
         v["core"] = int(runs[g, s, "heat"]["core"])
@@ -127,11 +129,28 @@ def summarize(source):
             "general",
             "special",
             "guard_oracle",
+            "six",
+            "general_solver_2s",
         ]
         for q in methods:
             row[q] = avg(col(q))
-        for q in ["general", "special", "metro", "heat_sample", "guard_oracle"]:
-            row["delta_" + q] = avg(a - col(q))
+        for q in [
+            "general",
+            "special",
+            "metro",
+            "heat_sample",
+            "guard_oracle",
+            "six",
+            "general_solver_2s",
+        ]:
+            diff = a - col(q)
+            row["delta_" + q] = avg(diff)
+            for label, which in (
+                ("wins", diff > 0),
+                ("ties", diff == 0),
+                ("losses", diff < 0),
+            ):
+                row[label + "_" + q] = int(np.sum(which))
         row["repeat"] = row["delta_general_floor"] = row["delta_special_floor"] = ""
         if panel == "lift":
             b = col("repeat")
