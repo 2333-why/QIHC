@@ -18,7 +18,8 @@ def mask_key(v):
 
 
 class Tables:
-    def __init__(self, root, stack):
+    def __init__(self, root, stack, prefix="scale"):
+        self.prefix = prefix
         self.root = root
         self.stack = stack
         self.streams = {}
@@ -27,7 +28,7 @@ class Tables:
 
     def write(self, kind, **values):
         if kind not in self.streams:
-            path = self.root / ("scale_" + kind + ".csv")
+            path = self.root / (self.prefix + "_" + kind + ".csv")
             file = self.stack.enter_context(
                 path.open("x", encoding="utf-8", newline="")
             )
