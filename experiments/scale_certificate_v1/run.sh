@@ -8,7 +8,7 @@ py="$QIHC_ENV/bin/python"
 s=experiments.scale_certificate_v1
 cd "$(dirname "$0")/../.."
 case "${1:-}" in
- test) exec "$py" -m unittest "$s.test_certificate";;
- build|verify) entry="$1"; shift; exec "$py" -m "$s.$entry" "$@";;
- *) echo "run.sh test | build EVIDENCE NEW_DIRECTORY | verify EVIDENCE [--certificates DIRECTORY]" >&2; exit 2;;
+ test) exec "$py" -m unittest "$s.test_certificate" "$s.test_example";;
+ build|verify|example) entry="$1"; shift; exec "$py" -m "$s.$entry" "$@";;
+ *) echo "run.sh test | build EVIDENCE NEW_DIRECTORY | verify EVIDENCE [--certificates DIRECTORY] | example EVIDENCE" >&2; exit 2;;
 esac
