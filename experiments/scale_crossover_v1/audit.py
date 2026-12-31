@@ -235,8 +235,31 @@ def statistics(src, scores, side):
     print("all methods and five graph-level contrasts independently verified")
 
 
+def paired_gains(scores):
+    """Descriptive only. Compare separate runs at the same inclusive deadline."""
+    return {
+        base: scores[augmented] - scores[base]
+        for base, augmented in zip(PLAIN, EXTRA, strict=True)
+    }
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("evidence", type=Path)
     src = Source(cli.parse_args().evidence)
-    statistics(src, *verify(src))
+    scores, side = verify(src)
+    statistics(src, scores, side)
+    for method, gain in paired_gains(scores).items():
+        print(
+            method,
+            "paired wins",
+            int(sum(gain > 0)),
+            "/",
+            len(gain),
+            "edge gains min/median/max",
+            min(gain),
+            np.median(gain),
+            max(gain),
+            "mean pp",
+            100 * gain.mean() / M,
+        )

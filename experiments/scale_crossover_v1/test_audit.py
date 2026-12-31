@@ -13,6 +13,14 @@ from . import audit, study, report
 
 
 class Audit(unittest.TestCase):
+    def test_paired_gains(self):
+        scores = {a: np.array([i, -i]) for i, a in enumerate(study.ARMS)}
+        scores["metro_joined"] += 10
+        change = audit.paired_gains(scores)
+        self.assertEqual(change["metro"].tolist(), [14, 6])
+        for k in ("heat", "cyclic_heat", "cyclic_metro"):
+            self.assertEqual(change[k].tolist(), [4, -4])
+
     def test_parent(self):
         row = dict(
             clock="inclusive",
