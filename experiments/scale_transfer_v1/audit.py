@@ -192,6 +192,16 @@ def run_groups(source):
     return by
 
 
+def certificate_ok(name, elapsed, bound, objective):
+    # All coefficients and every feasible objective are integers. An LP-based
+    # dual bound can carry roundoff, but never discount a late certificate.
+    return (
+        name in GENERAL
+        and 0 <= elapsed <= 2000
+        and abs(float(bound) - int(objective)) <= 1e-9
+    )
+
+
 def verify(source, folder):
     base = pinned_inputs(source)
     match = matchings(source, base)
@@ -241,11 +251,11 @@ def verify(source, folder):
                 )
                 check(
                     not proof
-                    or (
-                        elapsed <= 2000
-                        and a in GENERAL
-                        and float(measurement["optimum"])
-                        == int(data[s, a, "solver", 2000]["model_value"])
+                    or certificate_ok(
+                        a,
+                        elapsed,
+                        measurement["optimum"],
+                        data[s, a, "solver", 2000]["model_value"],
                     ),
                     "proof timing",
                 )

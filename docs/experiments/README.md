@@ -377,3 +377,5 @@
 2026-12-31　[E005-1.136](E005_posttraining/E005-1.136_record.md) 已完成 6,912 次并封存。[分析](E005_posttraining/E005-1.136_analysis.md) 区分通用与专用对照、紧时限和 2 秒结果。[E005-1.137](E005_posttraining/E005-1.137_record.md) 两分片已启动。
 
 2026-12-31　[E005-1.139](E005_posttraining/E005-1.139_record.md)　更大图上计入初解和建图的短时限验证，准备中。
+
+2026-12-31　[E005-1.137](E005_posttraining/E005-1.137_record.md) [公开有符号图分析](E005_posttraining/E005-1.137_analysis.md)　71/71 图，共 1,704 次，已封存并复核。两秒比通用最佳 +4.16 点，比专用最佳 −0.006 点。

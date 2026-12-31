@@ -5,12 +5,19 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 import numpy as np
-from .audit import Source, evaluate, public_file, sha, generate
+from .audit import Source, evaluate, public_file, sha, generate, certificate_ok
 from .export import Tables, mask_key
 from .graphs import lift
 
 
 class Evidence(unittest.TestCase):
+    def test_certificate(self):
+        self.assertTrue(certificate_ok("highs", 2000.0, "28.999999999999996", 29))
+        self.assertFalse(certificate_ok("highs", 2000.000001, 29, 29))
+        self.assertFalse(certificate_ok("highs", 1400, 29.00001, 29))
+        self.assertFalse(certificate_ok("heat", 14, 29, 29))
+        self.assertFalse(certificate_ok("cp", 14, float("nan"), 29))
+
     def test_mask(self):
         e = np.array([[0, 1, 1], [1, 2, 2], [0, 2, 1]], np.int32).T
         self.assertEqual(evaluate(bytes([2]), 3, e, True), (3, 2, 2))
