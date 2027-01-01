@@ -64,9 +64,17 @@ def source_events(lines, j, names, log):
     return result, complete
 
 
-def extract(folder, plan):
-    need(sha(plan) == FROZEN, "job schedule")
-    tasks = json.loads(plan.read_text(encoding="utf-8"))["dispatch"]
+def schedule(plan, prior=None):
+    need(sha(plan) == FROZEN, "solver plan")
+    upstream = json.loads(plan.read_text(encoding="utf-8"))["upstream"]
+    if prior is None:
+        prior = plan.parent.parent / "E005-1.145_profile" / "plan.json"
+    need(sha(prior) == upstream, "prior dispatch plan")
+    return upstream, json.loads(prior.read_text(encoding="utf-8"))["dispatch"]
+
+
+def extract(folder, plan, prior=None):
+    upstream, tasks = schedule(plan, prior)
     seen = set()
     logfiles = {}
     data = []
@@ -88,7 +96,7 @@ def extract(folder, plan):
         if success:
             seen.add(j)
     need(seen == set(range(4)), "four completed workers")
-    return dict(schedule=FROZEN, logs=logfiles, failed=data)
+    return dict(plan=FROZEN, schedule=upstream, logs=logfiles, failed=data)
 
 
 def sensitivity(data, controls, clock=None):
@@ -167,10 +175,11 @@ def main():
     p.add_argument("snapshot", type=Path)
     p.add_argument("--original-logs", type=Path)
     p.add_argument("--plan", type=Path)
+    p.add_argument("--upstream-plan", type=Path)
     p.add_argument("--clock", type=Path)
     args = p.parse_args()
     if args.original_logs is not None:
-        new = extract(args.original_logs, args.plan)
+        new = extract(args.original_logs, args.plan, args.upstream_plan)
         new["inputs"] = dict(
             controls=sha(args.controls), clock=sha(args.clock) if args.clock else None
         )

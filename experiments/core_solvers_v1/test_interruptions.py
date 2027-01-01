@@ -28,3 +28,31 @@ class Logs(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 source_events(commands, 2, range(144), "t")
+
+
+class Schedule(unittest.TestCase):
+    def test_linked_dispatch(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from . import interruptions as diag
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            plan = root / "core" / "plan.json"
+            prior = root / "E005-1.145_profile" / "plan.json"
+            plan.parent.mkdir()
+            prior.parent.mkdir()
+            prior.write_text(json.dumps({"dispatch": {"g": 2}}))
+            pin = diag.sha(prior)
+            plan.write_text(json.dumps({"upstream": pin}))
+            with patch.object(diag, "FROZEN", diag.sha(plan)):
+                self.assertEqual(diag.schedule(plan), (pin, {"g": 2}))
+                self.assertEqual(diag.schedule(plan, prior), (pin, {"g": 2}))
+                prior.write_text(json.dumps({"dispatch": {"h": 1}}))
+                with self.assertRaises(ValueError):
+                    diag.schedule(plan)
+                plan.write_text(json.dumps({"upstream": diag.sha(prior)}))
+                with self.assertRaises(ValueError):
+                    diag.schedule(plan)
