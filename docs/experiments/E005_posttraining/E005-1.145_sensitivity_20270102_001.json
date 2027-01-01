@@ -1,0 +1,93 @@
+{
+  "overrun": 122,
+  "missed_writes": 118,
+  "last_ms": 499.9985,
+  "128": {
+    "odd_created": 566,
+    "degree3": 0.15166918414259994,
+    "heat3_heat0": {
+      "extra_edges": 7.951967592592593,
+      "median": 7.0,
+      "timely": 1687,
+      "timely_delta": 0.24336997362338203,
+      "complete": 537,
+      "complete_delta": 0.24322818650875758
+    },
+    "heat3_heat2": {
+      "extra_edges": 0.2586805555555556,
+      "median": 0.0,
+      "timely": 1690,
+      "timely_delta": 0.019897525907141292,
+      "complete": 538,
+      "complete_delta": 0.019994832746536587
+    },
+    "heat3_cyclic0": {
+      "extra_edges": 6.141782407407407,
+      "median": 4.0,
+      "timely": 1682,
+      "timely_delta": 0.15676225157125873,
+      "complete": 534,
+      "complete_delta": 0.15786029698326828
+    },
+    "heat3_cyclic3": {
+      "extra_edges": -1.962962962962963,
+      "median": 0.0,
+      "timely": 1693,
+      "timely_delta": -0.005172930398122364,
+      "complete": 541,
+      "complete_delta": -0.005106305033138059
+    },
+    "cyclic3_cyclic0": {
+      "extra_edges": 8.10474537037037,
+      "median": 5.0,
+      "timely": 1698,
+      "timely_delta": 0.161886396850325,
+      "complete": 548,
+      "complete_delta": 0.16226262487287424
+    }
+  },
+  "4096": {
+    "odd_created": 567,
+    "degree3": 0.15125382259128936,
+    "heat3_heat0": {
+      "extra_edges": 1888.023726851852,
+      "median": 1791.5,
+      "timely": 1718,
+      "timely_delta": 1.7492428544336425,
+      "complete": 566,
+      "complete_delta": 1.7481918187090635
+    },
+    "heat3_heat2": {
+      "extra_edges": 333.009837962963,
+      "median": 239.0,
+      "timely": 1723,
+      "timely_delta": 0.2578081127004471,
+      "complete": 571,
+      "complete_delta": 0.2577034350319067
+    },
+    "heat3_cyclic0": {
+      "extra_edges": 1052.890625,
+      "median": 923.0,
+      "timely": 1719,
+      "timely_delta": 1.035068450120579,
+      "complete": 567,
+      "complete_delta": 1.0371337762285413
+    },
+    "heat3_cyclic3": {
+      "extra_edges": -225.11863425925927,
+      "median": -85.0,
+      "timely": 1721,
+      "timely_delta": -0.1560932006950401,
+      "complete": 569,
+      "complete_delta": -0.15615163029875428
+    },
+    "cyclic3_cyclic0": {
+      "extra_edges": 1278.0092592592594,
+      "median": 1234.5,
+      "timely": 1721,
+      "timely_delta": 1.1913426187728464,
+      "complete": 569,
+      "complete_delta": 1.1938084709165186
+    }
+  }
+}
