@@ -1,0 +1,352 @@
+{
+  "plan": "6fb25a270e85135752481162520c6d5abe9b4a4e6c421cbd9905f45bc5358d38",
+  "schedule": "3eb367b2e04a8b0ba8a7fc9c6774e064c0505269e71fe588563d4c69c3da25c2",
+  "logs": {
+    "core-0.log": "c33b8587e1a50adcebb0a361fe17616a0629bfa1d5a07d6d1a07aeb58b9a2918",
+    "core-0r1.log": "932da8ac13f74961777f9dfbd3563335f08e61919cb4f9a6a7f3f5106c490181",
+    "core-0r2.log": "41a8c6bb041301862a84046249ba2ebba19efed8f0ee74ff4c8eddc6dcb1dace",
+    "core-1.log": "ac2edb5f9bb80209caaac77decae8228f317d7fb6c1d37b14cdb4274517f160a",
+    "core-1r1.log": "33a1e050e5bdc7ca9792fe8b7ec633064747ff8e31e0d7198939e367faa28035",
+    "core-2.log": "d0263c3d209d15e94cac47d14f549a446f503f16a538c2cd8fb8f02150957bcc",
+    "core-2r1.log": "506dfc32de8fbf55e649fb507b50f15dd88f223896475a86945c68dc382f9f04",
+    "core-3.log": "2249cafe4a7ca0763733359a89f28fecf0148cbd9c34cad48d86a66b7ebf87f0"
+  },
+  "failed": [
+    {
+      "log": "core-0",
+      "shard": 0,
+      "complete_groups": 34,
+      "graph": "z167",
+      "seed": 3313,
+      "elapsed": 491.1947999789845
+    },
+    {
+      "log": "core-0r1",
+      "shard": 0,
+      "complete_groups": 91,
+      "graph": "z132",
+      "seed": 3313,
+      "elapsed": 490.98430000594817
+    },
+    {
+      "log": "core-0r2",
+      "shard": 0,
+      "complete_groups": 176,
+      "graph": "z118",
+      "seed": 3433,
+      "elapsed": 487.86170000676066
+    },
+    {
+      "log": "core-0r2",
+      "shard": 0,
+      "complete_groups": 206,
+      "graph": "z171",
+      "seed": 3433,
+      "elapsed": 486.8702000239864
+    },
+    {
+      "log": "core-0r2",
+      "shard": 0,
+      "complete_groups": 259,
+      "graph": "z144",
+      "seed": 3313,
+      "elapsed": 496.30480000632815
+    },
+    {
+      "log": "core-0r2",
+      "shard": 0,
+      "complete_groups": 290,
+      "graph": "z129",
+      "seed": 3433,
+      "elapsed": 498.93750000046566
+    },
+    {
+      "log": "core-0r2",
+      "shard": 0,
+      "complete_groups": 328,
+      "graph": "z117",
+      "seed": 3313,
+      "elapsed": 487.1726999990642
+    },
+    {
+      "log": "core-1",
+      "shard": 1,
+      "complete_groups": 95,
+      "graph": "z164",
+      "seed": 3433,
+      "elapsed": 485.93439999967813
+    },
+    {
+      "log": "core-1r1",
+      "shard": 1,
+      "complete_groups": 403,
+      "graph": "z152",
+      "seed": 3313,
+      "elapsed": 485.76449998654425
+    },
+    {
+      "log": "core-1r1",
+      "shard": 1,
+      "complete_groups": 404,
+      "graph": "z152",
+      "seed": 3433,
+      "elapsed": 465.77090001665056
+    },
+    {
+      "log": "core-2",
+      "shard": 2,
+      "complete_groups": 30,
+      "graph": "z352",
+      "seed": 3203,
+      "elapsed": 481.39800000353716
+    },
+    {
+      "log": "core-2",
+      "shard": 2,
+      "complete_groups": 30,
+      "graph": "z352",
+      "seed": 3203,
+      "elapsed": 470.80840001581237
+    },
+    {
+      "log": "core-2",
+      "shard": 2,
+      "complete_groups": 31,
+      "graph": "z352",
+      "seed": 3313,
+      "elapsed": 474.5579999871552
+    },
+    {
+      "log": "core-2",
+      "shard": 2,
+      "complete_groups": 32,
+      "graph": "z352",
+      "seed": 3433,
+      "elapsed": 475.0279000145383
+    },
+    {
+      "log": "core-2",
+      "shard": 2,
+      "complete_groups": 48,
+      "graph": "z377",
+      "seed": 3203,
+      "elapsed": 490.8945999923162
+    },
+    {
+      "log": "core-2",
+      "shard": 2,
+      "complete_groups": 81,
+      "graph": "z337",
+      "seed": 3203,
+      "elapsed": 499.9926000018604
+    },
+    {
+      "log": "core-2r1",
+      "shard": 2,
+      "complete_groups": 85,
+      "graph": "z351",
+      "seed": 3313,
+      "elapsed": 492.91649999213405
+    },
+    {
+      "log": "core-2r1",
+      "shard": 2,
+      "complete_groups": 86,
+      "graph": "z351",
+      "seed": 3433,
+      "elapsed": 474.2634000140242
+    },
+    {
+      "log": "core-2r1",
+      "shard": 2,
+      "complete_groups": 133,
+      "graph": "z101",
+      "seed": 3313,
+      "elapsed": 459.8448000033386
+    },
+    {
+      "log": "core-2r1",
+      "shard": 2,
+      "complete_groups": 156,
+      "graph": "z303",
+      "seed": 3203,
+      "elapsed": 499.0057999966666
+    },
+    {
+      "log": "core-2r1",
+      "shard": 2,
+      "complete_groups": 156,
+      "graph": "z303",
+      "seed": 3203,
+      "elapsed": 490.9660999837797
+    },
+    {
+      "log": "core-2r1",
+      "shard": 2,
+      "complete_groups": 156,
+      "graph": "z303",
+      "seed": 3203,
+      "elapsed": 491.311100020539
+    },
+    {
+      "log": "core-2r1",
+      "shard": 2,
+      "complete_groups": 160,
+      "graph": "z325",
+      "seed": 3313,
+      "elapsed": 477.0827999745961
+    },
+    {
+      "log": "core-2r1",
+      "shard": 2,
+      "complete_groups": 161,
+      "graph": "z325",
+      "seed": 3433,
+      "elapsed": 478.76280001946725
+    },
+    {
+      "log": "core-2r1",
+      "shard": 2,
+      "complete_groups": 162,
+      "graph": "z170",
+      "seed": 3203,
+      "elapsed": 476.13140000612475
+    },
+    {
+      "log": "core-2r1",
+      "shard": 2,
+      "complete_groups": 254,
+      "graph": "z119",
+      "seed": 3433,
+      "elapsed": 483.99559999234043
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 38,
+      "graph": "z157",
+      "seed": 3433,
+      "elapsed": 490.7262999913655
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 58,
+      "graph": "z148",
+      "seed": 3313,
+      "elapsed": 492.3273000167683
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 112,
+      "graph": "z098",
+      "seed": 3313,
+      "elapsed": 485.82279999391176
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 151,
+      "graph": "z107",
+      "seed": 3313,
+      "elapsed": 487.5513000006322
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 154,
+      "graph": "z159",
+      "seed": 3313,
+      "elapsed": 482.126100017922
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 201,
+      "graph": "z156",
+      "seed": 3203,
+      "elapsed": 498.2674000202678
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 201,
+      "graph": "z156",
+      "seed": 3203,
+      "elapsed": 495.4759999818634
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 208,
+      "graph": "z097",
+      "seed": 3313,
+      "elapsed": 499.7531999833882
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 255,
+      "graph": "z120",
+      "seed": 3203,
+      "elapsed": 488.32979999133386
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 258,
+      "graph": "z123",
+      "seed": 3203,
+      "elapsed": 495.3562000009697
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 279,
+      "graph": "z335",
+      "seed": 3203,
+      "elapsed": 490.83969998173416
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 281,
+      "graph": "z335",
+      "seed": 3433,
+      "elapsed": 481.0986999946181
+    },
+    {
+      "log": "core-3",
+      "shard": 3,
+      "complete_groups": 298,
+      "graph": "z306",
+      "seed": 3313,
+      "elapsed": 469.6562000026461
+    }
+  ],
+  "inputs": {
+    "controls": "5188da337b3d2a499c539ee89119c93ae18ad4ffbab5a23f6702fb627c6e13d8",
+    "clock": null
+  },
+  "summary": {
+    "early_returns": 39,
+    "unique_trials": 35,
+    "external_stops": 0,
+    "affected_trials": 35,
+    "affected_graphs": 29,
+    "remaining_graphs": 547,
+    "contrasts": {
+      "heat_general": {
+        "observed": 6.046824908831202,
+        "perfect": 5.662421377317685,
+        "unmarked_graphs": 5.966451507984872
+      },
+      "heat_portfolio": {
+        "observed": -0.16392943486731917,
+        "perfect": -0.3916600799411039,
+        "unmarked_graphs": -0.15915535758619243
+      }
+    }
+  }
+}
