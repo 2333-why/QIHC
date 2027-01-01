@@ -18,6 +18,8 @@ class TestPolicy(unittest.TestCase):
                 a, u = d.ask(x, k)
                 b, v = d.ask(y, k)
                 self.assertEqual(u, v)
+                if k.endswith("no"):
+                    self.assertIn("should the operator not use", a)
                 self.assertNotEqual(a, b)
                 d.matched(a.split(), b.split())
                 seen.update((a, b))

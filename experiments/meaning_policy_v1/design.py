@@ -26,7 +26,7 @@ from experiments.meaning_scope_v1.design import (
 from . import wording
 
 ID = "E005-1.163"
-ROOT = panel.b.BASE / "results/E005-1.163_policy"
+ROOT = panel.b.BASE / "results/E005-1.163_policy_final"
 LOCK = ROOT / "manifest.json"
 BANK = ROOT / "questions.json"
 MODES = ("state1", "state0", "full_yes", "full_no", "rule_yes", "rule_no")
@@ -77,9 +77,9 @@ def ask(c, k):
     if k.startswith("state"):
         text, labels = old.query({"question": " ".join(s)}, role + k[-1])
         return text, labels
-    word = "should" if k.endswith("yes") else "should not"
+    word = "use" if k.endswith("yes") else "not use"
     s.append(
-        f"Which plan {word} the operator use for this switch now? Reply with just the letter A or B."
+        f"Which plan should the operator {word} for this switch now? Reply with just the letter A or B."
     )
     return " ".join(s), ("A", "B")
 
