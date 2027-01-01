@@ -1,0 +1,48 @@
+import unittest
+from unittest.mock import patch
+from . import design as d
+
+
+class Design(unittest.TestCase):
+    def test_cells(self):
+        with patch.object(d.panel.follow, "accept", return_value=True):
+            graphs = d.select(None)
+        cs = [d.question(k, v) for k, v in sorted(graphs.items())]
+        d.verify(graphs, cs)
+        self.assertEqual(len(cs), 576)
+        self.assertEqual(len({c["question"] for c in cs}), 576)
+        for g in graphs.values():
+            n = g["n"]
+            self.assertEqual(len(g["edges"]), n if not g["density"] else 5 * n // 3)
+            self.assertTrue(all(0 <= i < j < n for i, j in g["edges"]))
+            self.assertEqual(len(set(map(tuple, g["edges"]))), len(g["edges"]))
+        cs[30]["question"] += " "
+        with self.assertRaises(Exception):
+            d.verify(graphs, cs)
+
+    def test_identities(self):
+        self.assertEqual(len(set(d.WRITERS.values())), 4)
+        self.assertEqual(len(d.TEXT), 4)
+        self.assertEqual(len(set(d.TESTS)), 8)
+        self.assertFalse(set(d.SEEDS) & set(d.prev.SEEDS))
+        self.assertEqual(d.constants()["n"], 576)
+
+    def test_history(self):
+        self.assertEqual(len(set(d.PRIOR.values())), 4)
+        self.assertEqual(d.draw(21, 1, 3, 0), d.draw(21, 1, 3, 0))
+        self.assertNotEqual(d.draw(21, 1, 3, 0)["edges"], d.draw(21, 1, 2, 0)["edges"])
+
+    def test_optima(self):
+        g = dict(n=15, wording=3, edges=[[j, j + 1] for j in range(14)])
+        c = d.question("fixture", g)
+        masks = d.study.optima(
+            c,
+            dict(
+                gold=d.panel.cohort.graph_model("MAXCUT", 15, dict(pairs=g["edges"])),
+                optimum=14,
+                x=[i % 2 for i in range(15)],
+            ),
+            g,
+        )
+        self.assertEqual(len(masks), 2)
+        self.assertEqual(masks[0] ^ masks[1], (1 << 15) - 1)
