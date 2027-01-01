@@ -106,13 +106,54 @@ def draw(n, degree, wording, index):
     )
 
 
+def sparse_screen(seen):
+    """Represent every graph and its complement by the sparser one.
+
+    The new graphs always have fewer than half the possible edges, so
+    equality up to complementation reduces to plain isomorphism here.
+    """
+    import networkx as nx
+    from collections import defaultdict
+
+    def signature(g):
+        return tuple(
+            sorted((g.degree(i), tuple(sorted(g.degree(j) for j in g[i]))) for i in g)
+        )
+
+    groups = defaultdict(list)
+    for key, bucket in seen.g.items():
+        n = len(key)
+        if n not in (15, 21, 27):
+            continue
+        for g in bucket:
+            m = g.number_of_edges()
+            if 4 * m == n * (n - 1):
+                continue
+            h = nx.complement(g) if 4 * m > n * (n - 1) else g
+            groups[signature(h)].append(h)
+
+    def admit(n, edges):
+        require(4 * len(edges) < n * (n - 1), "sparse representative")
+        g = nx.Graph()
+        g.add_nodes_from(range(n))
+        g.add_edges_from(edges)
+        bucket = groups[signature(g)]
+        if any(nx.is_isomorphic(g, h) for h in bucket):
+            return False
+        bucket.append(g)
+        return True
+
+    return admit
+
+
 def select(seen):
+    accept = sparse_screen(seen)
     graphs = {}
     for n, density, w in CELLS:
         count = 0
         for j in range(1000):
             g = draw(n, density, w, j)
-            if not panel.follow.accept(seen, n, dict(pairs=g["edges"])):
+            if not accept(n, g["edges"]):
                 continue
             graphs[f"z{len(graphs):03d}"] = g
             count += 1
@@ -204,7 +245,10 @@ def prepare():
             print("LOCKED", digest(LOCK))
             return
         print("CHECKING INPUTS", flush=True)
-        graphs = select(screen())
+        seen = screen()
+        print("HISTORY COMPLETE", flush=True)
+        graphs = select(seen)
+        print("GRAPHS COMPLETE", len(graphs), flush=True)
         cs = [question(k, v) for k, v in sorted(graphs.items())]
         verify(graphs, cs)
         roots = {model(tag)[0] for tag in WRITERS}

@@ -1,12 +1,11 @@
 import unittest
-from unittest.mock import patch
+from experiments.confirm_v1.cohort import Seen
 from . import design as d
 
 
 class Design(unittest.TestCase):
     def test_cells(self):
-        with patch.object(d.panel.follow, "accept", return_value=True):
-            graphs = d.select(None)
+        graphs = d.select(Seen())
         cs = [d.question(k, v) for k, v in sorted(graphs.items())]
         d.verify(graphs, cs)
         self.assertEqual(len(cs), 576)
@@ -46,3 +45,19 @@ class Design(unittest.TestCase):
         )
         self.assertEqual(len(masks), 2)
         self.assertEqual(masks[0] ^ masks[1], (1 << 15) - 1)
+
+    def test_complements(self):
+        seen = Seen()
+        path = [(i, i + 1) for i in range(14)]
+        other = [(i, j) for i in range(15) for j in range(i + 2, 15)]
+        seen.insert(15, dict(pairs=other))
+        admit = d.sparse_screen(seen)
+        self.assertFalse(admit(15, path))
+        cycle = path + [(0, 14)]
+        self.assertTrue(admit(15, cycle))
+        self.assertFalse(
+            admit(15, [(3 * i % 15 + i // 5, 3 * j % 15 + j // 5) for i, j in cycle])
+        )
+        self.assertTrue(
+            admit(15, [(i, 5 * (i // 5) + ((i + 1) % 5)) for i in range(15)])
+        )
