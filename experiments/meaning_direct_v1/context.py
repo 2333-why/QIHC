@@ -81,7 +81,7 @@ def describe(factor, direct):
             unique=len(patterns),
             same=sum(vector[k, 0] == vector[k, 1] for k in gs),
             alternating=alternate,
-            gap=dict(sorted(regret.items())),
+            gap={str(k): v for k, v in sorted(regret.items())},
             exact=exact,
             trials=len(selection),
             all_ties_checked=tie_free,
