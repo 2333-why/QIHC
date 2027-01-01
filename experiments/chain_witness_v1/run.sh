@@ -9,9 +9,10 @@ export PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 py="$QIHC_ENV/bin/python"
 p=experiments.chain_witness_v1
 case "${1:-}" in
-    test) exec "$py" -m unittest "$p.test_certificate" "$p.test_study";;
+    build) exec "$py" -m "$p.signed";;
+    test) exec "$py" -m unittest "$p.test_certificate" "$p.test_study" "$p.test_signed" "$p.test_audit";;
     prepare|run|status|seal|certificates) exec "$py" -m "$p.study" "$@";;
     report) exec "$py" -m "$p.report";;
     audit) shift; exec "$py" -m "$p.audit" "$@";;
-    *) echo 'run.sh test/prepare/run/status/seal/certificates/report/audit' >&2; exit 2;;
+    *) echo 'run.sh build/test/prepare/run/status/seal/certificates/report/audit' >&2; exit 2;;
 esac

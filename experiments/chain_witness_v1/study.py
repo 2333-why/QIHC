@@ -14,7 +14,7 @@ from experiments.cut_profile_v1 import engine, pilot
 from experiments.paper_evidence_v1.questions import fields, payload_of
 from experiments.paper_evidence_v1.feedback import corrected
 from qihc.experiment_runtime.storage import load, digest, worker_lock, value_digest
-from . import certificate as cc
+from . import certificate as cc, signed
 from .certificate import need
 
 ID = "E005-1.146"
@@ -105,6 +105,7 @@ def settings():
         seed=146,
         budget=timed.CAP,
         kernel=engine.build.check(),
+        signed_kernel=signed.check(),
     )
 
 
@@ -155,6 +156,7 @@ def run(j):
     with worker_lock(ROOT / f"worker-{j}.lock"):
         p, prior, h = state()
         check = timed.setup(p["cores"][j])
+        signed.library()
         before = dict(prior["environment"])
         for env in (check, before):
             env.pop("head")
@@ -170,8 +172,8 @@ def run(j):
                 f = path(name, k, seed, key, m)
                 rel = f.relative_to(ROOT).as_posix()
                 nonce = value_digest([h, rel, j])
-                hashes[rel] = timed.record(
-                    prior, f, nonce, n, e, timed.seed_for(name, k, seed), m, True
+                hashes[rel] = signed.record(
+                    timed, prior, f, nonce, n, e, timed.seed_for(name, k, seed), m
                 )
             print(timed.base.stamp(), j, len(hashes), flush=True)
         print(

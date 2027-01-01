@@ -21,7 +21,7 @@ graphs.json contains the 576 templates. Density 0 uses n edges and 1 uses
 floor(5n/3). The label and wording are properties of the input panel only.
 timings.csv lists the six methods in the exact measurement order within
 a graph, scale and seed. stream is the actual positive integer passed to the
-native kernels. The table lists CPU milliseconds from entry including the
+native kernels. The table lists wall-clock milliseconds from entry including the
 initialization, profile construction and expansion. The decision must have
 been fully written by last_ms. elapsed_ms can also include work after the
 last returned improvement. A failure to finish writing an improvement
